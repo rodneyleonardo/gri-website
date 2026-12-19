@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fleet · GRI 基因研究所</title>
+  <meta name="description" content="The GRI cold-chain fleet: pod haulers, campus couriers and bio-sample motorbikes that move samples and sleeves between Campus 01 and the city. Interactive 3D models.">
+  <link rel="icon" href="assets/brand/mark.svg">
+  <link rel="stylesheet" href="assets/css/gri.css">
+  <link rel="stylesheet" href="assets/css/fleet.css">
+  <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+</head>
+<body data-page="fleet">
+<div id="top"></div>
+
+<!-- 00 HERO -->
+<section class="hero"><div class="wrap">
+  <div class="title g12">
+    <div class="c3"><div class="label">00 / Fleet</div><div class="label" style="margin-top:6px">Department L / Logistics</div></div>
+    <div class="c9">
+      <h1>Cold chain,<br>in motion.</h1>
+      <div class="zh hero-zh">冷链运输，一路随行。</div>
+    </div>
+  </div>
+  <div class="g12 hero-meta">
+    <div class="c3 label">GRI-F-0217 / 214 units<br>−196 °C → +37 °C</div>
+    <div class="c5"><p class="muted">Every sleeve, vial and cell line that leaves a GRI bench travels in a sealed, sensed, chilled envelope. Three vehicles, one unbroken chain of custody, from Campus 01 to the client's door.</p></div>
+    <div class="c4 hero-actions"><a class="btn solid" href="#vehicles">Explore in 3D</a><a class="btn" href="#ops">Live operations</a></div>
+  </div>
+  <div class="frame"><img src="assets/img/truck-hero.jpg" alt="GRI-T pod hauler: a white electric cab towing a long frosted, pillowed trailer pod marked with the 基 seal, on a snowy campus road"><span class="cap">Fig. 01 / GRI-T-0217 / Campus 01, winter dispatch</span></div>
+</div></section>
+
+<div class="ticker" aria-hidden="true"><div id="ticker"></div></div>
+
+<!-- 01 OVERVIEW -->
+<section id="overview"><div class="wrap">
+  <div class="sec-head"><h2>The Fleet</h2><span class="idx">01 / Overview / 车队</span></div>
+  <div class="g12">
+    <div class="c3 label">Department L<br>Logistics / 物流</div>
+    <div class="c5 reveal">
+      <p class="lede">GRI does not ship boxes. It moves living material: tissue that must not warm, embryos that must not shake, and finished sleeves that leave the atelier at exactly +4.0 °C and must arrive the same way.</p>
+      <p class="muted">The logistics division designs its own vehicles around that cargo, not the other way round. A GRI vehicle reads as a moving clean room: white, frosted, quietly luminous. When it is carrying, it glows.</p>
+    </div>
+    <div class="c4 reveal">
+      <div class="index-list stats">
+        <div class="row"><span class="n">01</span><span class="k">Units in service</span><b>214</b></div>
+        <div class="row"><span class="n">02</span><span class="k">Custody integrity</span><b>99.998%</b></div>
+        <div class="row"><span class="n">03</span><span class="k">Coldest cargo</span><b>−196 °C</b></div>
+        <div class="row"><span class="n">04</span><span class="k">Sleeves lost in transit</span><b>0</b></div>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<!-- 02 VEHICLES 3D -->
+<section id="vehicles" style="padding-top:0"><div class="wrap">
+  <div class="sec-head"><h2>Vehicles</h2><span class="idx">02 / 3D models / 车辆</span></div>
+
+  <div class="g12 switch-row">
+    <div class="c3 label" id="vCount">01 / 03</div>
+    <div class="c9">
+      <div class="tabs" role="tablist" aria-label="Choose a vehicle">
+        <button role="tab" data-v="truck" class="on" aria-selected="true">01 Truck / GRI-T</button>
+        <button role="tab" data-v="bike" aria-selected="false" tabindex="-1">02 Bike / GRI-B</button>
+        <button role="tab" data-v="moto" aria-selected="false" tabindex="-1">03 Motorbike / GRI-M</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="g12 stage">
+    <div class="c8 stage-view">
+      <div class="viewer" id="viewer" aria-label="Interactive 3D vehicle model. Drag to orbit, scroll to zoom.">
+        <div class="loading" id="vLoading">Assembling model…</div>
+        <div class="hud">
+          <div><div class="ink-l" id="hudCode">GRI-T-0217</div><div id="hudState">Parked / Bay 03</div></div>
+          <div class="hud-r"><div class="ink-l" id="hudSpeed">0 km/h</div><div id="hudTemp">Pod +4.0 °C</div></div>
+        </div>
+        <div class="hotspots" id="hotspots"></div>
+        <div class="tip" id="tip"></div>
+        <div class="inspect" id="inspect" hidden>
+          <button class="ix" id="inspectX" aria-label="Close part details">Close ×</button>
+          <div class="label" id="inspectIdx">01</div>
+          <h3 id="inspectName">Part</h3>
+          <div class="zh muted" id="inspectZh"></div>
+          <p id="inspectDesc"></p>
+        </div>
+        <div class="hint">Drag to orbit / scroll to zoom / select a number</div>
+        <div class="tools">
+          <button data-t="drive" aria-pressed="false">Drive</button>
+          <button data-t="spin" class="on" aria-pressed="true">Rotate</button>
+          <button data-t="night" aria-pressed="false">Night</button>
+          <button data-t="explode" aria-pressed="false">Exploded</button>
+          <button data-t="reset">Reset</button>
+        </div>
+      </div>
+      <div class="figcap"><span>Fig. 02 / Procedural model, real time</span><span>Orbit · zoom · inspect · drive</span></div>
+    </div>
+
+    <aside class="c4 vinfo" aria-live="polite">
+      <div class="vinfo-top"><span class="label ink" id="vCode">GRI-T-0217</span><span class="chip dot live" id="vStatus">In service</span></div>
+      <h2 id="vName">Pod Hauler</h2>
+      <div class="zh vzh" id="vZh">冷链胶囊运输车</div>
+      <p class="vdesc" id="vDesc"></p>
+      <div class="label sub">Specification / 规格</div>
+      <table class="spec" id="vSpec"></table>
+      <div class="label sub">Parts / 部件</div>
+      <div class="plist" id="vParts"></div>
+      <div class="label sub">Field photography / 实拍</div>
+      <div class="gallery" id="vGallery"></div>
+    </aside>
+  </div>
+</div></section>
+
+<!-- 03 OPS -->
+<section id="ops" style="padding-top:0"><div class="wrap">
+  <div class="sec-head"><h2>Live operations</h2><span class="idx">03 / Dispatch / 实时调度</span></div>
+  <div class="g12">
+    <div class="c3 ops-meta">
+      <div class="label">Campus 01 courier network</div>
+      <div class="label ink clock" id="clock">--:--:--</div>
+      <p class="muted small">Simulated feed. Every unit reports temperature, seal state and position at 1 Hz; dispatch sees what you see here.</p>
+      <div class="legend">
+        <span><i class="lg t"></i>GRI-T / pod hauler</span>
+        <span><i class="lg m"></i>GRI-M / motorbike</span>
+        <span><i class="lg b"></i>GRI-B / bike</span>
+        <span><i class="lg p"></i>Priority sleeve run</span>
+      </div>
+    </div>
+    <div class="c9">
+      <div class="map-frame"><svg id="map" viewBox="0 0 800 520" role="img" aria-label="Animated map of the Campus 01 courier network with moving vehicles"></svg></div>
+      <div class="figcap"><span>Fig. 03 / Campus 01 / Route map</span><span>Buildings 01–06 / Gate G1</span></div>
+    </div>
+  </div>
+
+  <div class="g12 board-row">
+    <div class="c3">
+      <div class="label">Fleet status board / 车队状态</div>
+      <div class="index-list kpis">
+        <div class="row"><span class="k">En route</span><b id="kRoute">00</b></div>
+        <div class="row"><span class="k">Hand-off</span><b id="kLoad">00</b></div>
+        <div class="row"><span class="k">Charging</span><b id="kCharge">00</b></div>
+        <div class="row"><span class="k">Hold</span><b id="kHold">00</b></div>
+      </div>
+    </div>
+    <div class="c9 board-wrap">
+      <div class="board-scroll">
+        <table class="board">
+          <thead><tr><th></th><th>Unit</th><th>Route</th><th>Payload</th><th>Temp</th><th>ETA</th><th>Status</th></tr></thead>
+          <tbody id="board"></tbody>
+        </table>
+      </div>
+      <div class="label sub">Custody log / 交接记录</div>
+      <ol class="log" id="log"></ol>
+    </div>
+  </div>
+</div></section>
+
+<!-- 04 PROTOCOL -->
+<section id="protocol" style="padding-top:0"><div class="wrap">
+  <div class="sec-head"><h2>Chain of custody</h2><span class="idx">04 / Protocol GRI-L-04 / 监管链</span></div>
+  <div class="index-list protocol">
+    <div class="row reveal"><span class="c3 n">01 / <span class="zh">封存</span></span><h3 class="c4">Seal</h3><p class="c5 muted">Cargo is sealed at the bench into a cassette, pod or cradle. Two biometric signatures, one tamper-evident 基 seal, one barcode manifest.</p></div>
+    <div class="row reveal"><span class="c3 n">02 / <span class="zh">恒温</span></span><h3 class="c4">Chill</h3><p class="c5 muted">The vehicle pulls the cassette to its target band before departure: +4.0 °C for sleeves, −80 °C for plasma, −196 °C for embryos and gametes.</p></div>
+    <div class="row reveal"><span class="c3 n">03 / <span class="zh">运输</span></span><h3 class="c4">Move</h3><p class="c5 muted">Temperature, shock, tilt and seal state stream to dispatch at 1 Hz. <mark>A single excursion above 0.5 °C reroutes the unit to the nearest GRI bay.</mark></p></div>
+    <div class="row reveal"><span class="c3 n">04 / <span class="zh">交接</span></span><h3 class="c4">Hand-off</h3><p class="c5 muted">The recipient scans, signs and watches the seal break. Custody closes only when the reading on arrival matches the reading at the bench.</p></div>
+  </div>
+</div></section>
+
+<!-- lightbox -->
+<div class="modal" id="lightbox" aria-hidden="true" role="dialog" aria-label="Photo viewer">
+  <div class="box lb-box">
+    <img id="lbImg" alt="">
+    <div class="lb-bar">
+      <span class="label ink" id="lbCap"></span>
+      <span class="lb-nav"><button class="lbb" id="lbPrev" aria-label="Previous photo">← Prev</button><button class="lbb" id="lbNext" aria-label="Next photo">Next →</button><button class="lbb" id="lbClose">Close ×</button></span>
+    </div>
+  </div>
+</div>
+
+<div id="foot"></div>
+<script src="assets/js/site.js"></script>
+<script type="module" src="assets/js/fleet.js"></script>
+</body>
+</html>

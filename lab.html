@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Lab Tour 3D · GRI 基因研究所</title>
+  <meta name="description" content="Walk through GRI Building B2: sequencing, cell culture, biobank, gene editing, BSL-3 containment, data centre and the sleeve gallery. An interactive 3D lab tour.">
+  <link rel="icon" href="assets/brand/mark.svg">
+  <link rel="stylesheet" href="assets/css/gri.css">
+  <link rel="stylesheet" href="assets/css/lab.css">
+  <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+</head>
+<body data-page="lab">
+<div id="top"></div>
+
+<main>
+  <!-- 01 intro -->
+  <section class="lab-intro">
+    <div class="wrap">
+      <div class="g12">
+        <div class="c3 lab-meta">
+          <span class="label ink">01 / Lab Tour 3D</span>
+          <span class="label zh">实验室导览</span>
+          <span class="label">Campus 01 / Building B2<br>Level 1 / 1,420 m²</span>
+        </div>
+        <div class="c9">
+          <h1>Inside<br>Building B2</h1>
+        </div>
+      </div>
+      <div class="g12 lab-intro-row">
+        <div class="c3"><span class="label">Interactive walkthrough</span></div>
+        <div class="c4">
+          <p>One corridor connects every step of a made-to-order life: reading the genome, growing the cells, banking them at -196°C, editing the code, containing what must be contained, and the gallery where finished sleeves wait under soft light.</p>
+          <p class="zh muted">走进 B2 实验楼。一条走廊，连接生命的每一个步骤。</p>
+        </div>
+        <div class="c4 s9 lab-intro-side">
+          <table class="spec">
+            <tr><td>Zones</td><td>08 / L, A — G</td></tr>
+            <tr><td>Hotspots</td><td id="labHsCount">—</td></tr>
+            <tr><td>Containment</td><td><span class="chip hz">BSL-3 / E</span></td></tr>
+            <tr><td>Model</td><td>Procedural, live</td></tr>
+          </table>
+          <div class="lab-cta">
+            <a class="btn solid arrow" href="#tour" data-start="walk">Enter the lab</a>
+            <a class="link" href="#tour" data-start="tour">Auto tour</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 02 viewer -->
+  <section id="tour" class="lab-stage">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="idx">02 / Walkthrough</span>
+        <span class="label lab-sh">First person · Auto tour · Dollhouse</span>
+      </div>
+      <div class="viewer lab-viewer" id="labViewer" tabindex="0" aria-label="Interactive 3D walkthrough of GRI Building B2">
+        <div class="loading" id="labLoading"><div class="lab-load"><span>Building B2 / 正在加载</span><i><b id="labLoadBar"></b></i></div></div>
+
+        <!-- room plate (HUD) -->
+        <div class="lab-room" id="labRoom" aria-live="polite">
+          <div class="lab-room-letter" id="labRoomLetter">L</div>
+          <div class="lab-room-text">
+            <span class="zh" id="labRoomZh">大厅</span>
+            <b id="labRoomEn">Lobby</b>
+            <span id="labRoomCode">GRI / B2-00 / Level 1</span>
+          </div>
+        </div>
+
+        <!-- minimap -->
+        <div class="lab-map" id="labMap">
+          <div class="lab-map-head"><span>Plan / B2 L1</span><span>Click to go</span></div>
+          <svg id="labMapSvg" aria-label="Floor plan minimap, click a room to teleport"></svg>
+        </div>
+
+        <div class="lab-cross" id="labCross"></div>
+        <button class="lab-prompt" id="labPrompt" type="button"><kbd>E</kbd><span>Inspect</span><b id="labPromptName"></b></button>
+        <div class="tip" id="labTip"></div>
+
+        <!-- tour caption -->
+        <div class="lab-caption" id="labCaption">
+          <div class="lab-cap-top"><span id="labCapStep">01 / 08</span><span id="labCapCode"></span></div>
+          <b id="labCapTitle"></b>
+          <p id="labCapText"></p>
+          <i class="lab-cap-bar"><b id="labCapBar"></b></i>
+        </div>
+
+        <!-- info card -->
+        <aside class="lab-card" id="labCard" aria-hidden="true">
+          <div class="lab-card-top"><span id="labCardCode"></span><button class="lab-card-x" id="labCardX" aria-label="Close">Close ×</button></div>
+          <div class="lab-card-img"><img id="labCardImg" alt=""></div>
+          <div class="lab-card-body">
+            <h3 id="labCardTitle"></h3>
+            <div class="zh lab-card-zh" id="labCardZh"></div>
+            <p id="labCardText"></p>
+            <table class="spec" id="labCardSpec"></table>
+            <a class="link arrow lab-card-link" id="labCardLink" hidden></a>
+          </div>
+        </aside>
+
+        <!-- start overlay -->
+        <div class="lab-start" id="labStart">
+          <div class="lab-start-box">
+            <div class="lab-start-top"><span>Visitor pass / 访客通行证</span><span>GRI / B2</span></div>
+            <img src="assets/brand/glyph-ink.svg" alt="" class="lab-start-glyph">
+            <h3>Building B2<br>Walkthrough</h3>
+            <div class="lab-keys">
+              <div><span><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></span><span>Walk</span></div>
+              <div><span><kbd>Drag</kbd></span><span>Look</span></div>
+              <div><span><kbd>Shift</kbd></span><span>Faster</span></div>
+              <div><span><kbd>E</kbd></span><span>Inspect</span></div>
+              <div><span><kbd>T</kbd></span><span>Auto tour</span></div>
+              <div><span><kbd>M</kbd></span><span>Dollhouse</span></div>
+            </div>
+            <div class="lab-start-btns">
+              <button class="btn solid arrow" id="labGo" disabled>Enter the lab</button>
+              <button class="link" id="labGoTour" disabled>Auto tour</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="lab-joy" id="labJoy"><i id="labJoyKnob"></i></div>
+
+        <div class="hint" id="labHint">WASD walk · Drag look · Shift run · E inspect · Double-click mouse look</div>
+        <div class="tools" id="labTools">
+          <button id="btTour">Auto tour</button>
+          <button id="btHouse">Dollhouse</button>
+          <button id="btLock" class="lab-desk">Mouse look</button>
+          <button id="btFull">Fullscreen</button>
+        </div>
+      </div>
+      <div class="figcap">
+        <span>Fig. 02 / Building B2, level 1. Procedural model, no external files</span>
+        <span>Fictional facility</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 03 rooms -->
+  <section id="rooms">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="idx">03 / Zones<br><span class="zh">楼层分区</span></span>
+        <h2>Eight zones,<br>one corridor</h2>
+      </div>
+      <div class="index-list lab-rooms" id="labRooms"></div>
+    </div>
+  </section>
+
+  <!-- 04 facts -->
+  <section class="lab-facts">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="idx">04 / Building data</span>
+        <h2>Production floor</h2>
+      </div>
+      <div class="g12">
+        <div class="c4 s4">
+          <span class="label">Building B2 / 实验楼</span>
+          <table class="spec lab-spec">
+            <tr><td>Gross floor</td><td>1,420 m²</td></tr>
+            <tr><td>Clear height</td><td>3.6 m / gallery 5.0 m</td></tr>
+            <tr><td>Containment</td><td>BSL-3, -50 Pa cascade</td></tr>
+            <tr><td>Cold chain</td><td>-80°C to -196°C</td></tr>
+            <tr><td>Output</td><td>12 base sleeves / month</td></tr>
+          </table>
+        </div>
+        <div class="c4 s9">
+          <span class="label">Visitor protocol / 访客须知</span>
+          <table class="spec lab-spec">
+            <tr><td>Clearance</td><td>Zones L, A — D, F, G</td></tr>
+            <tr><td>Zone E</td><td>Escorted. Suit, airlock, two-person rule</td></tr>
+            <tr><td>Photography</td><td>Allowed, except BSL-3</td></tr>
+            <tr><td>Samples</td><td>Do not touch</td></tr>
+          </table>
+          <p class="disclaimer" style="margin-top:16px">Fictional concept. GRI and Building B2 do not exist.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div id="foot"></div>
+<script src="assets/js/site.js"></script>
+<script type="module" src="assets/js/lab.js"></script>
+</body>
+</html>

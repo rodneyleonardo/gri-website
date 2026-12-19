@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>People · GRI 基因研究所</title>
+<link rel="icon" href="assets/brand/mark.svg">
+<link rel="stylesheet" href="assets/css/gri.css">
+<style>
+  .intro { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--gut); } .intro > :first-child { grid-column: span 7; } .intro > :last-child { grid-column: span 5; }
+  @media (max-width: 900px) { .intro > * { grid-column: 1 / -1 !important; } }
+  .roles .tabs { margin-bottom: 18px; }
+  .sheet { border-radius: var(--r); overflow: hidden; background: #EDEDED; }
+  .sheet img { width: 100%; }
+  .role-info { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: var(--gut); margin-top: var(--gut); }
+  @media (max-width: 900px) { .role-info { grid-template-columns: 1fr; } }
+  /* staff ID card, as in guideline 10 */
+  .idcard { width: 270px; background: #fff; border-radius: 16px; box-shadow: 0 0 0 1px var(--hair); overflow: hidden; font-size: 11px; flex: none; }
+  .idcard .slot { width: 46px; height: 7px; border-radius: 9px; background: #DADBDD; margin: 12px auto; }
+  .idcard .head { background: var(--ink); color: var(--paper); display: flex; justify-content: space-between; align-items: center; padding: 8px 14px; letter-spacing: .08em; }
+  .idcard .head img { width: 20px; height: 20px; }
+  .idcard .body { padding: 16px 18px 18px; }
+  .idcard .ph { width: 92px; height: 112px; border-radius: 8px; background: #D7D8DB center/cover; margin-bottom: 14px; }
+  .idcard .nm { font-family: var(--zh); font-size: 22px; letter-spacing: .25em; }
+  .idcard .bc { height: 34px; margin-top: 12px; }
+  .people { display: flex; gap: 22px; overflow-x: auto; padding: 10px 4px 40px; scroll-snap-type: x mandatory; }
+  .people .idcard { scroll-snap-align: start; }
+  .jobs .row { display: grid; grid-template-columns: 3fr 4fr 2fr 2fr 1fr; gap: 14px; align-items: center; padding: 16px 0; border-bottom: 1px solid var(--line); }
+  .jobs .row:first-child { border-top: 1px solid var(--ink); } .jobs .row { border-bottom-color: var(--hair) !important; }
+  @media (max-width: 800px) { .jobs .row { grid-template-columns: 1fr 1fr; } }
+  .identity img { border-radius: var(--r); }
+</style>
+</head>
+<body data-page="about">
+<div id="top"></div>
+
+<section style="padding-top:40px"><div class="wrap">
+  <div class="intro">
+    <div class="card" style="padding:clamp(26px,4vw,56px)">
+      <span class="label">People / 人员</span>
+      <h1 style="margin:16px 0 22px;font-size:clamp(38px,5vw,76px)">One mark,<br>five uniforms.</h1>
+      <p class="muted">Every person at GRI wears the 基 mark. What changes is the suit: white for clean work, yellow for containment, black for the couriers who carry the product off campus. The wardrobe is part of the protocol, not decoration.</p>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:18px"><a class="btn solid" href="#wardrobe">Wardrobe</a><a class="btn" href="#careers">Careers</a><a class="btn" href="#identity">Identity system</a></div>
+    </div>
+    <div class="card photo" style="min-height:420px"><img src="assets/img/researcher-cleanroom.jpg" alt="GRI researcher in a white cleanroom suit with the 基 patch"></div>
+  </div>
+</div></section>
+
+<section id="wardrobe" style="padding-top:0"><div class="wrap roles">
+  <div class="sec-head"><h2>Wardrobe</h2><span class="idx">01 / Wardrobe / 制服</span></div>
+  <div class="tabs" id="roleTabs"></div>
+  <div class="sheet"><img id="roleImg" src="assets/img/w01-researcher.jpg" alt=""></div>
+  <div class="role-info" id="roleInfo"></div>
+</div></section>
+
+<section id="staff" style="padding-top:0"><div class="wrap">
+  <div class="sec-head"><h2>Staff</h2><span class="idx">02 / Staff ID / 工作证 / 54 × 86 mm</span></div>
+  <div class="people" id="people"></div>
+</div></section>
+
+<section id="careers" style="padding-top:0"><div class="wrap">
+  <div class="sec-head"><h2>Careers</h2><span class="idx">03 / Careers / 招聘</span></div>
+  <div class="jobs" id="jobs"></div>
+  <p class="disclaimer" style="margin-top:16px">Concept roles. GRI is fictional and is not hiring.</p>
+</div></section>
+
+<section id="identity" style="padding-top:0"><div class="wrap identity">
+  <div class="sec-head"><h2>Identity</h2><span class="idx">04 / Identity / Guidelines V1</span></div>
+  <div class="grid g2">
+    <div class="card"><span class="label">The mark</span><p style="margin-top:12px">The character 基, foundation, the first half of 基因, gene. Built on a 12 × 12 grid from straight stacked bars with soft corners: racks, trays, base pairs. Ink on paper, paper on ink, nothing else. Hazard Yellow is the one signal colour, kept for containment, warnings and sample flags.</p>
+      <div style="display:flex;gap:14px;margin-top:20px;align-items:center"><img src="assets/brand/mark.svg" alt="" style="width:96px"><img src="assets/brand/mark-negative.svg" alt="" style="width:96px;box-shadow:0 0 0 1px var(--line);border-radius:22px"><span style="width:96px;height:96px;border-radius:22px;background:var(--hazard);display:grid;place-items:center"><img src="assets/brand/glyph-ink.svg" alt="" style="width:80px"></span></div>
+      <table class="spec" style="margin-top:22px"><tr><td>Ink</td><td>#11171E</td></tr><tr><td>Paper</td><td>#FAFAFA</td></tr><tr><td>Lab grey</td><td>#E4E4E4</td></tr><tr><td>Steel</td><td>#6B7078</td></tr><tr><td>Hazard yellow</td><td>#F2C230</td></tr><tr><td>Type</td><td>IBM Plex Mono / <span class="zh">冬青黑体 · 思源黑体</span></td></tr></table>
+    </div>
+    <div class="card photo"><img src="assets/img/brand-overview.jpg" alt="GRI brand guidelines overview" style="object-fit:contain;background:#E4E4E4"></div>
+  </div>
+</div></section>
+
+<div id="foot"></div>
+<script src="assets/js/site.js"></script>
+<script>
+const ROLES = [
+  { id: "w01-researcher", n: "01", zh: "研究员", en: "Researcher", suit: "White coverall, hood, goggles, FFP2 mask, nitrile gloves, overshoes", zone: "A, B, D / Level 1-2", patch: "Ink patch, chest + back panel 250 mm", photo: "researcher-cleanroom" },
+  { id: "w02-bsl3-officer", n: "02", zh: "生物安全官", en: "BSL-3 Officer", suit: "Hazard yellow hooded suit, sealed seams, double gloves, PAPR on entry", zone: "E / BSL-3 only", patch: "Yellow patch, ink glyph", photo: "researcher-hazard-yellow" },
+  { id: "w03-containment-tech", n: "03", zh: "防护技术员", en: "Containment Technician", suit: "White containment suit, full-face respirator, crossbody sample bag", zone: "C, E / transfer corridors", patch: "Ink patch, chest + bag flap", photo: "containment-crossbody" },
+  { id: "w04-courier", n: "04", zh: "快递员", en: "Courier", suit: "Black hooded shell, no face shown, roll-top or cryo backpack", zone: "Campus routes + city cold chain", patch: "Tonal 基 on the hood", photo: "courier-cryo-backpack" },
+  { id: "w05-director", n: "05", zh: "主任", en: "Director", suit: "Black lab coat, white shirt, ID on lanyard", zone: "All zones except E without escort", patch: "Chest patch, paper on ink", photo: "tablet-biobank" },
+];
+const tabs = document.getElementById("roleTabs");
+tabs.innerHTML = ROLES.map((r, i) => `<button data-i="${i}" class="${i ? "" : "on"}">${r.n} ${r.en}</button>`).join("");
+function show(i) {
+  const r = ROLES[i];
+  tabs.querySelectorAll("button").forEach((b, j) => b.classList.toggle("on", j === i));
+  const img = document.getElementById("roleImg"); img.src = `assets/img/${r.id}.jpg`; img.alt = `${r.en} wardrobe sheet`;
+  document.getElementById("roleInfo").innerHTML = `
+    <div class="card"><span class="label">${r.n} / Role</span><h3 style="margin-top:10px"><span class="zh" style="font-weight:400">${r.zh}</span> ${r.en}</h3></div>
+    <div class="card"><table class="spec"><tr><td>Suit</td><td>${r.suit}</td></tr><tr><td>Zones</td><td>${r.zone}</td></tr><tr><td>Mark</td><td>${r.patch}</td></tr></table></div>
+    <div class="card photo" style="min-height:200px"><img src="assets/img/${r.photo}-sm.jpg" alt=""></div>`;
+}
+tabs.addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) show(+b.dataset.i); });
+show(0);
+
+// staff ID cards
+function barcode(seed) { let s = seed, x = 0, h = ""; const r = () => (s = (s * 16807) % 2147483647) / 2147483647; while (x < 230) { const w = 1 + Math.floor(r() * 3); h += `<rect x="${x}" y="0" width="${w}" height="34" fill="#11171E"/>`; x += w + 1 + Math.floor(r() * 3); } return `<svg class="bc" viewBox="0 0 234 34" width="100%">${h}</svg>`; }
+const STAFF = [
+  ["李 明", "LI MING", "研究员 RESEARCHER", "LAB D / 基因编辑 GENE EDITING", "BSL-2", "researcher-cleanroom", "GRI-A021"],
+  ["周 雪", "ZHOU XUE", "生物安全官 BSL-3 OFFICER", "LAB E / 生物安全三级 CONTAINMENT", "BSL-3", "researcher-hazard-yellow", "GRI-E005"],
+  ["陈 远", "CHEN YUAN", "主任 DIRECTOR", "LAB F / 数据中心 DATA CENTRE", "ALL", "tablet-biobank", "GRI-F001"],
+  ["王 芳", "WANG FANG", "技术员 TECHNICIAN", "LAB C / 生物样本库 BIOBANK", "BSL-2", "containment-crossbody", "GRI-C114"],
+  ["— —", "COURIER 0217", "快递员 COURIER", "FLEET / 生物样本运输 TRANSPORT", "ROUTE", "courier-cryo-backpack", "GRI-0217"],
+];
+document.getElementById("people").innerHTML = STAFF.map((p, i) => `
+  <div class="idcard"><div class="slot"></div>
+    <div class="head"><span>工作证 / STAFF ID</span><img src="assets/brand/mark-negative.svg" alt=""></div>
+    <div class="body"><div class="ph" style="background-image:url(assets/img/${p[5]}-sm.jpg)"></div>
+      <div class="nm">${p[0]}</div><div style="margin:4px 0 2px">${p[1]} / ${p[2]}</div>
+      <div class="muted">${p[3]}</div><div class="muted">CLEARANCE ${p[4]} / ${p[6]}</div>${barcode(97 + i * 31)}</div></div>`).join("");
+
+// jobs
+const JOBS = [["A / A01", "Long-read sequencing scientist", "基因测序 Gene Sequencing", "Shanghai", "Level 1"], ["B / B02", "Stem line culture lead", "细胞培养 Cell Culture", "Shanghai", "Level 1"], ["D / D04", "Editing pack designer, immunity", "基因编辑 Gene Editing", "Shenzhen", "Level 2"], ["E / E05", "BSL-3 officer, night shift", "生物安全三级 Containment", "Shanghai", "BSL-3"], ["F / F06", "Chain-of-custody engineer", "数据中心 Data Centre", "Singapore", "Level 2"], ["FLEET", "Cold-chain courier, two wheels", "生物样本运输 Transport", "Campus 01", "Route"]];
+document.getElementById("jobs").innerHTML = JOBS.map(j => `<div class="row"><span class="label ink">${j[0]}</span><b style="font-weight:500">${j[1]}</b><span class="zh">${j[2]}</span><span class="muted">${j[3]}</span><span class="chip ${j[4] === "BSL-3" ? "hz" : ""}">${j[4]}</span></div>`).join("");
+</script>
+</body>
+</html>

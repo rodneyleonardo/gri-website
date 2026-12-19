@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sleeve Store · GRI 基因研究所</title>
+<meta name="description" content="GRI Sleeve Store. Base subjects grown to order, biostatic-packed and delivered cold-chain. A fictional concept brand.">
+<link rel="icon" href="assets/brand/mark.svg">
+<link rel="stylesheet" href="assets/css/gri.css">
+<link rel="stylesheet" href="assets/css/store.css">
+</head>
+<body data-page="store">
+<div id="top"></div>
+
+<main>
+  <!-- 01 HERO -->
+  <section class="hero store-hero">
+    <div class="wrap">
+      <div class="title g12">
+        <div class="c3 hero-meta">
+          <span class="label ink">01 / Sleeve Store</span>
+          <span class="label zh">人体基体商店</span>
+          <span class="label">Showroom B2, Campus 01</span>
+        </div>
+        <div class="c9">
+          <p class="zh-big">生命，按需定制。</p>
+          <h1>Life, made<br>to order.</h1>
+        </div>
+      </div>
+      <figure class="frame">
+        <img src="assets/img/sleeve-store.jpg" srcset="assets/img/sleeve-store-sm.jpg 700w, assets/img/sleeve-store.jpg 1800w" sizes="100vw" alt="GRI showroom: five backlit frosted niches, each holding a packaged base subject, under a large 基 character.">
+        <figcaption class="cap">Fig. 01 / Showroom B2 / Five units on display</figcaption>
+      </figure>
+      <div class="g12 hero-under">
+        <div class="c3"><p class="concept"><span class="chip hz">Concept</span><span>Fictional store. Nothing is grown, sold, charged or shipped.</span></p></div>
+        <p class="c5 lead">Base subjects grown from a verified genome, packed in biostatic film at 4°C and delivered by the GRI cold-chain fleet. Choose a line, set the parameters, reserve a growth vat.</p>
+        <div class="c4 hero-cta"><a class="btn solid" href="#catalogue">Browse catalogue</a><a class="link arrow" href="#how">How it works </a></div>
+      </div>
+      <div class="stats g12">
+        <div class="c3"><span class="label">Growth cycle</span><b>240 d</b></div>
+        <div class="c3"><span class="label">Shelf life · <span class="zh">保存</span></span><b>240 <span class="zh">天</span></b></div>
+        <div class="c3"><span class="label">Storage</span><b>4°C</b></div>
+        <div class="c3"><span class="label">Vats in growth, B2</span><b id="vatCount">1,184</b></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 02 CATALOGUE -->
+  <section id="catalogue">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="idx">02 / Catalogue · <span class="zh">目录</span></div>
+        <div class="head-row"><h2>Sleeves in production</h2><p class="muted">Eight lines, one genome reference. Every unit ships blank: no memory, no imprint, no prior owner.</p></div>
+      </div>
+
+      <div class="filters g12" role="group" aria-label="Filter catalogue">
+        <div class="c3 fmeta"><span class="label">Filter</span><p class="label" id="resultCount" aria-live="polite"></p></div>
+        <div class="c9 fctl">
+          <div class="frow"><span class="label">Line</span><div class="tabs" data-filter="line"></div></div>
+          <div class="frow"><span class="label">Sex</span><div class="tabs" data-filter="sex"></div></div>
+          <div class="frow"><span class="label">Grade</span><div class="tabs" data-filter="grade"></div></div>
+          <label class="frow"><span class="label">Sort</span>
+            <select id="sort">
+              <option value="featured">Featured</option>
+              <option value="price-asc">Price, low to high</option>
+              <option value="price-desc">Price, high to low</option>
+              <option value="lead">Lead time, shortest</option>
+            </select>
+          </label>
+        </div>
+      </div>
+      <div class="catalogue" id="grid"></div>
+    </div>
+  </section>
+
+  <!-- 03 ANATOMY OF THE PACK -->
+  <section id="pack" class="tight">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="idx">03 / The pack · <span class="zh">包装</span></div>
+        <div><h2>The film is the product</h2></div>
+      </div>
+      <div class="g12 anatomy">
+        <figure class="c3 reveal">
+          <img src="assets/img/sleeve-close.jpg" srcset="assets/img/sleeve-close-sm.jpg 467w, assets/img/sleeve-close.jpg 1200w" sizes="(max-width: 900px) 100vw, 25vw" alt="Close-up of the frosted biostatic film over a base subject's white t-shirt." loading="lazy">
+          <figcaption class="figcap"><span>Fig. 02 / Film BP-180</span><span>1:1</span></figcaption>
+        </figure>
+        <div class="c4 reveal">
+          <span class="label">Biostatic pack / <span class="zh">生物静滞包装</span></span>
+          <p class="body">One continuous sheet of frosted biostatic film, sealed under reduced pressure and held at 4°C. The subject is sedated, hydrated and metabolically slowed to 3% of baseline for the full shelf life.</p>
+          <div class="index-list">
+            <div class="row"><span class="num">01</span><div><b>Seal + subject line</b><span class="zh">基因研究所</span> (GRI) × BASE SUBJECT, printed in-line during sealing.</div></div>
+            <div class="row"><span class="num">02</span><div><b>Handling band</b><span class="zh">保存期限 240 天</span> · Keep at 4°C · Do not open.</div></div>
+            <div class="row"><span class="num">03</span><div><b>Code 128 barcode</b>Encodes the serial. Scanned at vat exit, fleet loading and at the door.</div></div>
+            <div class="row"><span class="num">04</span><div><b>Material / Size / S/N</b><span class="zh">生物静滞</span>. Size follows height. GRI-H-[subject]-[YYMM]-[variant].</div></div>
+            <div class="row"><span class="num">05</span><div><b>Biostatic badge</b>Film stasis layer passed a 72-hour leak test at the line.</div></div>
+          </div>
+        </div>
+        <figure class="c5 reveal">
+          <img src="assets/img/sleeve-hero.jpg" srcset="assets/img/sleeve-hero-sm.jpg 467w, assets/img/sleeve-hero.jpg 1200w" sizes="(max-width: 900px) 100vw, 42vw" alt="A base subject curled inside a frosted vacuum bag printed 基因研究所 (GRI) × BASE SUBJECT 0217." loading="lazy">
+          <figcaption class="figcap"><span>Fig. 03 / Base Subject 0217, packed</span><span>S/N GRI-H-0217-2612-A</span></figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- 04 CART -->
+  <section id="cart" class="tight">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="idx">04 / Reservation · <span class="zh">预订</span></div>
+        <div class="head-row"><h2>Your cart</h2><p class="label" id="cartMeta"></p></div>
+      </div>
+      <div class="g12 cart-wrap">
+        <div class="c3 cart-side"><span class="label">Held in this browser only. Nothing is sent anywhere.</span></div>
+        <div class="c5 cart-list" id="cartList"></div>
+        <aside class="c4 summary" id="summary" aria-label="Order summary">
+          <span class="label ink">Delivery · <span class="zh">配送</span></span>
+          <div id="deliveryOpts">
+            <label class="opt on"><input type="radio" name="dlv" value="fleet" checked><div>Cold-chain, GRI fleet<small>Sealed pod at 2 to 6°C, logged every 30 s. Signature on the pod, not the person.</small><a href="fleet.html" class="link arrow">See the fleet </a></div><span>¥ 18,000</span></label>
+            <label class="opt"><input type="radio" name="dlv" value="collect"><div>Collect, Showroom B2<small>Campus 01. Decant suite booked for 90 minutes. Bring nothing.</small></div><span>Included</span></label>
+          </div>
+          <label class="field slot"><span class="label">Delivery slot, after growth completes</span>
+            <select id="slot"></select>
+          </label>
+          <div class="rows" id="rows"></div>
+          <button class="btn solid" id="reserveBtn">Reserve sleeve (concept)</button>
+          <p class="disclaimer">Concept checkout. No payment, address or personal data is requested or stored.</p>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- 05 HOW IT WORKS -->
+  <section id="how" class="tight">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="idx">05 / Process · <span class="zh">流程</span></div>
+        <div class="head-row"><h2>How it works</h2><p class="muted">Four steps, one serial. The S/N on your label is issued at step 01 and never changes.</p></div>
+      </div>
+      <div class="index-list steps">
+        <div class="row reveal"><span class="c3 label">Day 0</span><span class="c1 num">01</span><h3 class="c3">Order <span class="zh">下单</span></h3><p class="c5">Select a line and set parameters. A growth vat is reserved in Building B2 and your serial is issued.</p></div>
+        <div class="row reveal"><span class="c3 label">Day 1 to 240</span><span class="c1 num">02</span><h3 class="c3">Grow 240 days <span class="zh">培育</span></h3><p class="c5">Accelerated somatic growth from the 0217 reference genome. Monthly status is posted against your client code.</p></div>
+        <div class="row reveal"><span class="c3 label">Day 241 to 243</span><span class="c1 num">03</span><h3 class="c3">Biostatic pack <span class="zh">静滞包装</span></h3><p class="c5">Sedated, cooled to 4°C, sealed in frosted film. Label printed in-line. 72-hour leak test before release.</p></div>
+        <div class="row reveal"><span class="c3 label">Day 244 +</span><span class="c1 num">04</span><h3 class="c3">Cold-chain delivery <span class="zh">冷链配送</span></h3><p class="c5">Loaded into a sealed pod and driven by the <a href="fleet.html">GRI fleet</a>. Pod temperature is visible to you in real time.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 06 FAQ -->
+  <section id="faq" class="tight">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="idx">06 / Questions · <span class="zh">常见问题</span></div>
+        <div><h2>FAQ</h2></div>
+      </div>
+      <div class="g12">
+        <div class="c3"><p class="label">Reviewed quarterly by GRI Client Compliance. If your question is not here, it has probably been asked and declined.</p></div>
+        <div class="c9 faq" id="faqList"></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- product modal -->
+<div class="modal" id="pmodal" role="dialog" aria-modal="true" aria-labelledby="pmTitle">
+  <div class="box pm" id="pmBox"></div>
+</div>
+<!-- checkout modal -->
+<div class="modal" id="cmodal" role="dialog" aria-modal="true" aria-label="Concept reservation">
+  <div class="box co" id="coBox"></div>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<div id="foot"></div>
+<script src="assets/js/site.js"></script>
+<script src="assets/js/store.js"></script>
+</body>
+</html>

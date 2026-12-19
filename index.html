@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GRI 基因研究所 · Genetic Research Institute</title>
+<meta name="description" content="GRI / 基因研究所 / Genetic Research Institute. Life, made to order. A concept biotech brand by Rodney Leonardo.">
+<meta property="og:title" content="GRI 基因研究所 · Genetic Research Institute">
+<meta property="og:description" content="生命，按需定制。 Life, made to order.">
+<meta property="og:image" content="assets/img/campus-pylon.jpg">
+<link rel="icon" href="assets/brand/mark.svg">
+<link rel="stylesheet" href="assets/css/gri.css">
+<style>
+  .stats .card b { display: block; font-size: clamp(28px, 3vw, 46px); font-weight: 400; letter-spacing: -.04em; line-height: 1; margin: 18px 0 8px; }
+  .dept { min-height: 250px; display: flex; flex-direction: column; justify-content: space-between; }
+  .dept .corner svg { width: 40px; height: 40px; }
+  .dept h4 { font-family: var(--zh); font-size: 22px; font-weight: 400; margin: 26px 0 4px; }
+  .dept .en { font-size: 12px; letter-spacing: .08em; text-transform: uppercase; font-weight: 500; }
+  .dept p { font-size: 12.5px; color: var(--steel); margin: 12px 0 0; }
+  .explore a { text-decoration: none; display: block; position: relative; border-radius: var(--r); overflow: hidden; aspect-ratio: 4/5; background: var(--ink); color: var(--paper); }
+  .explore a img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: opacity .3s; opacity: .9; }
+  .explore a:hover img { opacity: 1; }
+  .explore a::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(17,23,30,0) 40%, rgba(17,23,30,.8)); }
+  .explore .t { position: absolute; left: 22px; right: 22px; bottom: 20px; z-index: 2; }
+  .explore .t .label { color: rgba(250,250,250,.75); }
+  .explore .t h3 { font-size: 24px; margin: 6px 0 4px; }
+  .explore .t .chip { border-color: rgba(250,250,250,.6); }
+  .split { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--gut); align-items: stretch; } .split > :first-child { grid-column: span 7; } .split > :last-child { grid-column: span 5; }
+  @media (max-width: 900px) { .split > * { grid-column: 1 / -1 !important; } }
+  .mosaic { display: grid; grid-template-columns: 2fr 1fr 1fr; grid-template-rows: 280px 280px; gap: var(--gut); }
+  .mosaic .card:first-child { grid-row: span 2; }
+  @media (max-width: 900px) { .mosaic { grid-template-columns: 1fr 1fr; grid-template-rows: 240px 240px 240px; } .mosaic .card:first-child { grid-column: span 2; grid-row: auto; } }
+  .cap { position: absolute; left: 16px; bottom: 14px; z-index: 2; color: var(--paper); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; text-shadow: 0 1px 8px rgba(0,0,0,.5); }
+  .news article { border-top: 1px solid var(--ink); padding-top: 12px; }
+  .news h3 { font-size: 18px; margin: 10px 0; text-transform: none; }
+  .news img { border-radius: 12px; aspect-ratio: 3/2; object-fit: cover; width: 100%; margin-bottom: 14px; }
+  .banner { display: grid; grid-template-columns: 1fr 1fr; gap: 0; border-radius: var(--r); overflow: hidden; background: var(--ink); color: var(--paper); }
+  .banner .bars { padding: 30px; }
+  .banner .txt { padding: clamp(28px, 4vw, 56px); display: flex; flex-direction: column; justify-content: center; }
+  @media (max-width: 800px) { .banner { grid-template-columns: 1fr; } }
+  .prod { position: relative; border-radius: var(--r); overflow: hidden; min-height: 620px; background: #EDEDED; }
+  .prod img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+</style>
+</head>
+<body data-page="home">
+<div id="top"></div>
+
+<section class="hero"><div class="wrap">
+  <div class="title g12">
+    <div class="c3"><div class="label">00 / Institute</div><div class="label" style="margin-top:6px">Campus 01 / Est. 2024</div></div>
+    <div class="c9">
+      <h1>Life, made<br>to order.</h1>
+      <div class="zh" style="font-size:clamp(20px,2.2vw,32px);font-weight:300;margin:16px 0 0">生命，按需定制。</div>
+    </div>
+  </div>
+  <div class="g12" style="margin-bottom:16px;align-items:end">
+    <div class="c3 label">GRI-0217 / B2<br>31.2304° N / 121.4737° E</div>
+    <div class="c5"><p class="muted" style="margin:0">基因研究所 reads, edits, grows and delivers human life to order. Six departments, one record per life.</p></div>
+    <div class="c4" style="display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end">
+      <a class="btn solid" href="store.html">Order a sleeve</a><a class="btn" href="lab.html">Lab tour 3D</a>
+    </div>
+  </div>
+  <div class="frame"><img src="assets/img/campus-pylon.jpg" alt="The GRI campus pylon in the snow, glass laboratory building behind it"><span class="cap">Fig. 01 / Campus 01 / Pylon</span></div>
+</div></section>
+
+<div class="ticker" aria-hidden="true"><div>
+  <b>GRI-0217 / Base subject batch 2612 released to cold chain</b><b>基因测序 / 4,812 genomes read this week</b><b>BSL-3 / E05 / negative pressure nominal</b><b>生物样本库 / -80.2°C / 96 of 96 slots</b><b>Fleet / GRI-T-0217 en route Shanghai → Shenzhen</b><b>Sleeve store / lead time 240 days</b><b>细胞培养 / 37°C / CO₂ 5%</b>
+</div></div>
+
+<section id="institute"><div class="wrap">
+  <div class="sec-head"><h2>The Institute</h2><span class="idx">01 / Overview / 概述</span></div>
+  <div class="split">
+    <div class="card reveal" style="padding:clamp(26px,4vw,48px)">
+      <div class="label">Overview / 概述</div>
+      <p style="font-size:clamp(17px,1.6vw,22px);line-height:1.45;margin:18px 0 24px">GRI, 基因研究所, is the next frontier in biotech: China's heritage of scholarship and precision, joined to the newest genetic technology. We read, edit, grow and deliver human life to order.</p>
+      <p class="muted">Every base subject begins as a sequence in Department A and leaves Campus 01 as a sealed, biostatic sleeve in a GRI cold-chain vehicle. In between: 240 days of growth, 6 departments, one record per life.</p>
+      <p class="muted">The mark is the character 基, foundation, the first half of 基因, gene. It is built from straight stacked bars with soft corners, like racks, trays and base pairs. One mark, one weight, always inside the rounded square.</p>
+      <div style="display:flex;gap:10px;margin-top:22px;flex-wrap:wrap"><a class="btn" href="about.html">People + wardrobe</a><a class="btn" href="research.html#studies">Genetic studies</a></div>
+    </div>
+    <div class="grid g2 stats">
+      <div class="card ink reveal"><div class="label">Genomes sequenced</div><b data-count="1284000">0</b><span class="muted">since 2024</span></div>
+      <div class="card reveal"><div class="label">Growth cycle</div><b>240<span style="font-size:.4em"> days</span></b><span class="muted">保存 240 天 biostatic</span></div>
+      <div class="card reveal"><div class="label">Departments</div><b>A–F</b><span class="muted">Campus 01, Building B2</span></div>
+      <div class="card hazard reveal"><div class="label">Containment</div><b>BSL-3</b><span>Authorised personnel only</span></div>
+    </div>
+  </div>
+</div></section>
+
+<section id="departments" style="padding-top:0"><div class="wrap">
+  <div class="sec-head"><h2>Departments</h2><span class="idx">02 / Departments / 部门</span></div>
+  <div class="grid g3" id="deptGrid"></div>
+</div></section>
+
+<section id="explore" style="padding-top:0"><div class="wrap">
+  <div class="sec-head"><h2>Explore GRI</h2><span class="idx">03 / Explore</span></div>
+  <div class="grid g4 explore">
+    <a href="research.html" class="reveal"><img src="assets/img/pipette-sample-sm.jpg" alt=""><div class="t"><span class="label">02 / Research</span><h3>DNA + Cell 3D</h3><span class="chip">Interactive</span></div></a>
+    <a href="store.html" class="reveal"><img src="assets/img/sleeve-hero-sm.jpg" alt=""><div class="t"><span class="label">03 / Store</span><h3>Sleeve Store</h3><span class="chip">Configure</span></div></a>
+    <a href="fleet.html" class="reveal"><img src="assets/img/bike-ride-campus-sm.jpg" alt=""><div class="t"><span class="label">04 / Fleet</span><h3>Truck, Bike, Motorbike</h3><span class="chip">3D models</span></div></a>
+    <a href="lab.html" class="reveal"><img src="assets/img/biobank-pods-sm.jpg" alt=""><div class="t"><span class="label">05 / Lab</span><h3>Walk the lab</h3><span class="chip">First person 3D</span></div></a>
+  </div>
+</div></section>
+
+<section id="product" style="padding-top:0"><div class="wrap">
+  <div class="sec-head"><h2>The Product</h2><span class="idx">04 / Product / 产品</span></div>
+  <div class="split">
+    <div class="prod reveal"><img src="assets/img/sleeve-hero.jpg" alt="A base subject sleeve sealed in a frosted biostatic bag"></div>
+    <div class="grid" style="gap:18px">
+      <div class="card reveal">
+        <div class="label">Base Subject / 基础样本</div>
+        <h3 style="font-size:30px;margin:12px 0 14px">A body, ready to wear.</h3>
+        <p class="muted">Grown to order from a sequenced base genome, edited to your specification, sealed in biostatic film and delivered at 4°C. Each sleeve carries its own label: seal, barcode, material, size and a serial number that never repeats.</p>
+        <table class="spec"><tr><td>Material</td><td><span class="zh">生物静滞</span> / Biostatic</td></tr><tr><td>Size</td><td>180 × 95 cm</td></tr><tr><td>Shelf life</td><td><span class="zh">保存 240 天</span></td></tr><tr><td>S/N</td><td>GRI-H-0217-2612-A</td></tr></table>
+        <div style="margin-top:22px;display:flex;gap:10px;flex-wrap:wrap"><a class="btn solid" href="store.html">Open the store</a><a class="btn" href="store.html#how">How it works</a></div>
+      </div>
+      <div class="card photo reveal" style="min-height:300px;position:relative"><img src="assets/img/sleeve-store-sm.jpg" alt="The GRI sleeve store"><span class="cap">Store / Campus 01 / Ground floor</span></div>
+    </div>
+  </div>
+</div></section>
+
+<section id="campus" style="padding-top:0"><div class="wrap">
+  <div class="sec-head"><h2>Campus 01</h2><span class="idx">05 / Campus / 园区</span></div>
+  <div class="mosaic">
+    <div class="card photo reveal" style="position:relative"><img src="assets/img/cell-culture-building.jpg" alt="Cell culture building B"><span class="cap">B / 细胞培养 / Cell culture building</span></div>
+    <div class="card photo reveal" style="position:relative"><img src="assets/img/biobank-building-night-sm.jpg" alt="Biobank building at night"><span class="cap">C / 生物样本库 / Biobank</span></div>
+    <div class="card photo reveal" style="position:relative"><img src="assets/img/biobank-pods-sm.jpg" alt="Biobank pods"><span class="cap">C-01 / Cryo pods</span></div>
+    <div class="card photo reveal" style="position:relative"><img src="assets/img/truck-hero-sm.jpg" alt="GRI truck"><span class="cap">Fleet / GRI-T-0217</span></div>
+    <div class="card photo reveal" style="position:relative"><img src="assets/img/bike-ride-campus-sm.jpg" alt="Courier bike on campus"><span class="cap">Courier / GRI-B</span></div>
+  </div>
+</div></section>
+
+<section id="news" style="padding-top:0"><div class="wrap">
+  <div class="sec-head"><h2>Notices</h2><span class="idx">06 / Notices / 公告</span></div>
+  <div class="grid g3 news">
+    <article class="reveal"><img src="assets/img/truck-hero-sm.jpg" alt=""><span class="label">2026-12-19 / Fleet</span><h3>GRI-T-0217 enters service: a pressurised biostatic pod for 24 sleeves.</h3><p class="muted">The new cold-chain trailer keeps every sleeve at 4°C between Campus 01 and the Shenzhen store.</p></article>
+    <article class="reveal"><img src="assets/img/researcher-hazard-yellow-sm.jpg" alt=""><span class="label">2026-12-12 / BSL-3</span><h3>Containment E05 recertified for another 36 months.</h3><p class="muted">Negative pressure, airlocks and suit protocols passed with zero findings. Yellow still means stop.</p></article>
+    <article class="reveal"><img src="assets/img/petri-cell-culture-sm.jpg" alt=""><span class="label">2026-12-02 / Research</span><h3>Study GRI-S-031: cold-tolerance edit holds at -12°C.</h3><p class="muted">Phase II results from Department D. The edit ships as an option in the sleeve configurator.</p></article>
+  </div>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap">
+  <div class="banner reveal">
+    <div class="bars" id="bars" aria-hidden="true"></div>
+    <div class="txt">
+      <span class="label" style="color:#9AA0A8">Contact / 联系</span>
+      <h2 style="margin:12px 0 16px">Visit Campus 01</h2>
+      <p style="color:#C9CBCF">Tours of Building B2 run daily, in person or in 3D. Departments A to D are open to visitors. E is not.</p>
+      <div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn light" href="lab.html">Start the 3D tour</a><a class="btn hz" href="about.html#careers">Careers</a></div>
+    </div>
+  </div>
+</div></section>
+
+<div id="foot"></div>
+<script src="assets/js/site.js"></script>
+<script src="assets/js/icons.js"></script>
+<script>
+  // departments
+  document.getElementById("deptGrid").innerHTML = GRI.DEPTS.map(d => `
+    <div class="card dept reveal ${d.hazard ? "hazard" : ""}">
+      <div class="corner">${GRI.icon(d.icon, "#11171E")}</div>
+      <div><div class="dept-letter">${d.k}</div><h4>${d.zh}</h4><div class="en">${d.en}</div><p>${d.txt}</p></div>
+      <div class="label" style="margin-top:18px">${d.code}</div>
+    </div>`).join("");
+  document.querySelectorAll("#deptGrid .reveal").forEach(el => setTimeout(() => el.classList.add("in"), 60));
+  // stacked-bar pattern (from the strokes of 基)
+  (function () {
+    let s = 7, rnd = () => (s = (s * 16807) % 2147483647) / 2147483647, h = "";
+    for (let i = 0; i < 16; i++) { let row = "", x = 0; while (x < 96) { const w = 6 + Math.floor(rnd() * 22), g = 2 + Math.floor(rnd() * 6); if (x + w > 100) break; row += `<span style="position:absolute;left:${x}%;width:${w}%;height:100%;background:#FAFAFA;border-radius:3px"></span>`; x += w + g; } h += `<div style="position:relative;height:9px">${row}</div>`; }
+    document.getElementById("bars").innerHTML = `<div style="display:flex;flex-direction:column;gap:9px">${h}</div>`;
+  })();
+  // count up
+  document.querySelectorAll("[data-count]").forEach(el => {
+    const n = +el.dataset.count, t0 = performance.now();
+    const step = t => { const p = Math.min(1, (t - t0) / 1600), v = Math.round(n * (1 - Math.pow(1 - p, 3))); el.textContent = v.toLocaleString("en-US"); if (p < 1) requestAnimationFrame(step); };
+    requestAnimationFrame(step);
+  });
+</script>
+</body>
+</html>

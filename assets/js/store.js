@@ -1,0 +1,604 @@
+// GRI Sleeve Store: catalogue, product configurator, cart and concept checkout.
+// Fictional. Collects no personal data; the cart lives in localStorage via GRI.cart (site.js).
+(function () {
+  "use strict";
+
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
+  const yen = (n) => "¥ " + Math.round(n).toLocaleString("en-US");
+  const IMG = "assets/img/";
+  const SEAL = "assets/brand/mark.svg";
+  const BADGE = IMG + "biostatic-badge.png";
+  const now = new Date();
+  const YYMM = String(now.getFullYear()).slice(2) + String(now.getMonth() + 1).padStart(2, "0");
+
+  /* ---------- option tables ---------- */
+  const SKIN = [
+    { n: "Tone 01", c: "#F1D8C4" }, { n: "Tone 02", c: "#E6BE9E" }, { n: "Tone 03", c: "#CF9E78" },
+    { n: "Tone 04", c: "#AE7952" }, { n: "Tone 05", c: "#875839" }, { n: "Tone 06", c: "#5B3C29" },
+  ];
+  const EYES = [
+    { n: "Brown", c: "#5A3A22", p: 0 }, { n: "Black", c: "#1E1A18", p: 0 }, { n: "Hazel", c: "#8A6A3A", p: 0 },
+    { n: "Grey", c: "#8D949B", p: 40000 }, { n: "Blue", c: "#5C7FA3", p: 40000 }, { n: "Green", c: "#5F7F5A", p: 40000 },
+  ];
+  const HAIR = [
+    { n: "Black", c: "#1A1714", p: 0 }, { n: "Dark brown", c: "#3B2A20", p: 0 }, { n: "Chestnut", c: "#6B4128", p: 0 },
+    { n: "Ash", c: "#9A9086", p: 0 }, { n: "Platinum", c: "#DCD5C6", p: 20000 }, { n: "None", c: null, p: 0 },
+  ];
+  const AGES = [
+    { v: 18, p: 60000, d: 0 }, { v: 25, p: 0, d: 0 }, { v: 32, p: 120000, d: 30 }, { v: 40, p: 240000, d: 60 },
+  ];
+  const BUILDS = [
+    { k: "lean", n: "Lean", f: 0.86, p: 0 }, { k: "standard", n: "Standard", f: 1, p: 0 },
+    { k: "athletic", n: "Athletic", f: 1.12, p: 180000 }, { k: "dense", n: "Dense", f: 1.24, p: 90000 },
+  ];
+  const ENH = [
+    { k: "immune", code: "IM-4", n: "Immune pack", zh: "免疫包", d: "Adaptive immunity pre-primed against 212 catalogued pathogens.", p: 320000 },
+    { k: "sleep", code: "SR-5", n: "Sleep reduction", zh: "睡眠缩减", d: "Full restoration in five hours. Dreams shortened, not removed.", p: 540000 },
+    { k: "cold", code: "CT-2", n: "Cold tolerance", zh: "耐寒", d: "Brown fat ratio raised 3×. Comfortable to −20°C without layers.", p: 260000 },
+    { k: "telomere", code: "TH-1", n: "Telomere hold", zh: "端粒维持", d: "Cellular ageing slowed to 0.6× for the first forty years.", p: 880000 },
+    { k: "optic", code: "OS-3", n: "Optic sharpening", zh: "视觉增强", d: "Fourth cone type. 20/10 acuity. Fluorescent light becomes unpleasant.", p: 410000 },
+    { k: "myo", code: "MY-1", n: "Myostatin dampening", zh: "肌肉增益", d: "Lean mass +18% with no training load. Appetite +22%.", p: 380000 },
+  ];
+
+  /* ---------- catalogue ---------- */
+  const PRODUCTS = [
+    {
+      id: "m0217", code: "0217", line: "base", sub: "BASE SUBJECT", name: "Base Subject M-0217", zh: "标准基体 · 男",
+      sex: "M", grade: "consumer", price: 1280000, lead: 240, stock: ["In growth · 14", "live"],
+      img: "sleeve-hero", pose: "fetal", h: 180, hr: [172, 190], build: "standard", skin: 1, hair: 0, eye: 0, age: 25,
+      desc: "The reference unit. Every other line is measured against this one. Balanced, quiet, easy to decant.",
+      genome: "GRI-H ref. 0217 · XY · 3.1 Gb", mass: "71 kg at decant",
+    },
+    {
+      id: "f0218", code: "0218", line: "base", sub: "BASE SUBJECT", name: "Base Subject F-0218", zh: "标准基体 · 女",
+      sex: "F", grade: "consumer", price: 1280000, lead: 240, stock: ["In growth · 11", "live"],
+      pose: "fetal", h: 168, hr: [158, 178], build: "standard", skin: 0, hair: 1, eye: 0, age: 25,
+      desc: "Female reference unit, sequenced alongside 0217. Same film, same shelf life, same silence.",
+      genome: "GRI-H ref. 0218 · XX · 3.0 Gb", mass: "58 kg at decant",
+    },
+    {
+      id: "a0301", code: "0301", line: "athlete", sub: "ATHLETE SUBJECT", name: "Athlete A-0301", zh: "运动系列",
+      sex: "M", grade: "consumer", price: 2460000, lead: 300, stock: ["Waitlist · 3", ""],
+      pose: "seated", h: 186, hr: [176, 198], build: "athletic", skin: 2, hair: 0, eye: 0, age: 25, incl: ["myo"],
+      desc: "Fast-twitch dominant, VO₂ max 78 at decant. Arrives conditioned. Needs feeding within the hour.",
+      genome: "GRI-H ref. 0217-A · XY · 3.1 Gb", mass: "84 kg at decant",
+    },
+    {
+      id: "l0412", code: "0412", line: "longevity", sub: "LONGEVITY SUBJECT", name: "Longevity L-0412", zh: "长寿系列",
+      sex: "F", grade: "consumer", price: 3900000, lead: 360, stock: ["Last 2 vats", "hz"],
+      pose: "straight", h: 172, hr: [160, 182], build: "lean", skin: 3, hair: 3, eye: 3, age: 25, incl: ["telomere", "immune"],
+      desc: "Built to be kept. Telomere hold and immune pack as standard. Projected service life: 140 years.",
+      genome: "GRI-H ref. 0412 · XX · 3.0 Gb", mass: "57 kg at decant",
+    },
+    {
+      id: "n0233", code: "0233", line: "northern", sub: "NORTHERN SUBJECT", name: "Northern N-0233", zh: "寒带系列",
+      sex: "M", grade: "consumer", price: 1740000, lead: 260, stock: ["In growth · 9", "live"],
+      pose: "seated", h: 182, hr: [172, 192], build: "dense", skin: 0, hair: 3, eye: 3, age: 32, incl: ["cold"],
+      desc: "Developed for the Harbin and Ürümqi offices. Cold tolerance as standard. Shivers at −20°C, not before.",
+      genome: "GRI-H ref. 0233 · XY · 3.1 Gb", mass: "86 kg at decant",
+    },
+    {
+      id: "c0160", code: "0160", line: "compact", sub: "COMPACT SUBJECT", name: "Compact C-0160", zh: "紧凑型",
+      sex: "Any", grade: "clinical", price: 960000, lead: 200, stock: ["In stock · 6", "live"],
+      pose: "fetal", h: 160, hr: [150, 166], build: "lean", skin: 2, hair: 1, eye: 2, age: 25,
+      desc: "Rapid-deploy sleeve for clinical re-sleeving. Fits a standard courier pod. Rated 48 h cold-chain.",
+      genome: "GRI-H ref. 0160 · selectable · 3.0 Gb", mass: "49 kg at decant",
+    },
+    {
+      id: "r0500", code: "0500", line: "research", sub: "RESEARCH SUBJECT", name: "Research R-0500", zh: "科研级",
+      sex: "Any", grade: "research", price: 880000, lead: 180, stock: ["Institutions only", ""],
+      img: "specimen-pouch-face", pose: "straight", h: 175, hr: [165, 185], build: "standard", skin: 1, hair: 0, eye: 0, age: 25, noEnh: true,
+      desc: "Unmodified by protocol. Sold to accredited institutions for longitudinal study. Specimen tag GRI-C112.",
+      genome: "GRI-H ref. 0500 · selectable · 3.1 Gb", mass: "64 kg at decant",
+    },
+    {
+      id: "b0000", code: "0000", line: "bespoke", sub: "BESPOKE SUBJECT", name: "Bespoke B-0000", zh: "定制系列",
+      sex: "Any", grade: "consumer", price: 4800000, lead: 420, stock: ["Made to order", ""],
+      img: "ad-life-made-to-order", pos: "50% 100%", pose: "fetal", h: 178, hr: [150, 200], build: "standard", skin: 2, hair: 2, eye: 2, age: 25,
+      desc: "Every parameter open, full height range, any enhancement. Includes two consultations with the B2 design desk.",
+      genome: "GRI-H ref. client-selected · 3.0–3.1 Gb", mass: "Per specification",
+    },
+  ];
+  const BY_ID = Object.fromEntries(PRODUCTS.map((p) => [p.id, p]));
+  const LINES = [["all", "All"], ["base", "Base"], ["athlete", "Athlete"], ["longevity", "Longevity"], ["northern", "Northern"], ["compact", "Compact"], ["research", "Research"], ["bespoke", "Bespoke"]];
+  const SEXES = [["all", "All"], ["M", "Male"], ["F", "Female"], ["Any", "Selectable"]];
+  const GRADES = [["all", "All"], ["consumer", "Consumer"], ["clinical", "Clinical"], ["research", "Research"]];
+  const GRADE_N = { consumer: "Consumer grade", clinical: "Clinical grade", research: "Research grade" };
+
+  /* ---------- small utilities ---------- */
+  function hash(str) { let h = 2166136261; for (let i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; }
+  const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+
+  // Code 128-style barcode: real start/stop guards, deterministic 11-module glyphs per character.
+  const GLYPHS = (() => {
+    const out = [];
+    for (let i = 0; i < 4096; i++) {
+      const w = [0, 1, 2, 3, 4, 5].map((k) => ((i >> (k * 2)) & 3) + 1);
+      if (w.reduce((a, b) => a + b, 0) === 11) out.push(w);
+    }
+    return out;
+  })();
+  function barcode(text, cls = "") {
+    const seq = [[2, 1, 1, 2, 1, 4]];
+    let check = 104;
+    for (let i = 0; i < text.length; i++) {
+      const c = text.charCodeAt(i);
+      seq.push(GLYPHS[(c * 7919) % GLYPHS.length]);
+      check += (c - 32) * (i + 1);
+    }
+    seq.push(GLYPHS[(check % 103) * 37 % GLYPHS.length]);
+    seq.push([2, 3, 3, 1, 1, 1, 2]);
+    let x = 10, rects = "";
+    seq.forEach((g) => g.forEach((w, j) => { if (j % 2 === 0) rects += `<rect x="${x}" y="0" width="${w}" height="40"/>`; x += w; }));
+    const W = x + 10;
+    return `<svg class="${cls}" viewBox="0 0 ${W} 40" preserveAspectRatio="none" shape-rendering="crispEdges" aria-label="Barcode ${esc(text)}" role="img"><g fill="#11171E">${rects}</g></svg>`;
+  }
+
+  /* ---------- configuration ---------- */
+  function defaults(p) {
+    return { sex: p.sex === "Any" ? "F" : p.sex, age: p.age, h: p.h, build: p.build, skin: p.skin, eye: p.eye, hair: p.hair, enh: [] };
+  }
+  const isDefault = (p, c) => JSON.stringify(c) === JSON.stringify(defaults(p));
+  function serial(p, c) {
+    const letter = isDefault(p, c) ? "A" : String.fromCharCode(66 + (hash(p.id + JSON.stringify(c)) % 25));
+    return `GRI-H-${p.code}-${YYMM}-${letter}`;
+  }
+  const bagSize = (c) => `${c.h}×${Math.round(c.h * 0.528)} CM`;
+  function priceOf(p, c) {
+    let t = p.price;
+    // surcharges apply only when a parameter departs from the line's reference unit
+    if (c.age !== p.age) t += AGES.find((a) => a.v === c.age).p;
+    if (c.build !== p.build) t += BUILDS.find((b) => b.k === c.build).p;
+    if (c.eye !== p.eye) t += EYES[c.eye].p;
+    if (c.hair !== p.hair) t += HAIR[c.hair].p;
+    t += Math.abs(c.h - p.h) * 6000;
+    c.enh.forEach((k) => { if (!(p.incl || []).includes(k)) t += ENH.find((e) => e.k === k).p; });
+    return t;
+  }
+  function leadOf(p, c) { return p.lead + Math.max(0, AGES.find((a) => a.v === c.age).d - AGES.find((a) => a.v === p.age).d) + c.enh.length * 10; }
+  function cfgSummary(p, c) {
+    const parts = [c.sex === "M" ? "Male" : "Female", `Age ${c.age}`, `${c.h} cm`, BUILDS.find((b) => b.k === c.build).n, SKIN[c.skin].n, `${EYES[c.eye].n} eyes`, HAIR[c.hair].n === "None" ? "No hair" : `${HAIR[c.hair].n} hair`];
+    const enh = [...(p.incl || []), ...c.enh.filter((k) => !(p.incl || []).includes(k))];
+    if (enh.length) parts.push(enh.map((k) => ENH.find((e) => e.k === k).code).join(" + "));
+    return parts.join(" · ");
+  }
+
+  /* ---------- frosted bag render ---------- */
+  const POSES = {
+    fetal: { head: [80, 96, 20], hairOff: [-6, -6], longHair: [[70, 104], [62, 128]], segs: [
+      [[[78, 112], [66, 140], [72, 160]], 13, "skin"], [[[96, 118], [132, 166]], 46, "shirt"], [[[128, 176], [92, 204]], 34, "shorts"],
+      [[[90, 208], [116, 258]], 21, "skin"], [[[116, 258], [136, 266]], 11, "skin"], [[[112, 130], [96, 168], [74, 178]], 13, "skin"]] },
+    seated: { head: [94, 84, 20], hairOff: [-4, -7], longHair: [[88, 96], [84, 126]], segs: [
+      [[[84, 118], [92, 160], [140, 170]], 12, "skin"], [[[96, 112], [102, 186]], 46, "shirt"], [[[106, 188], [150, 168]], 34, "shorts"],
+      [[[152, 168], [150, 240]], 21, "skin"], [[[150, 242], [168, 248]], 11, "skin"], [[[110, 118], [132, 150], [156, 196]], 13, "skin"]] },
+    straight: { head: [100, 62, 19], hairOff: [0, -7], longHair: [[100, 66], [100, 100]], segs: [
+      [[[90, 190], [89, 262]], 18, "skin"], [[[110, 190], [111, 262]], 18, "skin"], [[[89, 264], [84, 272]], 9, "skin"], [[[111, 264], [116, 272]], 9, "skin"],
+      [[[100, 160], [100, 192]], 48, "shorts"], [[[100, 96], [100, 160]], 50, "shirt"], [[[74, 98], [70, 176]], 13, "skin"], [[[126, 98], [130, 176]], 13, "skin"]] },
+  };
+  function figure(pose, c) {
+    const P = POSES[pose] || POSES.fetal;
+    const b = BUILDS.find((x) => x.k === c.build).f;
+    const fem = c.sex === "F";
+    const col = { skin: SKIN[c.skin].c, shirt: "#FDFDFC", shorts: "#F2F2F0" };
+    const s = (1.12 * c.h / 180).toFixed(3);
+    const path = (pts) => "M" + pts.map((q) => q.join(" ")).join("L");
+    let g = "";
+    const hair = HAIR[c.hair].c;
+    if (fem && hair) g += `<path d="${path(P.longHair)}" stroke="${hair}" stroke-width="30" stroke-linecap="round" fill="none"/>`;
+    P.segs.forEach(([pts, w, k]) => {
+      let ww = w * b;
+      if (fem && k === "shirt") ww *= 0.88;
+      g += `<path d="${path(pts)}" stroke="rgba(17,23,30,.10)" stroke-width="${(ww + 3).toFixed(1)}" stroke-linecap="round" stroke-linejoin="round" fill="none"/>`;
+      g += `<path d="${path(pts)}" stroke="${col[k]}" stroke-width="${ww.toFixed(1)}" stroke-linecap="round" stroke-linejoin="round" fill="none"/>`;
+    });
+    const [hx, hy, hr] = P.head;
+    g += `<circle cx="${hx}" cy="${hy}" r="${hr + 1.5}" fill="rgba(17,23,30,.10)"/><circle cx="${hx}" cy="${hy}" r="${hr}" fill="${col.skin}"/>`;
+    if (hair) g += `<circle cx="${hx + P.hairOff[0]}" cy="${hy + P.hairOff[1]}" r="${hr * 0.9}" fill="${hair}"/>`;
+    return `<svg class="fig" viewBox="0 0 200 300" aria-hidden="true"><rect width="200" height="300" fill="#ECECEA"/><ellipse cx="108" cy="190" rx="70" ry="100" fill="#F6F6F4"/><g transform="translate(105 170) scale(${s}) translate(-105 -170)">${g}</g></svg>`;
+  }
+  function bag(p, c) {
+    const sn = serial(p, c);
+    return `<div class="bag" aria-hidden="true"><div class="inner">${figure(p.pose, c)}<div class="film"></div><div class="zip"></div>
+      <div class="print top"><div class="t1"><img src="${SEAL}" alt=""><span class="zh">基因研究所</span>(GRI) × ${p.sub} ${p.code}</div>
+      <div class="t2"><span class="zh">标准人体样本</span> · ${p.sub} FOR STORAGE AND TRANSPORT<br>(<span class="zh">保存期限 240 天</span> · KEEP AT 4°C · DO NOT OPEN)</div></div>
+      <div class="print bottom"><div><div class="bc">${barcode(sn)}</div><div class="meta">MATERIAL: <span class="zh">生物静滞</span><br>SIZE: ${bagSize(c)}<br>S/N: ${sn}</div></div><img class="badge" src="${BADGE}" alt=""></div>
+    </div></div>`;
+  }
+  function labelReplica(p, c) {
+    const sn = serial(p, c);
+    return `<div class="hd"><img src="${SEAL}" alt="GRI seal"><span><span class="zh">基因研究所</span> (GRI) × ${p.sub} ${p.code}</span></div>
+      <div class="sub"><span class="zh">标准人体样本</span> · ${p.sub} for storage and transport<br>(<span class="zh">保存期限 240 天</span> · Keep at 4°C · Do not open)</div>
+      <div class="ft"><div style="min-width:0">${barcode(sn)}<div>Material: <span class="zh">生物静滞</span> (biostatic)</div><div>Size: ${bagSize(c)}</div><div>S/N: <span class="sn" id="snOut">${sn}</span></div></div>
+      <img class="badge" src="${BADGE}" alt="BIOSTATIC badge"></div>`;
+  }
+
+  /* ---------- catalogue grid ---------- */
+  const state = { line: "all", sex: "all", grade: "all", sort: "featured" };
+  function buildFilters() {
+    const defs = { line: LINES, sex: SEXES, grade: GRADES };
+    $$("[data-filter]").forEach((el) => {
+      const key = el.dataset.filter;
+      el.innerHTML = defs[key].map(([v, n]) => `<button type="button" data-v="${v}" class="${state[key] === v ? "on" : ""}" aria-pressed="${state[key] === v}">${n}</button>`).join("");
+      el.addEventListener("click", (e) => {
+        const b = e.target.closest("button"); if (!b) return;
+        state[key] = b.dataset.v;
+        $$("button", el).forEach((x) => { x.classList.toggle("on", x === b); x.setAttribute("aria-pressed", x === b); });
+        renderGrid();
+      });
+    });
+    $("#sort").addEventListener("change", (e) => { state.sort = e.target.value; renderGrid(); });
+  }
+  function media(p, c, sm = true) {
+    if (p.img) return `<img src="${IMG}${p.img}${sm ? "-sm" : ""}.jpg"${p.pos ? ` style="object-position:${p.pos}"` : ""} alt="${esc(p.name)}, packaged in GRI biostatic film" loading="lazy">`;
+    return bag(p, c || defaults(p));
+  }
+  function renderGrid() {
+    let list = PRODUCTS.filter((p) => (state.line === "all" || p.line === state.line) && (state.sex === "all" || p.sex === state.sex) && (state.grade === "all" || p.grade === state.grade));
+    if (state.sort === "price-asc") list = [...list].sort((a, b) => a.price - b.price);
+    if (state.sort === "price-desc") list = [...list].sort((a, b) => b.price - a.price);
+    if (state.sort === "lead") list = [...list].sort((a, b) => a.lead - b.lead);
+    $("#resultCount").textContent = `${list.length} of ${PRODUCTS.length} lines shown`;
+    $("#grid").innerHTML = list.length ? list.map((p) => `
+      <button type="button" class="pcard" data-id="${p.id}" aria-label="Open ${esc(p.name)}">
+        <div class="media">${media(p)}<div class="flags"><span class="chip ${p.stock[1] === "live" ? "dot live" : p.stock[1] === "hz" ? "hz" : ""}">${p.stock[0]}</span><span class="chip">${p.lead} d</span></div></div>
+        <div class="meta"><span class="num">${String(PRODUCTS.indexOf(p) + 1).padStart(2, "0")}</span><span class="label">GRI-H-${p.code} · ${GRADE_N[p.grade]}</span></div>
+        <h3>${p.name}</h3><span class="zh">${p.zh}</span>
+        <p class="desc">${p.desc}</p>
+        <div class="foot"><span class="price">${p.id === "b0000" ? "From " : ""}${yen(p.price)}</span><span class="open arrow">Configure </span></div>
+      </button>`).join("")
+      : `<div class="empty"><h3>No lines match</h3><p class="muted" style="margin:10px 0 0">Nothing in growth fits that combination. Widen a filter.</p></div>`;
+  }
+
+  /* ---------- product modal + configurator ---------- */
+  let cur = null; // { p, c, view }
+  let lastFocus = null;
+  function openModal(m) { lastFocus = document.activeElement; m.classList.add("open"); document.body.style.overflow = "hidden"; }
+  function closeModal(m) { m.classList.remove("open"); if (!$$(".modal.open").length) document.body.style.overflow = ""; if (lastFocus && lastFocus.focus) lastFocus.focus(); }
+
+  function openProduct(id) {
+    const p = BY_ID[id]; if (!p) return;
+    cur = { p, c: defaults(p), view: p.img ? "photo" : "render" };
+    const sexLocked = p.sex !== "Any";
+    const box = $("#pmBox");
+    box.innerHTML = `
+      <button class="btn x" type="button" data-close aria-label="Close">Close ×</button>
+      <div class="pm-grid">
+        <div class="pm-visual">
+          <div class="pm-switch"><span class="label ink">Unit preview · 预览</span>
+            ${p.img ? `<div class="tabs" id="viewTabs"><button type="button" data-view="photo" class="on">Photo</button><button type="button" data-view="render">Your configuration</button></div>` : `<span class="label">Live render</span>`}
+          </div>
+          <div class="pm-stage" id="pmStage"></div>
+          <div class="slabel" id="pmLabel"></div>
+          <span class="disclaimer">Label replica updates with your configuration.</span>
+        </div>
+        <div class="pm-info">
+          <div class="pm-top"><span class="label ink">${String(PRODUCTS.indexOf(p) + 1).padStart(2, "0")} / ${p.line} line</span><span class="label">GRI-H-${p.code} · ${GRADE_N[p.grade]}</span></div>
+          <h2 id="pmTitle">${p.name}</h2>
+          <div class="zh-name">${p.zh}</div>
+          <p class="intro">${p.desc}</p>
+          <div class="chips"><span class="chip ${p.stock[1] === "live" ? "dot live" : p.stock[1] === "hz" ? "hz" : ""}">${p.stock[0]}</span><span class="chip">Lead ${p.lead} d</span><span class="chip">Ships blank</span>${(p.incl || []).map((k) => `<span class="chip">${ENH.find((e) => e.k === k).code} included</span>`).join("")}</div>
+
+          <div class="pm-sec"><div class="label ink"><span>A / Specification · <span class="zh">规格</span></span><span>Sheet ${p.code}-S</span></div>
+            <table class="spec">
+              <tr><td>Genome base</td><td>${p.genome}</td></tr>
+              <tr><td>Growth time</td><td>${p.lead} days, Building B2 vats</td></tr>
+              <tr><td>Biostatic shelf life</td><td><span class="zh">保存 240 天</span> · 240 days at 4°C</td></tr>
+              <tr><td>Height range</td><td>${p.hr[0]} to ${p.hr[1]} cm</td></tr>
+              <tr><td>Mass</td><td>${p.mass}</td></tr>
+              <tr><td>Cognitive state</td><td>Unimprinted. Autonomic function only at decant.</td></tr>
+              <tr><td>Packaging</td><td>Frosted biostatic film BP-180, vacuum sealed, standard white garment set</td></tr>
+              <tr><td>Transport</td><td>Cold-chain pod, 2 to 6°C, 48 h max out of vat</td></tr>
+            </table>
+          </div>
+
+          <div class="pm-sec" id="cfg"><div class="label ink"><span>B / Configure your sleeve · <span class="zh">定制</span></span><button type="button" class="linkbtn" data-reset>Reset to reference</button></div><div class="cfg-wrap">
+            <div class="cfg-row"><span class="label">Sex</span><div class="val"><div class="seg" data-k="sex">
+              ${["M", "F"].map((v) => `<button type="button" data-v="${v}" ${sexLocked && p.sex !== v ? "disabled" : ""}>${v === "M" ? "Male" : "Female"}</button>`).join("")}</div>
+              ${sexLocked ? `<span class="label">Fixed by genome</span>` : ""}</div></div>
+            <div class="cfg-row"><span class="label">Age baseline<br>at decant</span><div class="val"><div class="seg" data-k="age">${AGES.map((a) => `<button type="button" data-v="${a.v}">${a.v}${a.p ? ` <small>+${(a.p / 1000).toFixed(0)}k</small>` : ""}</button>`).join("")}</div></div></div>
+            <div class="cfg-row"><span class="label">Height</span><div class="val" style="flex-wrap:nowrap"><input type="range" id="hIn" min="${p.hr[0]}" max="${p.hr[1]}" step="1" value="${p.h}" aria-label="Height in centimetres"><output id="hOut">${p.h} cm</output></div></div>
+            <div class="cfg-row"><span class="label">Build</span><div class="val"><div class="seg" data-k="build">${BUILDS.map((b) => `<button type="button" data-v="${b.k}">${b.n}</button>`).join("")}</div></div></div>
+            <div class="cfg-row"><span class="label">Skin tone</span><div class="val" data-k="skin">${SKIN.map((s, i) => `<button type="button" class="swatch" data-v="${i}" style="background:${s.c}" aria-label="${s.n}" title="${s.n}"></button>`).join("")}<output id="skinOut"></output></div></div>
+            <div class="cfg-row"><span class="label">Eye colour</span><div class="val" data-k="eye">${EYES.map((s, i) => `<button type="button" class="swatch" data-v="${i}" style="background:radial-gradient(circle, #111 0 22%, ${s.c} 24% 100%)" aria-label="${s.n}" title="${s.n}${s.p ? " +¥40,000" : ""}"></button>`).join("")}<output id="eyeOut"></output></div></div>
+            <div class="cfg-row"><span class="label">Hair</span><div class="val" data-k="hair">${HAIR.map((s, i) => `<button type="button" class="swatch" data-v="${i}" style="background:${s.c || "repeating-linear-gradient(45deg,#fff 0 4px,#ddd 4px 8px)"}" aria-label="${s.n}" title="${s.n}"></button>`).join("")}<output id="hairOut"></output></div></div>
+          </div></div>
+
+          <div class="pm-sec"><div class="label ink"><span>C / Optional enhancements · <span class="zh">增强</span></span><span>${p.noEnh ? "Locked" : "Per unit"}</span></div>
+            ${p.noEnh ? `<p class="muted" style="font-size:12.5px;margin:0 0 12px">Research grade ships unmodified by protocol. Enhancements would invalidate the study baseline.</p>` : ""}
+            <div class="enh" id="enh">${ENH.map((e) => {
+              const inc = (p.incl || []).includes(e.k);
+              return `<label class="${inc ? "on" : ""} ${inc || p.noEnh ? "dis" : ""}"><input type="checkbox" value="${e.k}" ${inc ? "checked disabled" : ""} ${p.noEnh ? "disabled" : ""}><span class="code">${e.code}</span><div>${e.n} <span class="zh muted">${e.zh}</span><small>${e.d}</small></div><span class="p">${inc ? "Included" : "+ " + yen(e.p)}</span></label>`;
+            }).join("")}</div>
+          </div>
+
+          <div class="pm-buy">
+            <div><span class="label">Configured unit · lead <span id="leadOut"></span></span><div class="total" id="priceOut"></div><div class="added" id="addedOut"></div></div>
+            <button type="button" class="btn solid" id="addBtn">Add to cart</button>
+          </div>
+        </div>
+      </div>`;
+    syncConfigUI();
+    openModal($("#pmodal"));
+    box.scrollTop = 0;
+    $("[data-close]", box).focus();
+  }
+
+  function syncConfigUI() {
+    const { p, c } = cur;
+    $$("#cfg [data-k]").forEach((g) => {
+      const k = g.dataset.k;
+      $$("button[data-v]", g).forEach((b) => { const on = String(c[k]) === b.dataset.v; b.classList.toggle("on", on); b.setAttribute("aria-pressed", on); });
+    });
+    $("#hIn").value = c.h; $("#hOut").textContent = c.h + " cm";
+    $("#skinOut").textContent = SKIN[c.skin].n; $("#eyeOut").textContent = EYES[c.eye].n; $("#hairOut").textContent = HAIR[c.hair].n;
+    $$("#enh input").forEach((i) => { if (!i.disabled) i.checked = c.enh.includes(i.value); i.closest("label").classList.toggle("on", i.checked); });
+    $("#priceOut").textContent = yen(priceOf(p, c));
+    $("#leadOut").textContent = leadOf(p, c) + " d";
+    renderStage();
+    const prev = $("#snOut") && $("#snOut").textContent;
+    $("#pmLabel").innerHTML = labelReplica(p, c);
+    if (prev && prev !== serial(p, c)) { const sn = $("#snOut"); sn.classList.add("flash"); setTimeout(() => sn.classList.remove("flash"), 450); }
+  }
+  function renderStage() {
+    const { p, c, view } = cur;
+    $("#pmStage").innerHTML = view === "photo" && p.img
+      ? `<img src="${IMG}${p.img}.jpg" alt="${esc(p.name)}, reference photograph">`
+      : bag(p, c);
+    $$("#viewTabs button").forEach((b) => b.classList.toggle("on", b.dataset.view === view));
+  }
+
+  function bindModal() {
+    const m = $("#pmodal");
+    m.addEventListener("click", (e) => {
+      if (e.target === m || e.target.closest("[data-close]")) return closeModal(m);
+      if (!cur) return;
+      const vt = e.target.closest("[data-view]");
+      if (vt) { cur.view = vt.dataset.view; return renderStage(); }
+      if (e.target.closest("[data-reset]")) { cur.c = defaults(cur.p); return syncConfigUI(); }
+      const opt = e.target.closest("#cfg [data-k] button[data-v]");
+      if (opt && !opt.disabled) {
+        const k = opt.closest("[data-k]").dataset.k;
+        const v = opt.dataset.v;
+        cur.c[k] = k === "sex" || k === "build" ? v : Number(v);
+        if (cur.view === "photo") cur.view = "render";
+        return syncConfigUI();
+      }
+      if (e.target.closest("#addBtn")) return addToCart();
+    });
+    m.addEventListener("input", (e) => {
+      if (e.target.id === "hIn") { cur.c.h = Number(e.target.value); if (cur.view === "photo") cur.view = "render"; syncConfigUI(); }
+    });
+    m.addEventListener("change", (e) => {
+      if (e.target.matches("#enh input")) {
+        const k = e.target.value;
+        cur.c.enh = e.target.checked ? [...cur.c.enh, k].sort() : cur.c.enh.filter((x) => x !== k);
+        syncConfigUI();
+      }
+    });
+  }
+
+  /* ---------- cart ---------- */
+  function addToCart() {
+    const { p, c } = cur;
+    const sn = serial(p, c);
+    const items = GRI.cart.get();
+    const ex = items.find((i) => i.id === p.id && i.sn === sn);
+    if (ex) ex.qty = (ex.qty || 1) + 1;
+    else items.push({ id: p.id, sn, name: p.name, zh: p.zh, code: p.code, price: priceOf(p, c), lead: leadOf(p, c), cfg: JSON.parse(JSON.stringify(c)), summary: cfgSummary(p, c), qty: 1 });
+    GRI.cart.set(items);
+    $("#addedOut").textContent = `Added · ${sn}`;
+    toast(`${p.name} added · <a href="#cart" data-gocart>View cart</a>`);
+  }
+  let toastT;
+  function toast(html) {
+    const t = $("#toast"); t.innerHTML = html; t.classList.add("show");
+    clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove("show"), 3200);
+  }
+
+  const delivery = { mode: "fleet", slot: 0 };
+  const FLEET_FEE = 18000;
+  function slots(items) {
+    const lead = items.length ? Math.max(...items.map((i) => i.lead || 240)) : 240;
+    const windows = ["04:00–06:00 cold window", "22:00–00:00 cold window"];
+    return [0, 3, 7, 14].map((off, i) => {
+      const d = new Date(now); d.setDate(d.getDate() + lead + 3 + off);
+      return d.toLocaleDateString("en-GB", { weekday: "short", day: "2-digit", month: "short", year: "numeric" }) + " · " + windows[i % 2];
+    });
+  }
+  function totals(items) {
+    const sub = items.reduce((a, i) => a + i.price * (i.qty || 1), 0);
+    const ship = items.length && delivery.mode === "fleet" ? FLEET_FEE : 0;
+    return { sub, ship, total: sub + ship };
+  }
+  function renderCart() {
+    const items = GRI.cart.get();
+    const n = items.reduce((a, b) => a + (b.qty || 1), 0);
+    $("#cartMeta").textContent = n ? `${n} unit${n > 1 ? "s" : ""} reserved in browser only` : "Empty";
+    $("#cartList").innerHTML = items.length ? items.map((it, idx) => {
+      const p = BY_ID[it.id];
+      const thumb = p ? (p.img ? `<img src="${IMG}${p.img}-sm.jpg" alt="">` : bag(p, it.cfg || defaults(p))) : "";
+      return `<div class="citem" data-i="${idx}">
+        <span class="num">${String(idx + 1).padStart(2, "0")}</span><div class="thumb">${thumb}</div>
+        <div><span class="label">${esc(it.sn || "")}</span><h4>${esc(it.name)} <span class="zh" style="text-transform:none;font-weight:400">${esc(it.zh || "")}</span></h4>
+          <div class="cfg">${esc(it.summary || "")}<br>Lead ${it.lead || 240} d · ${yen(it.price)} per unit</div>
+          <button type="button" class="linkbtn" data-edit style="margin-top:6px">Reconfigure</button></div>
+        <div class="right"><div class="qty"><button type="button" data-q="-1" aria-label="Decrease quantity">−</button><span>${it.qty || 1}</span><button type="button" data-q="1" aria-label="Increase quantity">+</button></div>
+          <span>${yen(it.price * (it.qty || 1))}</span><button type="button" class="linkbtn" data-rm>Remove</button></div>
+      </div>`;
+    }).join("")
+      : `<div class="cart-empty"><span class="num">00</span><h3>No vats reserved</h3><p class="muted" style="margin:0;font-size:13px">Your cart is empty. Units start at ${yen(880000)}.</p><a class="link arrow" href="#catalogue">Browse catalogue </a></div>`;
+
+    const sl = slots(items);
+    const sel = $("#slot");
+    sel.innerHTML = sl.map((s, i) => `<option value="${i}" ${i === delivery.slot ? "selected" : ""}>${s}</option>`).join("");
+    sel.disabled = !items.length;
+    const t = totals(items);
+    $("#rows").innerHTML = `
+      <div><span>Subtotal</span><span>${yen(t.sub)}</span></div>
+      <div><span>${delivery.mode === "fleet" ? "Cold-chain delivery" : "Showroom collection"}</span><span>${t.ship ? yen(t.ship) : "Included"}</span></div>
+      <div><span>Biostatic handling</span><span>Included</span></div>
+      <div><span>Deposit due today</span><span>¥ 0 · concept</span></div>
+      <div class="tot"><span>Total</span><span>${yen(t.total)}</span></div>`;
+    $("#reserveBtn").disabled = !items.length;
+    $$("#deliveryOpts .opt").forEach((o) => o.classList.toggle("on", $("input", o).checked));
+  }
+  function bindCart() {
+    $("#cartList").addEventListener("click", (e) => {
+      const row = e.target.closest(".citem"); if (!row) return;
+      const items = GRI.cart.get(); const i = Number(row.dataset.i); const it = items[i]; if (!it) return;
+      const q = e.target.closest("[data-q]");
+      if (q) { it.qty = Math.max(0, (it.qty || 1) + Number(q.dataset.q)); if (!it.qty) items.splice(i, 1); GRI.cart.set(items); return; }
+      if (e.target.closest("[data-rm]")) { items.splice(i, 1); GRI.cart.set(items); return; }
+      if (e.target.closest("[data-edit]") && BY_ID[it.id]) { openProduct(it.id); if (it.cfg) { cur.c = JSON.parse(JSON.stringify(it.cfg)); cur.view = "render"; syncConfigUI(); } }
+    });
+    $("#deliveryOpts").addEventListener("change", (e) => { if (e.target.name === "dlv") { delivery.mode = e.target.value; renderCart(); } });
+    $("#slot").addEventListener("change", (e) => { delivery.slot = Number(e.target.value); });
+    $("#reserveBtn").addEventListener("click", () => checkout("review"));
+    window.addEventListener("gri-cart", renderCart);
+    window.addEventListener("storage", (e) => { if (e.key === "gri-cart") { GRI.cart.badge(); renderCart(); } });
+  }
+
+  /* ---------- concept checkout ---------- */
+  const rnd = (n) => Math.floor(Math.random() * n);
+  const hex4 = () => (0x1000 + rnd(0xefff)).toString(16).toUpperCase();
+  let order = null;
+  function newClientCode() { return `CL-${hex4()}-${String(rnd(10000)).padStart(4, "0")}`; }
+
+  function checkout(step) {
+    const box = $("#coBox");
+    const m = $("#cmodal");
+    if (step === "review") {
+      const items = GRI.cart.get(); if (!items.length) return;
+      order = order && order.stage !== "done" ? order : { client: newClientCode() };
+      order.stage = "review";
+      const t = totals(items);
+      box.innerHTML = `<button class="btn x" type="button" data-close aria-label="Close">Close ×</button>
+        <div class="co-in">
+          <span class="label">Step 1 of 2 · Review · 核对</span>
+          <h2>Reserve sleeve</h2>
+          <p class="intro">GRI identifies clients by code, not by name. Nothing below asks who you are, and nothing will be charged.</p>
+          <div class="co-list">${items.map((i) => `<div><span>${i.qty || 1} × ${esc(i.name)}<br><small class="muted">${esc(i.sn)}</small></span><span>${yen(i.price * (i.qty || 1))}</span></div>`).join("")}
+            <div><span>${delivery.mode === "fleet" ? "Cold-chain delivery, GRI fleet" : "Collection, Showroom B2"}<br><small class="muted">${slots(items)[delivery.slot]}</small></span><span>${t.ship ? yen(t.ship) : "Included"}</span></div>
+            <div style="font-size:15px;border-bottom:0"><span>Total (not charged)</span><span>${yen(t.total)}</span></div></div>
+          <div class="clientcode"><span><span class="label">Client code · generated, anonymous</span><br><b id="ccOut">${order.client}</b></span><button type="button" class="linkbtn" data-regen>Regenerate</button></div>
+          <label class="ack"><input type="checkbox" id="ack"><span>I understand this is a concept reservation. No sleeve will be grown, nothing will be charged and nothing will ship.</span></label>
+          <div class="co-actions"><button type="button" class="linkbtn" data-close>Back to cart</button><button type="button" class="btn solid" id="confirmBtn" disabled>Confirm reservation (concept)</button></div>
+        </div>`;
+      if (!m.classList.contains("open")) openModal(m);
+      $("#ack").focus();
+    }
+    if (step === "proc") {
+      const items = GRI.cart.get();
+      order.stage = "proc";
+      order.no = `GRI-O-${String(now.getFullYear()).slice(2)}${String(now.getMonth() + 1).padStart(2, "0")}${String(now.getDate()).padStart(2, "0")}-${String(1000 + rnd(9000))}`;
+      order.items = items; order.delivery = { ...delivery, slotText: slots(items)[delivery.slot] }; order.totals = totals(items);
+      order.vat = `B2-${String(1 + rnd(48)).padStart(2, "0")}`;
+      order.date = now.toLocaleDateString("en-GB", { day: "2-digit", month: "short", year: "numeric" }) + " " + new Date().toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" });
+      const lines = [
+        `Verifying genome reference ${[...new Set(items.map((i) => i.code))].join(", ")}`,
+        `Allocating growth vat ${order.vat}`,
+        ...items.map((i) => `Issuing serial ${i.sn}`),
+        "Reserving biostatic film BP-180",
+        delivery.mode === "fleet" ? "Booking cold-chain pod, GRI fleet" : "Booking decant suite, Showroom B2",
+        "Printing concept receipt",
+      ];
+      box.innerHTML = `<div class="co-in"><span class="label">Step 2 of 2 · Processing · 处理中</span><h2>Sequencing order</h2><div class="proc" id="proc">${lines.map((l, i) => `<div data-n="${String(i + 1).padStart(2, "0")}"><span>${esc(l)}</span></div>`).join("")}</div><p class="note">Concept simulation. No request leaves this browser.</p></div>`;
+      const rows = $$("#proc div");
+      rows.forEach((r, i) => setTimeout(() => { r.classList.add("in"); if (i > 0) rows[i - 1].classList.add("ok"); }, 260 + i * 340));
+      setTimeout(() => { if (order.stage === "proc") checkout("receipt"); }, 260 + rows.length * 340 + 300);
+    }
+    if (step === "receipt") {
+      order.stage = "done";
+      const o = order;
+      box.innerHTML = `<button class="btn x" type="button" data-close aria-label="Close">Close ×</button>
+        <div class="co-in">
+          <span class="label">Reservation logged · 已预订</span>
+          <h2 style="margin-bottom:22px">Order receipt</h2>
+          <div class="receipt" id="receipt">
+            <div class="rh"><img src="${SEAL}" alt="GRI seal"><div><b>GRI <span class="zh">基因研究所</span></b>Genetic Research Institute · Sleeve Store B2</div></div>
+            <div style="margin-top:12px">
+              <div class="kv"><span>Order no.</span><span>${o.no}</span></div>
+              <div class="kv"><span>Issued</span><span>${o.date}</span></div>
+              <div class="kv"><span>Client code</span><span>${o.client}</span></div>
+              <div class="kv"><span>Growth vat</span><span>${o.vat}</span></div>
+            </div>
+            <hr>
+            ${o.items.map((i) => `<div class="it"><div class="kv"><span>${i.qty || 1} × ${esc(i.name)}</span><span>${yen(i.price * (i.qty || 1))}</span></div><small>S/N ${esc(i.sn)}${(i.qty || 1) > 1 ? ` (units 1–${i.qty})` : ""} · ${esc(i.summary || "")}</small></div>`).join("")}
+            <hr>
+            <div class="kv"><span>${o.delivery.mode === "fleet" ? "Cold-chain, GRI fleet" : "Collect, Showroom B2"}</span><span>${o.totals.ship ? yen(o.totals.ship) : "Included"}</span></div>
+            <div class="kv"><span>Slot</span><span style="text-align:right">${o.delivery.slotText}</span></div>
+            <div class="kv"><span>Material</span><span><span class="zh">生物静滞</span> (biostatic)</span></div>
+            <div class="kv"><span>Shelf life</span><span><span class="zh">保存 240 天</span> · 4°C</span></div>
+            <hr>
+            <div class="kv big"><span style="color:var(--ink)">Total</span><span>${yen(o.totals.total)}</span></div>
+            <div class="kv"><span>Charged</span><span>¥ 0</span></div>
+            <div class="bcw">${barcode(o.no)}<div>${o.no}</div></div>
+            <div class="stamp"><span class="chip hz">Concept</span><div><b>Concept order, nothing will ship</b><small><span class="zh">概念订单 · 不会发货</span> · No payment taken · No data collected</small></div></div>
+            <p class="fine">GRI is a fictional concept brand by Rodney Leonardo. This receipt is a design artefact.</p>
+          </div>
+          <div class="co-actions"><button type="button" class="linkbtn" id="printBtn">Print receipt</button><button type="button" class="btn solid" data-close>Back to store</button></div>
+        </div>`;
+      GRI.cart.set([]);
+      delivery.slot = 0;
+      box.scrollTop = 0;
+    }
+  }
+  function bindCheckout() {
+    const m = $("#cmodal");
+    m.addEventListener("click", (e) => {
+      if (e.target === m || e.target.closest("[data-close]")) { if (order && order.stage === "proc") return; return closeModal(m); }
+      if (e.target.closest("[data-regen]")) { order.client = newClientCode(); $("#ccOut").textContent = order.client; return; }
+      if (e.target.closest("#confirmBtn")) return checkout("proc");
+      if (e.target.closest("#printBtn")) return window.print();
+    });
+    m.addEventListener("change", (e) => { if (e.target.id === "ack") $("#confirmBtn").disabled = !e.target.checked; });
+  }
+
+  /* ---------- FAQ ---------- */
+  const FAQ = [
+    ["Is the sleeve conscious when it arrives?", "送达时基体有意识吗？", "Base subjects are decanted with full autonomic function and no autobiographical memory. Whether that constitutes consciousness is outside the scope of this store."],
+    ["Can I open the bag at home?", "可以在家打开包装吗？", "No. Opening the film outside a GRI decant suite ends biostatic stasis within eleven minutes. The bag says DO NOT OPEN in two languages for this reason."],
+    ["What happens after 240 days in storage?", "保存 240 天之后会怎样？", "Stasis degrades after 保存 240 天. Unclaimed units return to Building B2 and are enrolled in the research programme. There is no refund, because nothing was charged."],
+    ["Can I order a copy of a specific person?", "可以定制特定人物吗？", "No. GRI grows from licensed reference genomes only. Requests to match a named individual, living or otherwise, are declined and logged."],
+    ["Why is every unit dressed the same?", "为什么统一着装？", "White cotton t-shirt and shorts, size-matched. Standard garments reduce film abrasion and keep inspection at the line under four minutes."],
+    ["Can I return a sleeve?", "可以退货吗？", "A sealed, unscanned unit may be returned to the fleet within 48 hours. Once the barcode has been scanned at your door, the unit is considered received."],
+    ["How is cold-chain delivery monitored?", "冷链配送如何监控？", "Each pod logs temperature, tilt and seal pressure every 30 seconds against your client code. Couriers are not authorised to discuss the contents."],
+    ["Do I have to give my name or address?", "需要提供姓名或地址吗？", "No. Orders are identified by an auto-generated client code. Nothing you do here is stored beyond your own browser's cart."],
+    ["Is any of this real?", "这是真的吗？", "No. GRI is a fictional brand and design case study. No sleeve, payment or delivery exists, and none ever will."],
+  ];
+  function renderFaq() {
+    $("#faqList").innerHTML = FAQ.map(([q, zh, a], i) => `<details ${i === 0 ? "open" : ""}><summary><span class="num">${String(i + 1).padStart(2, "0")}</span><span>${q}<span class="zh">${zh}</span></span></summary><p>${esc(a)}</p></details>`).join("");
+  }
+
+  /* ---------- boot ---------- */
+  function init() {
+    buildFilters();
+    renderGrid();
+    renderFaq();
+    bindModal();
+    bindCart();
+    bindCheckout();
+    renderCart();
+
+    $("#grid").addEventListener("click", (e) => { const c = e.target.closest(".pcard"); if (c) openProduct(c.dataset.id); });
+    document.addEventListener("click", (e) => {
+      if (e.target.closest("[data-gocart]")) { $$(".modal.open").forEach(closeModal); }
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key !== "Escape") return;
+      const open = $$(".modal.open").pop();
+      if (open && !(open.id === "cmodal" && order && order.stage === "proc")) closeModal(open);
+    });
+
+    // deep link: store.html#p-m0217 opens a product
+    const fromHash = () => { const m = location.hash.match(/^#p-(\w+)/); if (m && BY_ID[m[1]]) openProduct(m[1]); };
+    window.addEventListener("hashchange", fromHash);
+    fromHash();
+
+    // vats-in-growth counter ticks slowly
+    const vc = $("#vatCount"); let vats = 1184;
+    if (vc && !matchMedia("(prefers-reduced-motion: reduce)").matches) setInterval(() => { vats += Math.random() < 0.5 ? 1 : 0; vc.textContent = vats.toLocaleString("en-US"); }, 4000);
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init); else init();
+})();
