@@ -3,6 +3,8 @@ import * as THREE from "three";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
 import { RoundedBoxGeometry } from "three/addons/geometries/RoundedBoxGeometry.js";
+import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
+import { MeshoptDecoder } from "three/addons/libs/meshopt_decoder.module.js";
 
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -594,7 +596,7 @@ const loadingEl = $("#vLoading");
 const tipEl = $("#tip");
 const hsWrap = $("#hotspots");
 const inspectEl = $("#inspect");
-const state = { key: "truck", drive: false, spin: !REDUCED, night: false, explode: false, driveT: 0, nightT: 0, explodeT: 0, visible: true, sel: -1 };
+const state = { mode: "photo", key: "truck", drive: false, spin: !REDUCED, night: false, explode: false, driveT: 0, nightT: 0, explodeT: 0, visible: true, sel: -1 };
 let renderer, camera, controls, envTex, clock, cur, fly = null;
 const cache = {};
 const BG_DAY = new THREE.Color(0xededee), BG_NIGHT = new THREE.Color(0x12171d);
@@ -695,6 +697,56 @@ function makeScene(v) {
   v.hs = v.hotspots.map(([part, pos, name, zh, desc]) => ({ part, pos, name, zh, desc }));
   return scene;
 }
+/* v02: photoreal textured meshes (generated from the locked vehicle photographs) + tech vector mode */
+const REAL = { truck: "assets/models/truck.glb", bike: "assets/models/bike.glb", moto: "assets/models/moto.glb" };
+const gltfLoader = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder);
+const edgeMat = new THREE.LineBasicMaterial({ color: 0x11171e, transparent: true, opacity: 0.5 });
+function techEdges(v) {
+  if (v.edged) return; v.edged = true;
+  const meshes = [];
+  v.root.traverse((o) => { if (o.isMesh && !o.userData.decal && o.geometry) meshes.push(o); });
+  for (const o of meshes) {
+    const e = new THREE.LineSegments(new THREE.EdgesGeometry(o.geometry, 30), edgeMat);
+    e.raycast = () => {}; o.add(e);
+  }
+}
+function loadReal(v, key) {
+  if (v.realP) return v.realP;
+  v.realP = new Promise((res) => gltfLoader.load(REAL[key], (g) => {
+    const m = g.scene, sz = new THREE.Vector3(), c = new THREE.Vector3();
+    let box = new THREE.Box3().setFromObject(m); box.getSize(sz);
+    const want = new THREE.Box3().setFromObject(v.root).getSize(new THREE.Vector3());
+    if ((sz.z > sz.x) !== (want.z > want.x)) { m.rotation.y = Math.PI / 2; m.updateMatrixWorld(true); }
+    box = new THREE.Box3().setFromObject(m); box.getSize(sz);
+    m.scale.multiplyScalar(Math.max(want.x, want.z) / Math.max(sz.x, sz.z)); m.updateMatrixWorld(true);
+    box = new THREE.Box3().setFromObject(m); box.getCenter(c);
+    m.position.x -= c.x - v.center.x; m.position.z -= c.z - v.center.z; m.position.y -= box.min.y;
+    m.traverse((o) => {
+      if (!o.isMesh) return;
+      o.castShadow = true; o.receiveShadow = true;
+      if (o.material) { o.material.envMapIntensity = 0.9; o.material.userData.env = 0.9; v.allMats.add(o.material); }
+    });
+    m.visible = false; v.real = m; v.scene.add(m); res(m);
+  }, undefined, (err) => { console.warn("GRI fleet: photoreal model unavailable", err); res(null); }));
+  return v.realP;
+}
+function applyMode() {
+  if (!cur) return;
+  const photo = state.mode === "photo" && !!cur.real;
+  cur.root.visible = !photo; if (cur.real) cur.real.visible = photo;
+  hsWrap.hidden = photo;
+  viewerEl.classList.toggle("photo", photo);
+  for (const t of ["drive", "explode"]) { const b = $(`#viewer .tools [data-t="${t}"]`); if (b) b.disabled = photo; }
+  if (photo) {
+    state.drive = false; state.explode = false; state.explodeT = 0; applyExplode();
+    setPressed("drive", false); setPressed("explode", false); closeInspect();
+  }
+  $$("#viewer .mode button").forEach((b) => { const on = b.dataset.m === state.mode; b.classList.toggle("on", on); b.setAttribute("aria-pressed", String(on)); });
+  const fm = $("#figMode");
+  if (fm) fm.textContent = state.mode === "photo" ? (cur.real ? "Fig. 02 / Photoreal textured model, built from the field photograph" : "Fig. 02 / Loading photoreal model") : "Fig. 02 / Tech vector model, procedural, real time";
+}
+$$("#viewer .mode button").forEach((b) => b.addEventListener("click", () => { state.mode = b.dataset.m; applyMode(); }));
+
 function getVehicle(key) {
   if (!cache[key]) { const v = BUILDERS[key](); makeScene(v); cache[key] = v; renderer.compile(v.scene, camera); }
   return cache[key];
@@ -702,6 +754,8 @@ function getVehicle(key) {
 function setVehicle(key) {
   state.key = key; state.explode = false; state.explodeT = 0;
   cur = getVehicle(key);
+  techEdges(cur);
+  const v = cur; loadReal(v, key).then(() => { if (cur === v) applyMode(); });
   Object.values(cur.parts).forEach((g) => g.position.set(0, 0, 0));
   controls.minDistance = cur.minD; controls.maxDistance = cur.maxD;
   camera.near = cur.size * 0.01; camera.far = cur.size * 20; camera.updateProjectionMatrix();
@@ -711,6 +765,7 @@ function setVehicle(key) {
   renderInfo(key);
   buildHotspots(); closeInspect();
   setPressed("explode", false);
+  applyMode();
 }
 function applyNight() {
   const t = state.nightT, v = cur;
@@ -727,6 +782,7 @@ function applyNight() {
   groundUniforms.uAlpha.value = 0.2 - 0.1 * t;
   v.blob.material.opacity = 1 - 0.5 * t;
   viewerEl.classList.toggle("dark", t > 0.5);
+  edgeMat.color.set(t > 0.5 ? 0xfafafa : 0x11171e);
 }
 
 /** default framing, or pulled back + raised for the exploded view */
@@ -908,7 +964,31 @@ function renderInfo(key) {
     f.querySelector("button").addEventListener("click", () => openLB(d.gallery, i));
     gal.appendChild(f);
   });
+  renderSpot(d);
 }
+/* v02: field photography spotlight — whole frames at their native ratio */
+let spD = null, spI = 0;
+function renderSpot(d) {
+  spD = d; spI = 0;
+  const list = $("#spList"); if (!list) return;
+  list.innerHTML = "";
+  d.gallery.forEach(([img, cap], i) => {
+    const b = document.createElement("button");
+    b.type = "button"; b.setAttribute("role", "listitem"); b.className = "spot-th";
+    b.innerHTML = `<img src="assets/img/${img}-sm.jpg" alt="" loading="lazy"><span><b>Fig. ${pad(i + 1)}</b>${cap}</span>`;
+    b.addEventListener("click", () => showSpot(i));
+    list.appendChild(b);
+  });
+  showSpot(0);
+}
+function showSpot(i) {
+  spI = i; const [img, cap] = spD.gallery[i];
+  const im = $("#spImg"); im.src = `assets/img/${img}.jpg`; im.alt = cap;
+  $("#spCode").textContent = spD.code; $("#spCap").textContent = cap;
+  $("#spIdx").textContent = `${pad(i + 1)} / ${pad(spD.gallery.length)}`;
+  $$("#spList .spot-th").forEach((b, k) => { b.classList.toggle("on", k === i); b.setAttribute("aria-current", k === i ? "true" : "false"); });
+}
+$("#spOpen")?.addEventListener("click", () => spD && openLB(spD.gallery, spI));
 const lb = $("#lightbox");
 let lbReturn = null;
 function openLB(list, i) { lbReturn = document.activeElement; lbList = list; lbI = i; showLB(); lb.classList.add("open"); lb.setAttribute("aria-hidden", "false"); $("#lbClose").focus(); }
@@ -947,6 +1027,7 @@ tabs.forEach((b, i) => {
 const Q = new URLSearchParams(location.search);
 if (VEHICLES[Q.get("v")]) state.key = Q.get("v");
 for (const k of ["night", "explode", "drive"]) if (Q.get(k) === "1") state[k] = true;
+if (Q.get("mode") === "tech") state.mode = "tech";
 async function boot() {
   if (state.key !== "truck") activateTab(state.key);
   renderInfo(state.key);
@@ -968,7 +1049,7 @@ async function boot() {
   loop();
   // warm the other two scenes when idle so tab switches are instant
   const idle = window.requestIdleCallback || ((f) => setTimeout(f, 600));
-  idle(() => { getVehicle("bike"); idle(() => getVehicle("moto")); });
+  idle(() => { const b = getVehicle("bike"); techEdges(b); loadReal(b, "bike"); idle(() => { const m = getVehicle("moto"); techEdges(m); loadReal(m, "moto"); }); });
 }
 boot();
 

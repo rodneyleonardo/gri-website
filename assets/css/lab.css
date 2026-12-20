@@ -140,7 +140,7 @@
 .lab-rooms .nm b { display: block; font-weight: 500; font-size: 12px; text-transform: uppercase; letter-spacing: .04em; }
 .lab-rooms .nm .label { font-size: 9.5px; }
 .lab-rooms .ds { grid-column: span 3; font-size: 12px; color: var(--steel); margin: 0; }
-.lab-rooms .ph { grid-column: span 2; aspect-ratio: 4 / 3; overflow: hidden; border-radius: 4px; background: #D6D7D9; align-self: start; }
+.lab-rooms .ph { grid-column: span 2; aspect-ratio: 4 / 3; overflow: hidden; border-radius: 4px; background: var(--surface-2); align-self: start; }
 .lab-rooms .ph img { width: 100%; height: 100%; object-fit: cover; transition: transform .3s var(--ease); }
 .lab-rooms .row:hover .ph img { transform: scale(1.03); }
 .lab-rooms .go { grid-column: span 1; justify-self: end; align-self: start; white-space: nowrap; }
@@ -152,3 +152,22 @@
 }
 .lab-facts { padding-top: 0; }
 .lab-spec { margin-top: 10px; }
+
+/* v02 equipment viewer */
+.eq-switch { margin-bottom: 18px; align-items: end; }
+.eq-body { align-items: start; }
+.eq-viewer { position: relative; margin: 0; }
+.eq-canvas { position: relative; aspect-ratio: 4 / 3; background: var(--surface); border-radius: 0; overflow: hidden; }
+.eq-canvas canvas { display: block; width: 100% !important; height: 100% !important; cursor: grab; }
+.eq-canvas.loading::after { content: "Loading model"; position: absolute; left: 16px; top: 14px; font-size: 10px; letter-spacing: .1em; text-transform: uppercase; color: var(--steel); }
+.eq-viewer .mode { bottom: 46px; }
+.eq-viewer .hint { position: absolute; right: 14px; bottom: 50px; font-size: 9px; letter-spacing: .1em; text-transform: uppercase; color: var(--steel); }
+.eq-viewer .figcap { display: flex; justify-content: space-between; padding-top: 10px; font-size: 10px; letter-spacing: .08em; text-transform: uppercase; color: var(--steel); }
+.eq-info h3 { margin: 14px 0 4px; font-size: var(--t-h3, 28px); font-weight: 400; text-transform: uppercase; letter-spacing: -.01em; }
+.eq-info .zh { color: var(--steel); margin-bottom: 14px; }
+.eq-info .sub { display: block; margin: 22px 0 10px; padding-bottom: 8px; border-bottom: 1px solid var(--ink); }
+.eq-photo { background: var(--surface-2); }
+.eq-photo img { display: block; width: 100%; height: auto; }
+@media (max-width: 980px) { .eq-viewer, .eq-info { grid-column: 1 / -1; } }
+.eq-viewer.viewer { background: none; border: 0; border-radius: 0; overflow: visible; aspect-ratio: auto; height: auto; }
+.eq-viewer .figcap { padding-left: 0; }

@@ -84,6 +84,7 @@
           <div class="zh muted" id="inspectZh"></div>
           <p id="inspectDesc"></p>
         </div>
+        <div class="mode" role="group" aria-label="Render mode"><button type="button" data-m="photo" class="on" aria-pressed="true">Photoreal</button><button type="button" data-m="tech" aria-pressed="false">Tech vector</button></div>
         <div class="hint">Drag to orbit / scroll to zoom / select a number</div>
         <div class="tools">
           <button data-t="drive" aria-pressed="false">Drive</button>
@@ -93,7 +94,7 @@
           <button data-t="reset">Reset</button>
         </div>
       </div>
-      <div class="figcap"><span>Fig. 02 / Procedural model, real time</span><span>Orbit · zoom · inspect · drive</span></div>
+      <div class="figcap"><span id="figMode">Fig. 02 / Photoreal textured model</span><span>Orbit · zoom · inspect · drive</span></div>
     </div>
 
     <aside class="c4 vinfo" aria-live="polite">
@@ -111,9 +112,24 @@
   </div>
 </div></section>
 
-<!-- 03 OPS -->
+<!-- 03 FIELD PHOTOGRAPHY (v02 spotlight, native ratios, no crops) -->
+<section id="photos" style="padding-top:0"><div class="wrap">
+  <div class="sec-head"><h2>Field photography</h2><span class="idx">03 / Photographed units / 实拍</span></div>
+  <div class="g12 spot">
+    <figure class="c8 spot-main">
+      <button type="button" id="spOpen" aria-label="Open photo full screen"><img id="spImg" src="assets/img/truck-hero.jpg" alt=""></button>
+      <figcaption><span class="label ink" id="spCode">GRI-T-0217</span><span class="label" id="spCap"></span><span class="label" id="spIdx">01 / 04</span></figcaption>
+    </figure>
+    <div class="c4 spot-side">
+      <p class="muted small">Every unit is photographed on campus before it enters service. Select a frame to bring it forward; open it for the full resolution plate.</p>
+      <div class="spot-list" id="spList" role="list"></div>
+    </div>
+  </div>
+</div></section>
+
+<!-- 04 OPS -->
 <section id="ops" style="padding-top:0"><div class="wrap">
-  <div class="sec-head"><h2>Live operations</h2><span class="idx">03 / Dispatch / 实时调度</span></div>
+  <div class="sec-head"><h2>Live operations</h2><span class="idx">04 / Dispatch / 实时调度</span></div>
   <div class="g12">
     <div class="c3 ops-meta">
       <div class="label">Campus 01 courier network</div>
@@ -157,7 +173,7 @@
 
 <!-- 04 PROTOCOL -->
 <section id="protocol" style="padding-top:0"><div class="wrap">
-  <div class="sec-head"><h2>Chain of custody</h2><span class="idx">04 / Protocol GRI-L-04 / 监管链</span></div>
+  <div class="sec-head"><h2>Chain of custody</h2><span class="idx">05 / Protocol GRI-L-04 / 监管链</span></div>
   <div class="index-list protocol">
     <div class="row reveal"><span class="c3 n">01 / <span class="zh">封存</span></span><h3 class="c4">Seal</h3><p class="c5 muted">Cargo is sealed at the bench into a cassette, pod or cradle. Two biometric signatures, one tamper-evident 基 seal, one barcode manifest.</p></div>
     <div class="row reveal"><span class="c3 n">02 / <span class="zh">恒温</span></span><h3 class="c4">Chill</h3><p class="c5 muted">The vehicle pulls the cassette to its target band before departure: +4.0 °C for sleeves, −80 °C for plasma, −196 °C for embryos and gametes.</p></div>

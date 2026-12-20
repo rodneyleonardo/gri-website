@@ -17,7 +17,7 @@
   .dept h4 { font-family: var(--zh); font-size: 22px; font-weight: 400; margin: 26px 0 4px; }
   .dept .en { font-size: 12px; letter-spacing: .08em; text-transform: uppercase; font-weight: 500; }
   .dept p { font-size: 12.5px; color: var(--steel); margin: 12px 0 0; }
-  .explore a { text-decoration: none; display: block; position: relative; border-radius: var(--r); overflow: hidden; aspect-ratio: 4/5; background: var(--ink); color: var(--paper); }
+  .explore a { text-decoration: none; display: block; position: relative; border-radius: var(--r); overflow: hidden; aspect-ratio: 2/3; background: var(--ink); color: var(--paper); }
   .explore a img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: opacity .3s; opacity: .9; }
   .explore a:hover img { opacity: 1; }
   .explore a::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(17,23,30,0) 40%, rgba(17,23,30,.8)); }
@@ -38,32 +38,35 @@
   .banner .bars { padding: 30px; }
   .banner .txt { padding: clamp(28px, 4vw, 56px); display: flex; flex-direction: column; justify-content: center; }
   @media (max-width: 800px) { .banner { grid-template-columns: 1fr; } }
-  .prod { position: relative; border-radius: var(--r); overflow: hidden; min-height: 620px; background: #EDEDED; }
+  .prod { position: relative; border-radius: var(--r); overflow: hidden; min-height: 620px; background: var(--surface); }
   .prod img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 </style>
 </head>
 <body data-page="home">
 <div id="top"></div>
 
-<section class="hero"><div class="wrap">
-  <div class="title g12">
-    <div class="c3"><div class="label">00 / Institute</div><div class="label" style="margin-top:6px">Campus 01 / Est. 2024</div></div>
-    <div class="c9">
-      <h1>Life, made<br>to order.</h1>
-      <div class="zh" style="font-size:clamp(20px,2.2vw,32px);font-weight:300;margin:16px 0 0">生命，按需定制。</div>
+<section class="hero" style="padding-bottom:0"><div class="wrap">
+  <div class="row3" style="border-top:0;padding-top:clamp(28px,4vw,56px)">
+    <span class="label">00 / Institute / 研究所</span>
+    <span class="label">Campus 01 / Building B2 / Est. 2024</span>
+    <span class="label">31.2304° N / 121.4737° E</span>
+  </div>
+  <div class="g12" style="padding:clamp(16px,3vw,40px) 0 clamp(28px,4vw,56px);align-items:end">
+    <div class="c8"><h1>Life, made<br>to order.</h1><div class="zh" style="font-size:clamp(20px,2.2vw,32px);font-weight:300;margin:18px 0 0">生命，按需定制。</div></div>
+    <div class="c4">
+      <p class="muted" style="margin:0 0 18px">基因研究所 reads, edits, grows and delivers human life to order. Six departments, one record per life.</p>
+      <div style="display:flex;gap:8px;flex-wrap:wrap"><a class="btn solid" href="store.html">Order a sleeve</a><a class="btn" href="lab.html">Lab tour 3D</a></div>
     </div>
   </div>
-  <div class="g12" style="margin-bottom:16px;align-items:end">
-    <div class="c3 label">GRI-0217 / B2<br>31.2304° N / 121.4737° E</div>
-    <div class="c5"><p class="muted" style="margin:0">基因研究所 reads, edits, grows and delivers human life to order. Six departments, one record per life.</p></div>
-    <div class="c4" style="display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end">
-      <a class="btn solid" href="store.html">Order a sleeve</a><a class="btn" href="lab.html">Lab tour 3D</a>
-    </div>
-  </div>
-  <div class="frame"><img src="assets/img/campus-pylon.jpg" alt="The GRI campus pylon in the snow, glass laboratory building behind it"><span class="cap">Fig. 01 / Campus 01 / Pylon</span></div>
+  <figure class="vframe spotlight reveal" style="margin:0" id="dnaFrame">
+    <video id="dnaLoop" src="assets/video/dna-loop.mp4" poster="assets/video/dna-loop.jpg" autoplay muted loop playsinline preload="auto" aria-label="GRI sequence view: animated DNA helix with a scanning HUD"></video>
+    <span class="tag">Sequence view / 01 / Live</span>
+    <div class="vctl"><button type="button" data-v="toggle">Pause</button></div>
+  </figure>
+  <div class="figline"><span><b>Fig. 01</b> / Subject 0217 / Helix read</span><span>G-C 55% / A-T 45% / 20 s loop</span></div>
 </div></section>
 
-<div class="ticker" aria-hidden="true"><div>
+<div class="ticker" aria-hidden="true" style="margin-top:clamp(40px,5vw,72px)"><div>
   <b>GRI-0217 / Base subject batch 2612 released to cold chain</b><b>基因测序 / 4,812 genomes read this week</b><b>BSL-3 / E05 / negative pressure nominal</b><b>生物样本库 / -80.2°C / 96 of 96 slots</b><b>Fleet / GRI-T-0217 en route Shanghai → Shenzhen</b><b>Sleeve store / lead time 240 days</b><b>细胞培养 / 37°C / CO₂ 5%</b>
 </div></div>
 
@@ -72,7 +75,7 @@
   <div class="split">
     <div class="card reveal" style="padding:clamp(26px,4vw,48px)">
       <div class="label">Overview / 概述</div>
-      <p style="font-size:clamp(17px,1.6vw,22px);line-height:1.45;margin:18px 0 24px">GRI, 基因研究所, is the next frontier in biotech: China's heritage of scholarship and precision, joined to the newest genetic technology. We read, edit, grow and deliver human life to order.</p>
+      <p class="lede" style="max-width:40ch;margin:18px 0 24px">GRI, 基因研究所, is the next frontier in biotech: China's heritage of scholarship and precision, joined to the newest genetic technology. We read, edit, grow and deliver human life to order.</p>
       <p class="muted">Every base subject begins as a sequence in Department A and leaves Campus 01 as a sealed, biostatic sleeve in a GRI cold-chain vehicle. In between: 240 days of growth, 6 departments, one record per life.</p>
       <p class="muted">The mark is the character 基, foundation, the first half of 基因, gene. It is built from straight stacked bars with soft corners, like racks, trays and base pairs. One mark, one weight, always inside the rounded square.</p>
       <div style="display:flex;gap:10px;margin-top:22px;flex-wrap:wrap"><a class="btn" href="about.html">People + wardrobe</a><a class="btn" href="research.html#studies">Genetic studies</a></div>
@@ -91,21 +94,29 @@
   <div class="grid g3" id="deptGrid"></div>
 </div></section>
 
-<section id="explore" style="padding-top:0"><div class="wrap">
-  <div class="sec-head"><h2>Explore GRI</h2><span class="idx">03 / Explore</span></div>
-  <div class="grid g4 explore">
-    <a href="research.html" class="reveal"><img src="assets/img/pipette-sample-sm.jpg" alt=""><div class="t"><span class="label">02 / Research</span><h3>DNA + Cell 3D</h3><span class="chip">Interactive</span></div></a>
-    <a href="store.html" class="reveal"><img src="assets/img/sleeve-hero-sm.jpg" alt=""><div class="t"><span class="label">03 / Store</span><h3>Sleeve Store</h3><span class="chip">Configure</span></div></a>
-    <a href="fleet.html" class="reveal"><img src="assets/img/bike-ride-campus-sm.jpg" alt=""><div class="t"><span class="label">04 / Fleet</span><h3>Truck, Bike, Motorbike</h3><span class="chip">3D models</span></div></a>
-    <a href="lab.html" class="reveal"><img src="assets/img/biobank-pods-sm.jpg" alt=""><div class="t"><span class="label">05 / Lab</span><h3>Walk the lab</h3><span class="chip">First person 3D</span></div></a>
+<section id="films" style="padding-top:0"><div class="wrap">
+  <div class="sec-head"><h2>Films</h2><span class="idx">03 / Films / 影片</span></div>
+  <div class="films">
+    <div class="main">
+      <figure class="vframe dark reveal" style="margin:0">
+        <video id="filmPlayer" src="assets/video/ad-15s-life-made-to-order.mp4" poster="assets/video/ad-15s-life-made-to-order.jpg" muted playsinline preload="metadata" controls></video>
+      </figure>
+      <div class="figline"><span id="filmTitle"><b>Film 01</b> / Life, made to order / 15 s</span><span>1920 × 1080 / Sound on in player</span></div>
+    </div>
+    <div class="side" id="filmPicks">
+      <button class="pick on" type="button" data-src="assets/video/ad-15s-life-made-to-order.mp4" data-poster="assets/video/ad-15s-life-made-to-order.jpg" data-t="<b>Film 01</b> / Life, made to order / 15 s"><img src="assets/video/ad-15s-life-made-to-order.jpg" alt=""><span><span class="label">Film 01 / 15 s</span><br>Life, made to order. <span class="zh">生命，按需定制。</span></span></button>
+      <button class="pick" type="button" data-src="assets/video/ad-30s-bright-reveal.mp4" data-poster="assets/video/ad-30s-bright-reveal.jpg" data-t="<b>Film 02</b> / Bright reveal / 30 s"><img src="assets/video/ad-30s-bright-reveal.jpg" alt=""><span><span class="label">Film 02 / 30 s</span><br>Bright reveal. The face inside the film.</span></button>
+      <button class="pick" type="button" data-src="assets/video/ad-30s-long-exposure.mp4" data-poster="assets/video/ad-30s-long-exposure.jpg" data-t="<b>Film 03</b> / Long exposure / 30 s"><img src="assets/video/ad-30s-long-exposure.jpg" alt=""><span><span class="label">Film 03 / 30 s</span><br>Long exposure. Black and white.</span></button>
+      <p class="muted" style="font-size:12px;margin:8px 0 0">Campaign films for the GRI sleeve launch. Cut from one-take passes, closed on the 基 end card.</p>
+    </div>
   </div>
 </div></section>
 
 <section id="product" style="padding-top:0"><div class="wrap">
   <div class="sec-head"><h2>The Product</h2><span class="idx">04 / Product / 产品</span></div>
-  <div class="split">
-    <div class="prod reveal"><img src="assets/img/sleeve-hero.jpg" alt="A base subject sleeve sealed in a frosted biostatic bag"></div>
-    <div class="grid" style="gap:18px">
+  <div class="g12" style="align-items:start">
+    <figure class="ph r23 c4 reveal"><img src="assets/img/sleeve-hero.jpg" alt="A base subject sleeve sealed in a frosted biostatic bag"><figcaption>Base subject / M-0217</figcaption></figure>
+    <div class="c8 grid" style="gap:var(--gut)">
       <div class="card reveal">
         <div class="label">Base Subject / 基础样本</div>
         <h3 style="font-size:30px;margin:12px 0 14px">A body, ready to wear.</h3>
@@ -113,28 +124,71 @@
         <table class="spec"><tr><td>Material</td><td><span class="zh">生物静滞</span> / Biostatic</td></tr><tr><td>Size</td><td>180 × 95 cm</td></tr><tr><td>Shelf life</td><td><span class="zh">保存 240 天</span></td></tr><tr><td>S/N</td><td>GRI-H-0217-2612-A</td></tr></table>
         <div style="margin-top:22px;display:flex;gap:10px;flex-wrap:wrap"><a class="btn solid" href="store.html">Open the store</a><a class="btn" href="store.html#how">How it works</a></div>
       </div>
-      <div class="card photo reveal" style="min-height:300px;position:relative"><img src="assets/img/sleeve-store-sm.jpg" alt="The GRI sleeve store"><span class="cap">Store / Campus 01 / Ground floor</span></div>
+      <figure class="ph r32 reveal"><img src="assets/img/sleeve-store.jpg" alt="The GRI sleeve store"><figcaption>Store / Campus 01 / Ground floor</figcaption></figure>
     </div>
   </div>
 </div></section>
 
+<section id="fleet" style="padding-top:0"><div class="wrap">
+  <div class="sec-head"><h2>Cold chain fleet</h2><span class="idx">05 / Fleet / 车队</span></div>
+  <div class="g12" style="align-items:end;margin-bottom:var(--gut)">
+    <a class="v-card c8 reveal" href="fleet.html#truck"><figure class="ph r32 spotlight"><img src="assets/img/truck-hero.jpg" alt="The GRI cold-chain truck with an inflated frosted biostatic trailer"><figcaption>GRI-T-0217 / Truck</figcaption></figure></a>
+    <div class="c4">
+      <span class="label">Fleet / L / Logistics</span>
+      <h3 style="font-size:30px;margin:12px 0 14px">Three vehicles, one unbroken chain.</h3>
+      <p class="muted">Every sleeve, vial and cell line leaves Campus 01 sealed, sensed and chilled. The pod truck carries 24 sleeves at 4°C; the courier bike and the cargo motorbike move samples across the city in under an hour.</p>
+      <table class="spec"><tr><td>Truck</td><td>GRI-T-0217 / 24 sleeves</td></tr><tr><td>Motorbike</td><td>GRI-M / −80°C cassette</td></tr><tr><td>Bike</td><td>GRI-B / hubless courier</td></tr></table>
+      <div style="margin-top:22px"><a class="btn solid" href="fleet.html">Explore in 3D</a></div>
+    </div>
+  </div>
+  <div class="vehicles">
+    <a class="v-card c6 reveal" href="fleet.html#bike" style="grid-column:span 6"><figure class="ph r32 spotlight"><img src="assets/img/bike-hero.jpg" alt="The GRI courier bike, side view"><figcaption>GRI-B / Courier bike</figcaption></figure></a>
+    <a class="v-card reveal" href="fleet.html#motorbike" style="grid-column:span 3"><figure class="ph r23 spotlight"><img src="assets/img/motorbike-hero.jpg" alt="The GRI cargo motorbike"><figcaption>GRI-M / Motorbike</figcaption></figure></a>
+    <a class="v-card reveal" href="fleet.html#bike" style="grid-column:span 3"><figure class="ph r23 spotlight"><img src="assets/img/bike-courier-wall.jpg" alt="Courier with the GRI bike"><figcaption>Courier / Campus 01</figcaption></figure></a>
+  </div>
+</div></section>
+
+<section id="explore" style="padding-top:0"><div class="wrap">
+  <div class="sec-head"><h2>Explore GRI</h2><span class="idx">06 / Explore</span></div>
+  <div class="grid g4 explore">
+    <a href="research.html" class="reveal"><img src="assets/img/pipette-sample-sm.jpg" alt=""><div class="t"><span class="label">02 / Research</span><h3>DNA + Cell 3D</h3><span class="chip">Interactive</span></div></a>
+    <a href="store.html" class="reveal"><img src="assets/img/v2/sleeve-close-sm.jpg" alt=""><div class="t"><span class="label">03 / Store</span><h3>Sleeve Store</h3><span class="chip">Configure</span></div></a>
+    <a href="fleet.html" class="reveal"><img src="assets/img/bike-ride-campus-sm.jpg" alt=""><div class="t"><span class="label">04 / Fleet</span><h3>Truck, Bike, Motorbike</h3><span class="chip">3D models</span></div></a>
+    <a href="lab.html" class="reveal"><img src="assets/img/v2/researcher-hazard-yellow-sm.jpg" alt=""><div class="t"><span class="label">05 / Lab</span><h3>Walk the lab</h3><span class="chip">First person 3D</span></div></a>
+  </div>
+</div></section>
+
 <section id="campus" style="padding-top:0"><div class="wrap">
-  <div class="sec-head"><h2>Campus 01</h2><span class="idx">05 / Campus / 园区</span></div>
-  <div class="mosaic">
-    <div class="card photo reveal" style="position:relative"><img src="assets/img/cell-culture-building.jpg" alt="Cell culture building B"><span class="cap">B / 细胞培养 / Cell culture building</span></div>
-    <div class="card photo reveal" style="position:relative"><img src="assets/img/biobank-building-night-sm.jpg" alt="Biobank building at night"><span class="cap">C / 生物样本库 / Biobank</span></div>
-    <div class="card photo reveal" style="position:relative"><img src="assets/img/biobank-pods-sm.jpg" alt="Biobank pods"><span class="cap">C-01 / Cryo pods</span></div>
-    <div class="card photo reveal" style="position:relative"><img src="assets/img/truck-hero-sm.jpg" alt="GRI truck"><span class="cap">Fleet / GRI-T-0217</span></div>
-    <div class="card photo reveal" style="position:relative"><img src="assets/img/bike-ride-campus-sm.jpg" alt="Courier bike on campus"><span class="cap">Courier / GRI-B</span></div>
+  <div class="sec-head"><h2>Campus 01</h2><span class="idx">07 / Campus / 园区</span></div>
+  <div class="g12" style="align-items:start">
+    <figure class="ph r32 c8 reveal"><img src="assets/img/cell-culture-building.jpg" alt="Cell culture building B"><figcaption>B / 细胞培养 / Cell culture building</figcaption></figure>
+    <div class="c4 grid" style="gap:var(--gut)">
+      <figure class="ph r32 reveal"><img src="assets/img/biobank-building-night-sm.jpg" alt="Biobank building at night"><figcaption>C / 生物样本库 / Biobank</figcaption></figure>
+      <figure class="ph r32 reveal"><img src="assets/img/biobank-pods-sm.jpg" alt="Biobank pods"><figcaption>C-01 / Cryo pods</figcaption></figure>
+    </div>
   </div>
 </div></section>
 
 <section id="news" style="padding-top:0"><div class="wrap">
-  <div class="sec-head"><h2>Notices</h2><span class="idx">06 / Notices / 公告</span></div>
+  <div class="sec-head"><h2>Notices</h2><span class="idx">08 / Notices / 公告</span></div>
   <div class="grid g3 news">
     <article class="reveal"><img src="assets/img/truck-hero-sm.jpg" alt=""><span class="label">2026-12-19 / Fleet</span><h3>GRI-T-0217 enters service: a pressurised biostatic pod for 24 sleeves.</h3><p class="muted">The new cold-chain trailer keeps every sleeve at 4°C between Campus 01 and the Shenzhen store.</p></article>
-    <article class="reveal"><img src="assets/img/researcher-hazard-yellow-sm.jpg" alt=""><span class="label">2026-12-12 / BSL-3</span><h3>Containment E05 recertified for another 36 months.</h3><p class="muted">Negative pressure, airlocks and suit protocols passed with zero findings. Yellow still means stop.</p></article>
-    <article class="reveal"><img src="assets/img/petri-cell-culture-sm.jpg" alt=""><span class="label">2026-12-02 / Research</span><h3>Study GRI-S-031: cold-tolerance edit holds at -12°C.</h3><p class="muted">Phase II results from Department D. The edit ships as an option in the sleeve configurator.</p></article>
+    <article class="reveal"><img src="assets/img/v2/bsl3-sample-case-sm.jpg" alt=""><span class="label">2026-12-12 / BSL-3</span><h3>Containment E05 recertified for another 36 months.</h3><p class="muted">Negative pressure, airlocks and suit protocols passed with zero findings. Yellow still means stop.</p></article>
+    <article class="reveal"><img src="assets/img/v2/lab-reagents-sm.jpg" alt=""><span class="label">2026-12-02 / Research</span><h3>Study GRI-S-031: cold-tolerance edit holds at -12°C.</h3><p class="muted">Phase II results from Department D. The edit ships as an option in the sleeve configurator.</p></article>
+  </div>
+</div></section>
+
+<section id="fiction" style="padding-top:0"><div class="wrap">
+  <div class="sec-head"><h2>A fictional project</h2><span class="idx">09 / Disclaimer / 声明</span></div>
+  <div class="g12 disclaimer-card reveal" style="margin:0">
+    <div class="c7">
+      <p class="big">GRI is not a real company. This site is a fictional project, made as a creative exercise in brand, product and interface design.</p>
+      <p>It is based on and inspired by the TV series <i>Altered Carbon</i> (Netflix, 2018–2020), adapted from Richard K. Morgan's 2002 novel, a world where a mind is stored on a cortical stack and a body is just a "sleeve" you can be put into. GRI imagines the company that would grow those sleeves.</p>
+    </div>
+    <div class="c4 s9" style="grid-column:9 / -1">
+      <table class="spec"><tr><td>Status</td><td>Fiction / concept</td></tr><tr><td>Purpose</td><td>Creative exercise</td></tr><tr><td>Based on</td><td><i>Altered Carbon</i> (TV)</td></tr><tr><td>Products</td><td>None for sale</td></tr><tr><td>Author</td><td>Rodney Leonardo</td></tr></table>
+      <p style="margin-top:14px">Not affiliated with, or endorsed by, Netflix, Richard K. Morgan or any rights holder. Nothing here is real, medical or for sale, and the store takes no payment or personal data.</p>
+    </div>
   </div>
 </div></section>
 
@@ -167,6 +221,20 @@
     let s = 7, rnd = () => (s = (s * 16807) % 2147483647) / 2147483647, h = "";
     for (let i = 0; i < 16; i++) { let row = "", x = 0; while (x < 96) { const w = 6 + Math.floor(rnd() * 22), g = 2 + Math.floor(rnd() * 6); if (x + w > 100) break; row += `<span style="position:absolute;left:${x}%;width:${w}%;height:100%;background:#FAFAFA;border-radius:3px"></span>`; x += w + g; } h += `<div style="position:relative;height:9px">${row}</div>`; }
     document.getElementById("bars").innerHTML = `<div style="display:flex;flex-direction:column;gap:9px">${h}</div>`;
+  })();
+  // DNA loop: pause toggle, pause offscreen
+  (function () {
+    const v = document.getElementById("dnaLoop"), b = document.querySelector("#dnaFrame [data-v=toggle]");
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) { v.pause(); b.textContent = "Play"; }
+    b.addEventListener("click", () => { if (v.paused) { v.play(); b.textContent = "Pause"; } else { v.pause(); b.textContent = "Play"; } });
+  })();
+  // films
+  (function () {
+    const pl = document.getElementById("filmPlayer"), t = document.getElementById("filmTitle");
+    document.querySelectorAll("#filmPicks .pick").forEach((btn) => btn.addEventListener("click", () => {
+      document.querySelectorAll("#filmPicks .pick").forEach((x) => x.classList.toggle("on", x === btn));
+      pl.src = btn.dataset.src; pl.poster = btn.dataset.poster; t.innerHTML = btn.dataset.t; pl.muted = false; pl.play().catch(() => {});
+    }));
   })();
   // count up
   document.querySelectorAll("[data-count]").forEach(el => {

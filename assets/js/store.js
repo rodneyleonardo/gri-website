@@ -46,58 +46,100 @@
     {
       id: "m0217", code: "0217", line: "base", sub: "BASE SUBJECT", name: "Base Subject M-0217", zh: "标准基体 · 男",
       sex: "M", grade: "consumer", price: 1280000, lead: 240, stock: ["In growth · 14", "live"],
-      img: "sleeve-hero", pose: "fetal", h: 180, hr: [172, 190], build: "standard", skin: 1, hair: 0, eye: 0, age: 25,
+      img: "products/m0217", pose: "fetal", h: 180, hr: [172, 190], build: "standard", skin: 1, hair: 0, eye: 0, age: 25,
       desc: "The reference unit. Every other line is measured against this one. Balanced, quiet, easy to decant.",
       genome: "GRI-H ref. 0217 · XY · 3.1 Gb", mass: "71 kg at decant",
     },
     {
       id: "f0218", code: "0218", line: "base", sub: "BASE SUBJECT", name: "Base Subject F-0218", zh: "标准基体 · 女",
       sex: "F", grade: "consumer", price: 1280000, lead: 240, stock: ["In growth · 11", "live"],
-      pose: "fetal", h: 168, hr: [158, 178], build: "standard", skin: 0, hair: 1, eye: 0, age: 25,
+      img: "products/f0218", pose: "fetal", h: 168, hr: [158, 178], build: "standard", skin: 0, hair: 1, eye: 0, age: 25,
       desc: "Female reference unit, sequenced alongside 0217. Same film, same shelf life, same silence.",
       genome: "GRI-H ref. 0218 · XX · 3.0 Gb", mass: "58 kg at decant",
     },
     {
       id: "a0301", code: "0301", line: "athlete", sub: "ATHLETE SUBJECT", name: "Athlete A-0301", zh: "运动系列",
       sex: "M", grade: "consumer", price: 2460000, lead: 300, stock: ["Waitlist · 3", ""],
-      pose: "seated", h: 186, hr: [176, 198], build: "athletic", skin: 2, hair: 0, eye: 0, age: 25, incl: ["myo"],
+      img: "products/a0301", pose: "seated", h: 186, hr: [176, 198], build: "athletic", skin: 2, hair: 0, eye: 0, age: 25, incl: ["myo"],
       desc: "Fast-twitch dominant, VO₂ max 78 at decant. Arrives conditioned. Needs feeding within the hour.",
       genome: "GRI-H ref. 0217-A · XY · 3.1 Gb", mass: "84 kg at decant",
     },
     {
       id: "l0412", code: "0412", line: "longevity", sub: "LONGEVITY SUBJECT", name: "Longevity L-0412", zh: "长寿系列",
       sex: "F", grade: "consumer", price: 3900000, lead: 360, stock: ["Last 2 vats", "hz"],
-      pose: "straight", h: 172, hr: [160, 182], build: "lean", skin: 3, hair: 3, eye: 3, age: 25, incl: ["telomere", "immune"],
+      img: "products/l0412", pose: "straight", h: 172, hr: [160, 182], build: "lean", skin: 3, hair: 3, eye: 3, age: 25, incl: ["telomere", "immune"],
       desc: "Built to be kept. Telomere hold and immune pack as standard. Projected service life: 140 years.",
       genome: "GRI-H ref. 0412 · XX · 3.0 Gb", mass: "57 kg at decant",
     },
     {
       id: "n0233", code: "0233", line: "northern", sub: "NORTHERN SUBJECT", name: "Northern N-0233", zh: "寒带系列",
       sex: "M", grade: "consumer", price: 1740000, lead: 260, stock: ["In growth · 9", "live"],
-      pose: "seated", h: 182, hr: [172, 192], build: "dense", skin: 0, hair: 3, eye: 3, age: 32, incl: ["cold"],
+      img: "products/n0233", pose: "seated", h: 182, hr: [172, 192], build: "dense", skin: 0, hair: 3, eye: 3, age: 32, incl: ["cold"],
       desc: "Developed for the Harbin and Ürümqi offices. Cold tolerance as standard. Shivers at −20°C, not before.",
       genome: "GRI-H ref. 0233 · XY · 3.1 Gb", mass: "86 kg at decant",
     },
     {
       id: "c0160", code: "0160", line: "compact", sub: "COMPACT SUBJECT", name: "Compact C-0160", zh: "紧凑型",
       sex: "Any", grade: "clinical", price: 960000, lead: 200, stock: ["In stock · 6", "live"],
-      pose: "fetal", h: 160, hr: [150, 166], build: "lean", skin: 2, hair: 1, eye: 2, age: 25,
+      img: "products/c0160", pose: "fetal", h: 160, hr: [150, 166], build: "lean", skin: 2, hair: 0, eye: 2, age: 25,
       desc: "Rapid-deploy sleeve for clinical re-sleeving. Fits a standard courier pod. Rated 48 h cold-chain.",
       genome: "GRI-H ref. 0160 · selectable · 3.0 Gb", mass: "49 kg at decant",
     },
     {
       id: "r0500", code: "0500", line: "research", sub: "RESEARCH SUBJECT", name: "Research R-0500", zh: "科研级",
       sex: "Any", grade: "research", price: 880000, lead: 180, stock: ["Institutions only", ""],
-      img: "specimen-pouch-face", pose: "straight", h: 175, hr: [165, 185], build: "standard", skin: 1, hair: 0, eye: 0, age: 25, noEnh: true,
+      img: "products/r0500", pose: "straight", h: 175, hr: [165, 185], build: "standard", skin: 1, hair: 0, eye: 0, age: 25, noEnh: true,
       desc: "Unmodified by protocol. Sold to accredited institutions for longitudinal study. Specimen tag GRI-C112.",
       genome: "GRI-H ref. 0500 · selectable · 3.1 Gb", mass: "64 kg at decant",
     },
     {
       id: "b0000", code: "0000", line: "bespoke", sub: "BESPOKE SUBJECT", name: "Bespoke B-0000", zh: "定制系列",
       sex: "Any", grade: "consumer", price: 4800000, lead: 420, stock: ["Made to order", ""],
-      img: "ad-life-made-to-order", pos: "50% 100%", pose: "fetal", h: 178, hr: [150, 200], build: "standard", skin: 2, hair: 2, eye: 2, age: 25,
+      img: "products/b0000", pose: "fetal", h: 178, hr: [150, 200], build: "standard", skin: 3, hair: 2, eye: 2, age: 25,
       desc: "Every parameter open, full height range, any enhancement. Includes two consultations with the B2 design desk.",
       genome: "GRI-H ref. client-selected · 3.0–3.1 Gb", mass: "Per specification",
+    },
+    {
+      id: "a0302", code: "0302", line: "athlete", sub: "ATHLETE SUBJECT", name: "Athlete A-0302", zh: "运动系列 · 女",
+      sex: "F", grade: "consumer", price: 2460000, lead: 300, stock: ["In growth · 5", "live"],
+      img: "products/a0302", pose: "seated", h: 174, hr: [164, 186], build: "athletic", skin: 1, hair: 0, eye: 1, age: 25, incl: ["myo"],
+      desc: "Female athlete line. Endurance biased, resting heart rate 44. Recovers from a marathon overnight.",
+      genome: "GRI-H ref. 0218-A · XX · 3.0 Gb", mass: "66 kg at decant",
+    },
+    {
+      id: "l0413", code: "0413", line: "longevity", sub: "LONGEVITY SUBJECT", name: "Longevity L-0413", zh: "长寿系列 · 男",
+      sex: "M", grade: "consumer", price: 3900000, lead: 360, stock: ["Waitlist · 7", ""],
+      img: "products/l0413", pose: "straight", h: 178, hr: [168, 188], build: "lean", skin: 2, hair: 3, eye: 3, age: 25, incl: ["telomere", "immune"],
+      desc: "Male counterpart to 0412. Low inflammation profile, slow resting metabolism, quiet in every sense.",
+      genome: "GRI-H ref. 0413 · XY · 3.1 Gb", mass: "64 kg at decant",
+    },
+    {
+      id: "n0234", code: "0234", line: "northern", sub: "NORTHERN SUBJECT", name: "Northern N-0234", zh: "寒带系列 · 女",
+      sex: "F", grade: "consumer", price: 1740000, lead: 260, stock: ["In growth · 6", "live"],
+      img: "products/n0234", pose: "fetal", h: 172, hr: [162, 182], build: "dense", skin: 0, hair: 3, eye: 3, age: 32, incl: ["cold"],
+      desc: "Cold-climate female line for the northern offices. Dense frame, thick dermis, steady at −20°C.",
+      genome: "GRI-H ref. 0234 · XX · 3.0 Gb", mass: "74 kg at decant",
+    },
+    {
+      id: "c0161", code: "0161", line: "compact", sub: "COMPACT SUBJECT", name: "Compact C-0161", zh: "紧凑型 · 男",
+      sex: "M", grade: "clinical", price: 960000, lead: 200, stock: ["In stock · 4", "live"],
+      img: "products/c0161", pose: "fetal", h: 164, hr: [156, 170], build: "lean", skin: 1, hair: 0, eye: 0, age: 25,
+      desc: "Male compact sleeve for clinical re-sleeving. Same pod footprint as 0160, 48 h cold-chain rating.",
+      genome: "GRI-H ref. 0161 · XY · 3.1 Gb", mass: "54 kg at decant",
+    },
+    {
+      id: "r0501", code: "0501", line: "research", sub: "RESEARCH SUBJECT", name: "Research R-0501", zh: "科研级 · 女",
+      sex: "F", grade: "research", price: 880000, lead: 180, stock: ["Institutions only", ""],
+      img: "products/r0501", pose: "straight", h: 166, hr: [156, 176], build: "standard", skin: 1, hair: 0, eye: 0, age: 25, noEnh: true,
+      desc: "Paired control for 0500. Unmodified by protocol, sold with full lineage record. Specimen tag GRI-C113.",
+      genome: "GRI-H ref. 0501 · XX · 3.0 Gb", mass: "56 kg at decant",
+    },
+    {
+      id: "b0001", code: "0001", line: "bespoke", sub: "BESPOKE SUBJECT", name: "Bespoke B-0001", zh: "定制系列 · 示例",
+      sex: "Any", grade: "consumer", price: 5200000, lead: 420, stock: ["Made to order", ""],
+      img: "products/b0001", pose: "fetal", h: 176, hr: [150, 200], build: "lean", skin: 5, hair: 4, eye: 3, age: 25, incl: ["optic"],
+      desc: "A finished bespoke commission shown with the client's consent: deep skin, platinum hair, grey eyes, optic pack.",
+      genome: "GRI-H ref. client-selected · 3.0 Gb", mass: "Per specification",
     },
   ];
   const BY_ID = Object.fromEntries(PRODUCTS.map((p) => [p.id, p]));
@@ -165,45 +207,37 @@
   }
 
   /* ---------- frosted bag render ---------- */
-  const POSES = {
-    fetal: { head: [80, 96, 20], hairOff: [-6, -6], longHair: [[70, 104], [62, 128]], segs: [
-      [[[78, 112], [66, 140], [72, 160]], 13, "skin"], [[[96, 118], [132, 166]], 46, "shirt"], [[[128, 176], [92, 204]], 34, "shorts"],
-      [[[90, 208], [116, 258]], 21, "skin"], [[[116, 258], [136, 266]], 11, "skin"], [[[112, 130], [96, 168], [74, 178]], 13, "skin"]] },
-    seated: { head: [94, 84, 20], hairOff: [-4, -7], longHair: [[88, 96], [84, 126]], segs: [
-      [[[84, 118], [92, 160], [140, 170]], 12, "skin"], [[[96, 112], [102, 186]], 46, "shirt"], [[[106, 188], [150, 168]], 34, "shorts"],
-      [[[152, 168], [150, 240]], 21, "skin"], [[[150, 242], [168, 248]], 11, "skin"], [[[110, 118], [132, 150], [156, 196]], 13, "skin"]] },
-    straight: { head: [100, 62, 19], hairOff: [0, -7], longHair: [[100, 66], [100, 100]], segs: [
-      [[[90, 190], [89, 262]], 18, "skin"], [[[110, 190], [111, 262]], 18, "skin"], [[[89, 264], [84, 272]], 9, "skin"], [[[111, 264], [116, 272]], 9, "skin"],
-      [[[100, 160], [100, 192]], 48, "shorts"], [[[100, 96], [100, 160]], 50, "shirt"], [[[74, 98], [70, 176]], 13, "skin"], [[[126, 98], [130, 176]], 13, "skin"]] },
+  /* ---------- photoreal configuration (v02) ---------- */
+  const CFG = IMG + "config/";
+  const SKIN_IMG = (i) => `${CFG}skin-${i + 1}.jpg`;
+  const EYE_IMG = (i) => `${CFG}eye-${EYES[i].n.toLowerCase()}.jpg`;
+  const HAIR_IMG = (i) => `${CFG}hair-${HAIR[i].n.toLowerCase().replace(/\s+/g, "")}.jpg`;
+  const ENH_IMG = (k) => `${CFG}enh-${k}.jpg`;
+  // One photographed sleeve per sex x build; a product shows its own photo when the config matches it.
+  const BODY = {
+    "M-lean": "c0161", "M-standard": "m0217", "M-athletic": "a0301", "M-dense": "n0233",
+    "F-lean": "l0412", "F-standard": "f0218", "F-athletic": "a0302", "F-dense": "n0234",
   };
-  function figure(pose, c) {
-    const P = POSES[pose] || POSES.fetal;
-    const b = BUILDS.find((x) => x.k === c.build).f;
-    const fem = c.sex === "F";
-    const col = { skin: SKIN[c.skin].c, shirt: "#FDFDFC", shorts: "#F2F2F0" };
-    const s = (1.12 * c.h / 180).toFixed(3);
-    const path = (pts) => "M" + pts.map((q) => q.join(" ")).join("L");
-    let g = "";
-    const hair = HAIR[c.hair].c;
-    if (fem && hair) g += `<path d="${path(P.longHair)}" stroke="${hair}" stroke-width="30" stroke-linecap="round" fill="none"/>`;
-    P.segs.forEach(([pts, w, k]) => {
-      let ww = w * b;
-      if (fem && k === "shirt") ww *= 0.88;
-      g += `<path d="${path(pts)}" stroke="rgba(17,23,30,.10)" stroke-width="${(ww + 3).toFixed(1)}" stroke-linecap="round" stroke-linejoin="round" fill="none"/>`;
-      g += `<path d="${path(pts)}" stroke="${col[k]}" stroke-width="${ww.toFixed(1)}" stroke-linecap="round" stroke-linejoin="round" fill="none"/>`;
-    });
-    const [hx, hy, hr] = P.head;
-    g += `<circle cx="${hx}" cy="${hy}" r="${hr + 1.5}" fill="rgba(17,23,30,.10)"/><circle cx="${hx}" cy="${hy}" r="${hr}" fill="${col.skin}"/>`;
-    if (hair) g += `<circle cx="${hx + P.hairOff[0]}" cy="${hy + P.hairOff[1]}" r="${hr * 0.9}" fill="${hair}"/>`;
-    return `<svg class="fig" viewBox="0 0 200 300" aria-hidden="true"><rect width="200" height="300" fill="#ECECEA"/><ellipse cx="108" cy="190" rx="70" ry="100" fill="#F6F6F4"/><g transform="translate(105 170) scale(${s}) translate(-105 -170)">${g}</g></svg>`;
+  function bodyId(p, c) {
+    const d = defaults(p);
+    if (c.sex === d.sex && c.build === p.build) return p.id;
+    return BODY[`${c.sex}-${c.build}`] || p.id;
   }
+  function bodyImg(p, c, sm) { return `${IMG}products/${bodyId(p, c)}${sm ? "-sm" : ""}.jpg`; }
   function bag(p, c) {
-    const sn = serial(p, c);
-    return `<div class="bag" aria-hidden="true"><div class="inner">${figure(p.pose, c)}<div class="film"></div><div class="zip"></div>
-      <div class="print top"><div class="t1"><img src="${SEAL}" alt=""><span class="zh">基因研究所</span>(GRI) × ${p.sub} ${p.code}</div>
-      <div class="t2"><span class="zh">标准人体样本</span> · ${p.sub} FOR STORAGE AND TRANSPORT<br>(<span class="zh">保存期限 240 天</span> · KEEP AT 4°C · DO NOT OPEN)</div></div>
-      <div class="print bottom"><div><div class="bc">${barcode(sn)}</div><div class="meta">MATERIAL: <span class="zh">生物静滞</span><br>SIZE: ${bagSize(c)}<br>S/N: ${sn}</div></div><img class="badge" src="${BADGE}" alt=""></div>
-    </div></div>`;
+    return `<img class="body-ph" src="${bodyImg(p, c, true)}" alt="${esc(p.name)} as configured, sealed in GRI biostatic film" loading="lazy">`;
+  }
+  function stage(p, c) {
+    const tiles = [
+      [SKIN_IMG(c.skin), "Skin", SKIN[c.skin].n],
+      [EYE_IMG(c.eye), "Eyes", EYES[c.eye].n],
+      [HAIR_IMG(c.hair), "Hair", HAIR[c.hair].n],
+      ...[...new Set([...(p.incl || []), ...c.enh])].map((k) => { const e = ENH.find((x) => x.k === k); return [ENH_IMG(k), e.code, e.n]; }),
+    ];
+    const same = bodyId(p, c) === p.id;
+    return `<figure class="ps-body"><img src="${bodyImg(p, c)}" alt="${esc(p.name)} configured: ${c.sex === "F" ? "female" : "male"}, ${c.build} build">
+        <figcaption><span>${same ? "Reference unit" : "Nearest grown unit"} / GRI-H-${bodyId(p, c).slice(1)}</span><span>${c.sex === "F" ? "F" : "M"} · ${BUILDS.find((b) => b.k === c.build).n} · ${c.h} cm · ${c.age} y</span></figcaption></figure>
+      <div class="ps-detail" aria-label="Configured details">${tiles.map(([src, k, n]) => `<figure><img src="${src}" alt="${esc(k)}: ${esc(n)}" loading="lazy"><figcaption><b>${esc(k)}</b>${esc(n)}</figcaption></figure>`).join("")}</div>`;
   }
   function labelReplica(p, c) {
     const sn = serial(p, c);
@@ -258,7 +292,7 @@
 
   function openProduct(id) {
     const p = BY_ID[id]; if (!p) return;
-    cur = { p, c: defaults(p), view: p.img ? "photo" : "render" };
+    cur = { p, c: defaults(p) };
     const sexLocked = p.sex !== "Any";
     const box = $("#pmBox");
     box.innerHTML = `
@@ -266,11 +300,11 @@
       <div class="pm-grid">
         <div class="pm-visual">
           <div class="pm-switch"><span class="label ink">Unit preview · 预览</span>
-            ${p.img ? `<div class="tabs" id="viewTabs"><button type="button" data-view="photo" class="on">Photo</button><button type="button" data-view="render">Your configuration</button></div>` : `<span class="label">Live render</span>`}
+            <span class="label">Photographed units · updates live</span>
           </div>
           <div class="pm-stage" id="pmStage"></div>
           <div class="slabel" id="pmLabel"></div>
-          <span class="disclaimer">Label replica updates with your configuration.</span>
+          <span class="disclaimer">Every preview is a photograph of a grown unit or a macro of the chosen trait. Label replica updates with your configuration.</span>
         </div>
         <div class="pm-info">
           <div class="pm-top"><span class="label ink">${String(PRODUCTS.indexOf(p) + 1).padStart(2, "0")} / ${p.line} line</span><span class="label">GRI-H-${p.code} · ${GRADE_N[p.grade]}</span></div>
@@ -299,16 +333,16 @@
             <div class="cfg-row"><span class="label">Age baseline<br>at decant</span><div class="val"><div class="seg" data-k="age">${AGES.map((a) => `<button type="button" data-v="${a.v}">${a.v}${a.p ? ` <small>+${(a.p / 1000).toFixed(0)}k</small>` : ""}</button>`).join("")}</div></div></div>
             <div class="cfg-row"><span class="label">Height</span><div class="val" style="flex-wrap:nowrap"><input type="range" id="hIn" min="${p.hr[0]}" max="${p.hr[1]}" step="1" value="${p.h}" aria-label="Height in centimetres"><output id="hOut">${p.h} cm</output></div></div>
             <div class="cfg-row"><span class="label">Build</span><div class="val"><div class="seg" data-k="build">${BUILDS.map((b) => `<button type="button" data-v="${b.k}">${b.n}</button>`).join("")}</div></div></div>
-            <div class="cfg-row"><span class="label">Skin tone</span><div class="val" data-k="skin">${SKIN.map((s, i) => `<button type="button" class="swatch" data-v="${i}" style="background:${s.c}" aria-label="${s.n}" title="${s.n}"></button>`).join("")}<output id="skinOut"></output></div></div>
-            <div class="cfg-row"><span class="label">Eye colour</span><div class="val" data-k="eye">${EYES.map((s, i) => `<button type="button" class="swatch" data-v="${i}" style="background:radial-gradient(circle, #111 0 22%, ${s.c} 24% 100%)" aria-label="${s.n}" title="${s.n}${s.p ? " +¥40,000" : ""}"></button>`).join("")}<output id="eyeOut"></output></div></div>
-            <div class="cfg-row"><span class="label">Hair</span><div class="val" data-k="hair">${HAIR.map((s, i) => `<button type="button" class="swatch" data-v="${i}" style="background:${s.c || "repeating-linear-gradient(45deg,#fff 0 4px,#ddd 4px 8px)"}" aria-label="${s.n}" title="${s.n}"></button>`).join("")}<output id="hairOut"></output></div></div>
+            <div class="cfg-row"><span class="label">Skin tone</span><div class="val" data-k="skin">${SKIN.map((s, i) => `<button type="button" class="swatch ph" data-v="${i}" style="background-image:url(${SKIN_IMG(i)})" aria-label="${s.n}" title="${s.n}"></button>`).join("")}<output id="skinOut"></output></div></div>
+            <div class="cfg-row"><span class="label">Eye colour</span><div class="val" data-k="eye">${EYES.map((s, i) => `<button type="button" class="swatch ph" data-v="${i}" style="background-image:url(${EYE_IMG(i)})" aria-label="${s.n}" title="${s.n}${s.p ? " +¥40,000" : ""}"></button>`).join("")}<output id="eyeOut"></output></div></div>
+            <div class="cfg-row"><span class="label">Hair</span><div class="val" data-k="hair">${HAIR.map((s, i) => `<button type="button" class="swatch ph" data-v="${i}" style="background-image:url(${HAIR_IMG(i)})" aria-label="${s.n}" title="${s.n}"></button>`).join("")}<output id="hairOut"></output></div></div>
           </div></div>
 
           <div class="pm-sec"><div class="label ink"><span>C / Optional enhancements · <span class="zh">增强</span></span><span>${p.noEnh ? "Locked" : "Per unit"}</span></div>
             ${p.noEnh ? `<p class="muted" style="font-size:12.5px;margin:0 0 12px">Research grade ships unmodified by protocol. Enhancements would invalidate the study baseline.</p>` : ""}
             <div class="enh" id="enh">${ENH.map((e) => {
               const inc = (p.incl || []).includes(e.k);
-              return `<label class="${inc ? "on" : ""} ${inc || p.noEnh ? "dis" : ""}"><input type="checkbox" value="${e.k}" ${inc ? "checked disabled" : ""} ${p.noEnh ? "disabled" : ""}><span class="code">${e.code}</span><div>${e.n} <span class="zh muted">${e.zh}</span><small>${e.d}</small></div><span class="p">${inc ? "Included" : "+ " + yen(e.p)}</span></label>`;
+              return `<label class="${inc ? "on" : ""} ${inc || p.noEnh ? "dis" : ""}"><input type="checkbox" value="${e.k}" ${inc ? "checked disabled" : ""} ${p.noEnh ? "disabled" : ""}><span class="code"><img src="${ENH_IMG(e.k)}" alt="" loading="lazy">${e.code}</span><div>${e.n} <span class="zh muted">${e.zh}</span><small>${e.d}</small></div><span class="p">${inc ? "Included" : "+ " + yen(e.p)}</span></label>`;
             }).join("")}</div>
           </div>
 
@@ -341,11 +375,8 @@
     if (prev && prev !== serial(p, c)) { const sn = $("#snOut"); sn.classList.add("flash"); setTimeout(() => sn.classList.remove("flash"), 450); }
   }
   function renderStage() {
-    const { p, c, view } = cur;
-    $("#pmStage").innerHTML = view === "photo" && p.img
-      ? `<img src="${IMG}${p.img}.jpg" alt="${esc(p.name)}, reference photograph">`
-      : bag(p, c);
-    $$("#viewTabs button").forEach((b) => b.classList.toggle("on", b.dataset.view === view));
+    const { p, c } = cur;
+    $("#pmStage").innerHTML = stage(p, c);
   }
 
   function bindModal() {
@@ -353,21 +384,18 @@
     m.addEventListener("click", (e) => {
       if (e.target === m || e.target.closest("[data-close]")) return closeModal(m);
       if (!cur) return;
-      const vt = e.target.closest("[data-view]");
-      if (vt) { cur.view = vt.dataset.view; return renderStage(); }
       if (e.target.closest("[data-reset]")) { cur.c = defaults(cur.p); return syncConfigUI(); }
       const opt = e.target.closest("#cfg [data-k] button[data-v]");
       if (opt && !opt.disabled) {
         const k = opt.closest("[data-k]").dataset.k;
         const v = opt.dataset.v;
         cur.c[k] = k === "sex" || k === "build" ? v : Number(v);
-        if (cur.view === "photo") cur.view = "render";
         return syncConfigUI();
       }
       if (e.target.closest("#addBtn")) return addToCart();
     });
     m.addEventListener("input", (e) => {
-      if (e.target.id === "hIn") { cur.c.h = Number(e.target.value); if (cur.view === "photo") cur.view = "render"; syncConfigUI(); }
+      if (e.target.id === "hIn") { cur.c.h = Number(e.target.value); syncConfigUI(); }
     });
     m.addEventListener("change", (e) => {
       if (e.target.matches("#enh input")) {
@@ -450,7 +478,7 @@
       const q = e.target.closest("[data-q]");
       if (q) { it.qty = Math.max(0, (it.qty || 1) + Number(q.dataset.q)); if (!it.qty) items.splice(i, 1); GRI.cart.set(items); return; }
       if (e.target.closest("[data-rm]")) { items.splice(i, 1); GRI.cart.set(items); return; }
-      if (e.target.closest("[data-edit]") && BY_ID[it.id]) { openProduct(it.id); if (it.cfg) { cur.c = JSON.parse(JSON.stringify(it.cfg)); cur.view = "render"; syncConfigUI(); } }
+      if (e.target.closest("[data-edit]") && BY_ID[it.id]) { openProduct(it.id); if (it.cfg) { cur.c = JSON.parse(JSON.stringify(it.cfg)); syncConfigUI(); } }
     });
     $("#deliveryOpts").addEventListener("change", (e) => { if (e.target.name === "dlv") { delivery.mode = e.target.value; renderCart(); } });
     $("#slot").addEventListener("change", (e) => { delivery.slot = Number(e.target.value); });

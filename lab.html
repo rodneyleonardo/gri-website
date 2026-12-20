@@ -149,11 +149,46 @@
     </div>
   </section>
 
-  <!-- 04 facts -->
+  <!-- 04 equipment (v02 photoreal models) -->
+  <section id="equipment">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="idx">04 / Equipment<br><span class="zh">设备</span></span>
+        <h2>Built from<br>the photograph</h2>
+      </div>
+      <div class="g12 eq-switch">
+        <div class="c3 label" id="eqIdx">01 / 04</div>
+        <div class="c9"><div class="tabs" role="tablist" aria-label="Choose equipment" id="eqTabs">
+          <button type="button" role="tab" class="on" aria-selected="true" data-o="incubator" data-photo="incubator" data-code="GRI-B-031" data-name="Growth incubator" data-zh="细胞培养箱" data-desc="Satin shell, amber growth light, 37 °C and 5 % CO₂. One sleeve per chamber, rolled between bays on locking casters.">01 Incubator</button>
+          <button type="button" role="tab" aria-selected="false" tabindex="-1" data-o="cryo" data-photo="biobank-cryo-unit" data-code="GRI-C-112" data-name="Cryo storage unit" data-zh="超低温保存" data-desc="Vapour-phase nitrogen at −196 °C. Each drawer holds a donor line; the seal state reports to the biobank at 1 Hz.">02 Cryo unit</button>
+          <button type="button" role="tab" aria-selected="false" tabindex="-1" data-o="pod" data-photo="biobank-pods" data-code="GRI-C-02" data-name="Biobank pod" data-zh="生物样本库" data-desc="Capsule vault for finished sleeves awaiting dispatch. Neon door outline, internal lockers and a live temperature display.">03 Biobank pod</button>
+          <button type="button" role="tab" aria-selected="false" tabindex="-1" data-o="building" data-photo="cell-culture-building" data-code="GRI-B2" data-name="Cell culture building" data-zh="细胞培养楼" data-desc="Building B2 on Campus 01, the production floor you just walked through, seen from the snow field.">04 Building B2</button>
+        </div></div>
+      </div>
+      <div class="g12 eq-body">
+        <figure class="c8 viewer eq-viewer">
+          <div class="eq-canvas" id="eqCanvas"></div>
+          <div class="mode" role="group" aria-label="Render mode"><button type="button" data-m="photo" class="on" aria-pressed="true">Photoreal</button><button type="button" data-m="tech" aria-pressed="false">Tech vector</button></div>
+          <div class="hint">Drag to orbit / scroll to zoom</div>
+          <figcaption class="figcap"><span id="eqMode">Photoreal textured model, built from the field photograph</span><span>Fig. 04</span></figcaption>
+        </figure>
+        <aside class="c4 eq-info">
+          <span class="label ink" id="eqCode">GRI-B-031</span>
+          <h3 id="eqName">Growth incubator</h3>
+          <div class="zh" id="eqZh">细胞培养箱</div>
+          <p class="muted small" id="eqDesc"></p>
+          <span class="label sub">Source photograph / 原始照片</span>
+          <div class="eq-photo"><img id="eqPhoto" src="assets/img/incubator.jpg" alt="" loading="lazy"></div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- 05 facts -->
   <section class="lab-facts">
     <div class="wrap">
       <div class="sec-head">
-        <span class="idx">04 / Building data</span>
+        <span class="idx">05 / Building data</span>
         <h2>Production floor</h2>
       </div>
       <div class="g12">
@@ -185,5 +220,6 @@
 <div id="foot"></div>
 <script src="assets/js/site.js"></script>
 <script type="module" src="assets/js/lab.js"></script>
+<script type="module" src="assets/js/objects.js"></script>
 </body>
 </html>
