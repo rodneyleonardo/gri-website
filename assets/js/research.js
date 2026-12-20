@@ -534,7 +534,7 @@ function initDNA() {
   const { scene, camera, controls } = S;
   controls.minDistance = 6; controls.maxDistance = 46;
 
-  const N = 40, RISE = 0.34, TWIST = (2 * Math.PI) / 10, R = 1.0, PHI = 2.35;
+  const N = 40, RISE = 0.34, TWIST = (2 * Math.PI) / 10, R = 1.0, PHI = Math.PI;
   const rnd = mulberry32(217);
   const COMP = { A: "T", T: "A", G: "C", C: "G" };
   const seq = Array.from({ length: N }, () => "ATGC"[Math.floor(rnd() * 4)]);
@@ -553,31 +553,41 @@ function initDNA() {
   const root = new THREE.Group(); scene.add(root);
   const spin = new THREE.Group(); root.add(spin);
 
-  const bbMat = new THREE.MeshPhysicalMaterial({ color: 0xffffff, roughness: 0.22, clearcoat: 1, clearcoatRoughness: 0.08, sheen: 0.6, sheenColor: new THREE.Color(0xfff6e1), sheenRoughness: 0.5 });
-  const bbMat2 = bbMat.clone(); bbMat2.color.set(0xd2d4d8);
-  const linkMat = new THREE.MeshPhysicalMaterial({ color: 0xe4e5e7, roughness: 0.3, clearcoat: 1, clearcoatRoughness: 0.2 });
-  const baseMat = new THREE.MeshPhysicalMaterial({ color: 0xffffff, roughness: 0.3, clearcoat: 1, clearcoatRoughness: 0.12 });
-  const newMat = new THREE.MeshPhysicalMaterial({ color: 0xffffff, roughness: 0.45, transparent: true, opacity: 0.5, clearcoat: 0.6, depthWrite: false });
-
-  const beadGeo = new THREE.SphereGeometry(0.15, 28, 18);
-  const linkGeo = new THREE.CylinderGeometry(0.055, 0.055, 1, 12, 1, true).translate(0, 0.5, 0);
-  const baseGeo = new RoundedBoxGeometry(0.3, 1, 0.12, 3, 0.05).translate(0, 0.5, 0);
-
-  const NB = N * 3;
-  const beads = [0, 1].map((k) => { const m = new THREE.InstancedMesh(beadGeo, k ? bbMat2 : bbMat, NB); m.frustumCulled = false; spin.add(m); return m; });
-  const links = [0, 1].map(() => { const m = new THREE.InstancedMesh(linkGeo, linkMat, NB - 1); m.frustumCulled = false; spin.add(m); return m; });
-  const bases = new THREE.InstancedMesh(baseGeo, baseMat, N * 2); bases.frustumCulled = false; spin.add(bases);
-  const fresh = new THREE.InstancedMesh(baseGeo, newMat, N * 2); fresh.frustumCulled = false; spin.add(fresh);
-  for (let j = 0; j < N * 2; j++) { const i = j >> 1, b = j & 1 ? COMP[seq[i]] : seq[i]; bases.setColorAt(j, COL[b]); fresh.setColorAt(j, COL[COMP[b]]); }
+  /* v03: HUD look, matched to the locked DNA loop video — soft dots with depth of field, hairline rungs, square nodes */
+  const INK = new THREE.Color(0x2b3036), FAR = new THREE.Color(0xc4c7cb);
+  const dotVS = `attribute float aSize; attribute vec3 aCol; attribute float aHi;
+    uniform float uScale, uNear, uFar; varying float vD; varying vec3 vCol; varying float vHi;
+    void main(){ vec4 mv = modelViewMatrix * vec4(position, 1.0); vD = clamp((-mv.z - uNear) / (uFar - uNear), 0.0, 1.0);
+      vCol = aCol; vHi = aHi; gl_PointSize = aSize * uScale / -mv.z * (1.0 + vD * 0.7); gl_Position = projectionMatrix * mv; }`;
+  const dotFS = `uniform vec3 uInk, uFarC, uHz; uniform float uSquare; varying float vD; varying vec3 vCol; varying float vHi;
+    void main(){ vec2 p = gl_PointCoord - 0.5; float d = uSquare > 0.5 ? max(abs(p.x), abs(p.y)) * 2.0 : length(p) * 2.0;
+      float soft = uSquare > 0.5 ? 0.12 : mix(0.18, 0.95, vD); float a = 1.0 - smoothstep(1.0 - soft, 1.0, d);
+      if (a < 0.01) discard; vec3 c = uSquare > 0.5 ? vCol : mix(uInk, uFarC, vD);
+      c = mix(c, uHz, step(1.5, vHi)); c = mix(c, mix(c, uHz, 0.55), step(0.5, vHi) * (1.0 - step(1.5, vHi)));
+      gl_FragColor = vec4(c, a * (uSquare > 0.5 ? 0.9 : mix(1.0, 0.55, vD))); }`;
+  const mkPts = (n, square) => {
+    const g = new THREE.BufferGeometry();
+    g.setAttribute("position", new THREE.BufferAttribute(new Float32Array(n * 3), 3));
+    g.setAttribute("aSize", new THREE.BufferAttribute(new Float32Array(n).fill(square ? 0.055 : 0.24), 1));
+    g.setAttribute("aCol", new THREE.BufferAttribute(new Float32Array(n * 3), 3));
+    g.setAttribute("aHi", new THREE.BufferAttribute(new Float32Array(n), 1));
+    const m = new THREE.ShaderMaterial({ vertexShader: dotVS, fragmentShader: dotFS, transparent: true, depthWrite: false,
+      uniforms: { uScale: { value: 600 }, uNear: { value: 10 }, uFar: { value: 12 }, uInk: { value: INK }, uFarC: { value: FAR }, uHz: { value: new THREE.Color(0xf2c230) }, uSquare: { value: square ? 1 : 0 } } });
+    const p = new THREE.Points(g, m); p.frustumCulled = false; return p;
+  };
+  const dots = mkPts(N * 2, false); spin.add(dots);
+  const nodes = mkPts(N, true); spin.add(nodes);
+  const rungGeo = new THREE.BufferGeometry(); rungGeo.setAttribute("position", new THREE.BufferAttribute(new Float32Array(N * 2 * 3), 3));
+  const rungs = new THREE.LineSegments(rungGeo, new THREE.LineBasicMaterial({ color: 0x8a8f96, transparent: true, opacity: 0.55 })); rungs.frustumCulled = false; spin.add(rungs);
+  for (let i = 0; i < N; i++) { const c = COL[seq[i]]; nodes.geometry.attributes.aCol.setXYZ(i, c.r * 0.8, c.g * 0.8, c.b * 0.8); }
+  const beads = [dots], bases = dots; // picking targets
 
   // letter labels
   const labelTex = {};
   "ATGC".split("").forEach((b) => {
     const c = document.createElement("canvas"); c.width = c.height = 128;
     const g = c.getContext("2d");
-    g.fillStyle = "#FAFAFA"; g.beginPath(); g.arc(64, 64, 54, 0, Math.PI * 2); g.fill();
-    g.strokeStyle = "#11171E"; g.lineWidth = 3; g.stroke();
-    g.fillStyle = "#11171E"; g.font = "400 64px 'IBM Plex Mono', Menlo, monospace"; g.textAlign = "center"; g.textBaseline = "middle"; g.fillText(b, 64, 68);
+    g.fillStyle = "#11171E"; g.font = "400 56px 'IBM Plex Mono', Menlo, monospace"; g.textAlign = "center"; g.textBaseline = "middle"; g.fillText(b, 64, 68);
     labelTex[b] = new THREE.CanvasTexture(c); labelTex[b].colorSpace = THREE.SRGBColorSpace;
   });
   const labels = new THREE.Group(); labels.visible = false; spin.add(labels);
@@ -585,76 +595,71 @@ function initDNA() {
   for (let j = 0; j < N * 2; j++) {
     const i = j >> 1, b = j & 1 ? COMP[seq[i]] : seq[i];
     const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: labelTex[b], transparent: true, depthWrite: false, toneMapped: false }));
-    s.scale.setScalar(0.4); labels.add(s); labelSprites.push(s);
+    s.scale.setScalar(0.34); labels.add(s); labelSprites.push(s);
   }
 
-  // read head + selection ring
-  const ringMat = new THREE.MeshBasicMaterial({ color: 0x11171e, transparent: true, opacity: 0.7 });
-  const scan = new THREE.Mesh(new THREE.TorusGeometry(R + 0.55, 0.012, 8, 120), ringMat); scan.rotation.y = Math.PI / 2; root.add(scan);
-  const scan2 = new THREE.Mesh(new THREE.TorusGeometry(R + 0.72, 0.006, 8, 120), ringMat); scan2.rotation.y = Math.PI / 2; root.add(scan2);
-  const selRing = new THREE.Mesh(new THREE.TorusGeometry(R + 0.4, 0.035, 14, 120), new THREE.MeshPhysicalMaterial({ color: 0xf2c230, roughness: 0.25, clearcoat: 1 }));
+  // read head (drawn as a DOM reticle, see HUD) + selection ring
+  const scan = new THREE.Object3D(), scan2 = new THREE.Object3D(); root.add(scan);
+  const selRing = new THREE.Mesh(new THREE.TorusGeometry(R + 0.4, 0.012, 8, 120), new THREE.MeshBasicMaterial({ color: 0xf2c230 }));
   selRing.rotation.y = Math.PI / 2; selRing.visible = false; root.add(selRing);
 
-  const key = new THREE.DirectionalLight(0xffffff, 1.6); key.position.set(4, 8, 7); scene.add(key);
-  const fill = new THREE.DirectionalLight(0xfff3e0, 0.5); fill.position.set(-6, -3, 4); scene.add(fill);
-  scene.add(new THREE.HemisphereLight(0xffffff, 0xd9dadc, 0.5));
-
   let playing = !REDUCED, unzipT = 0, unzipTarget = 0, scanX = 0, selected = -1, hovered = -1, readIdx = -1, fitDist = 20;
-  const tmpM = new THREE.Matrix4(), tmpQ = new THREE.Quaternion(), tmpS = new THREE.Vector3(), tmpV = new THREE.Vector3(), tmpC = new THREE.Color();
-  const UP = new THREE.Vector3(0, 1, 0), AXIS = new THREE.Vector3(1, 0, 0);
-  const xb = new THREE.Vector3(), yb = new THREE.Vector3(), zb = new THREE.Vector3(), z0a = new THREE.Vector3(), z0b = new THREE.Vector3();
+  const tmpV = new THREE.Vector3();
   const amount = (t) => ease(clamp((unzipT * (N * 0.75 + 10) - (N - 1 - t)) / 10, 0, 1));
   function bb(k, t, out) {
     const a = amount(t), x = (t - (N - 1) / 2) * RISE, th = t * TWIST + (k ? PHI : 0), r = R * (1 - 0.22 * a);
     return out.set(x, r * Math.cos(th) + a * 1.85 * (k ? -1 : 1), r * Math.sin(th));
   }
-  const P0 = Array.from({ length: NB }, () => new THREE.Vector3()), P1 = Array.from({ length: NB }, () => new THREE.Vector3());
-  const BL = R * Math.sin(PHI / 2) - 0.2;
-  function placeBetween(mesh, idx, a, b) {
-    tmpV.subVectors(b, a); const len = tmpV.length();
-    tmpQ.setFromUnitVectors(UP, tmpV.multiplyScalar(1 / len));
-    tmpM.compose(a, tmpQ, tmpS.set(1, len, 1)); mesh.setMatrixAt(idx, tmpM);
-  }
+  const P0 = Array.from({ length: N }, () => new THREE.Vector3()), P1 = Array.from({ length: N }, () => new THREE.Vector3());
   function build() {
-    for (let k = 0; k < 2; k++) {
-      const P = k ? P1 : P0;
-      for (let j = 0; j < NB; j++) {
-        bb(k, j / 3 - 1 / 3, P[j]);
-        tmpM.compose(P[j], tmpQ.identity(), tmpS.setScalar(j % 3 === 1 ? 1.08 : 0.72));
-        beads[k].setMatrixAt(j, tmpM);
-        if (j) placeBetween(links[k], j - 1, P[j - 1], P[j]);
-      }
-      beads[k].instanceMatrix.needsUpdate = true; links[k].instanceMatrix.needsUpdate = true;
-    }
+    const dp = dots.geometry.attributes.position, dh = dots.geometry.attributes.aHi, ds = dots.geometry.attributes.aSize;
+    const np = nodes.geometry.attributes.position, rp = rungGeo.attributes.position;
     for (let i = 0; i < N; i++) {
-      const a = amount(i);
+      bb(0, i, P0[i]); bb(1, i, P1[i]);
       const pulse = playing ? Math.exp(-(((i - (N - 1) / 2) * RISE - scanX) ** 2) / 0.12) : 0;
-      const f = clamp((a - 0.55) / 0.45, 0, 1);
+      const hi = i === selected ? 2 : i === hovered ? 1 : 0;
       for (let k = 0; k < 2; k++) {
-        const j = i * 2 + k, A = k ? P1[i * 3 + 1] : P0[i * 3 + 1], th = i * TWIST;
-        z0a.set(0, R * Math.cos(th + (k ? PHI : 0)), R * Math.sin(th + (k ? PHI : 0)));
-        z0b.set(0, R * Math.cos(th + (k ? 0 : PHI)), R * Math.sin(th + (k ? 0 : PHI)));
-        yb.subVectors(z0b, z0a).normalize();
-        zb.copy(AXIS).addScaledVector(yb, -yb.dot(AXIS)).normalize();
-        xb.crossVectors(yb, zb);
-        const sc = 1 + pulse * 0.1 + (i === selected ? 0.14 : 0);
-        tmpM.makeBasis(tmpS.copy(xb).multiplyScalar(sc), tmpV.copy(yb).multiplyScalar(BL), zb.clone().multiplyScalar(sc));
-        tmpM.setPosition(tmpV.copy(A).addScaledVector(yb, 0.08));
-        bases.setMatrixAt(j, tmpM);
-        labelSprites[j].position.copy(A).addScaledVector(yb, -0.42);
-        const e = f + 0.0001;
-        tmpM.makeBasis(tmpS.copy(xb).multiplyScalar(e), tmpV.copy(yb).multiplyScalar(BL * (0.2 + 0.8 * f)), zb.clone().multiplyScalar(e));
-        tmpM.setPosition(tmpV.copy(A).addScaledVector(yb, 0.18 + BL + (1 - f) * 0.9));
-        fresh.setMatrixAt(j, tmpM);
-        const b = k ? COMP[seq[i]] : seq[i];
-        if (i === selected) tmpC.copy(HZ);
-        else if (i === hovered) tmpC.copy(COL[b]).lerp(HZ, 0.5);
-        else tmpC.copy(COL[b]).lerp(WHITE, pulse * 0.45);
-        bases.setColorAt(j, tmpC);
+        const P = k ? P1[i] : P0[i], j = i * 2 + k;
+        dp.setXYZ(j, P.x, P.y, P.z); dh.setX(j, hi); ds.setX(j, 0.24 * (1 + pulse * 0.18 + (hi ? 0.15 : 0)));
+        labelSprites[j].position.copy(P).lerp(k ? P0[i] : P1[i], 0.28);
       }
+      const a = amount(i), m = tmpV.addVectors(P0[i], P1[i]).multiplyScalar(0.5);
+      np.setXYZ(i, m.x, m.y, m.z);
+      const cut = a > 0.35 ? 0.5 : 0; // rungs break as the strands unzip
+      rp.setXYZ(i * 2, P0[i].x, P0[i].y, P0[i].z);
+      rp.setXYZ(i * 2 + 1, cut ? P0[i].x : P1[i].x, cut ? P0[i].y : P1[i].y, cut ? P0[i].z : P1[i].z);
     }
-    bases.instanceMatrix.needsUpdate = true; bases.instanceColor.needsUpdate = true; fresh.instanceMatrix.needsUpdate = true;
-    fresh.visible = unzipT > 0.01;
+    nodes.visible = unzipT < 0.05;
+    dp.needsUpdate = dh.needsUpdate = ds.needsUpdate = np.needsUpdate = rp.needsUpdate = true;
+  }
+
+  // HUD overlay (DOM), same grammar as the locked loop: crosshairs, dotted guides, readouts, codon ticker, reticle
+  const gcAll = Math.round((seq.filter((x) => x === "G" || x === "C").length / N) * 100);
+  const hud = document.createElement("div"); hud.className = "dna-hud"; hud.setAttribute("aria-hidden", "true");
+  const cross = Array.from({ length: 11 }, () => `<i class="x" style="left:${(8 + rnd() * 84).toFixed(1)}%;top:${(14 + rnd() * 72).toFixed(1)}%"></i>`).join("");
+  const codons = Array.from({ length: 48 }, () => "ATGC"[Math.floor(rnd() * 4)] + "ATGC"[Math.floor(rnd() * 4)] + "ATGC"[Math.floor(rnd() * 4)]).join("  ");
+  hud.innerHTML = `${cross}<i class="guide g1"></i><i class="guide g2"></i><i class="brk tl"></i><i class="brk br"></i>
+    <div class="read gc"><span>G-C content</span><b>${gcAll}%</b></div><div class="read at"><span>A-T content</span><b>${100 - gcAll}%</b></div>
+    <div class="side l">Parametric data / F0217</div><div class="side r">Subject / 0217</div>
+    <div class="ticker"><span>${codons}</span></div>
+    <div class="reticle"><svg viewBox="-110 -110 220 220"><defs><pattern id="triGrid" width="16" height="27.7" patternUnits="userSpaceOnUse"><path d="M0 0 L16 0 M0 0 L8 13.85 L16 0 M8 13.85 L0 27.7 M8 13.85 L16 27.7 M0 13.85 L16 13.85" stroke="#11171E" stroke-width=".35" fill="none" opacity=".45"/></pattern><clipPath id="retClip"><circle r="78"/></clipPath></defs>
+      <circle r="78" fill="url(#triGrid)" clip-path="url(#retClip)"/><circle r="78" fill="none" stroke="#11171E" stroke-width=".7"/>
+      <circle r="84" fill="none" stroke="#11171E" stroke-width=".6" stroke-dasharray="1 3"/><path d="M-96 0 A96 96 0 0 1 60 -75" fill="none" stroke="#11171E" stroke-width="1" stroke-dasharray="1.2 2.4"/>
+      <path d="M96 0 A96 96 0 0 1 -60 75" fill="none" stroke="#11171E" stroke-width="1" stroke-dasharray="1.2 2.4"/><line x1="0" y1="-78" x2="0" y2="78" stroke="#11171E" stroke-width=".6"/>
+      <path d="M0 -102 l-4 -7 h8 z M0 102 l-4 7 h8 z" fill="#11171E"/></svg><span class="tag t1">CGA</span><span class="tag t2" id="dnaRetTag">bp --</span></div>`;
+  el.appendChild(hud);
+  const reticle = $(".reticle", hud), retTag = $("#dnaRetTag", hud);
+  const projV = new THREE.Vector3(), projV2 = new THREE.Vector3();
+  function placeReticle() {
+    if (!playing && selected < 0) { reticle.classList.remove("on"); return; }
+    const x = selected >= 0 ? (selected - (N - 1) / 2) * RISE : scanX;
+    root.updateMatrixWorld(); projV.set(x, 0, 0); root.localToWorld(projV); projV2.set(x, R + 0.9, 0); root.localToWorld(projV2);
+    projV.project(camera); projV2.project(camera);
+    const px = (projV.x * 0.5 + 0.5) * S.w, py = (-projV.y * 0.5 + 0.5) * S.h;
+    const rad = Math.hypot((projV2.x - projV.x) * 0.5 * S.w, (projV2.y - projV.y) * 0.5 * S.h);
+    reticle.style.transform = `translate(${px.toFixed(1)}px, ${py.toFixed(1)}px) translate(-50%, -50%)`;
+    reticle.style.width = reticle.style.height = (rad * 2.1).toFixed(0) + "px";
+    reticle.classList.add("on");
   }
 
   // sequence strip
@@ -695,11 +700,9 @@ function initDNA() {
   }
 
   function pick(ray) {
-    bases.computeBoundingSphere(); beads.forEach((b) => b.computeBoundingSphere());
-    const hit = ray.intersectObjects([bases, ...beads], false)[0];
-    if (!hit) return -1;
-    if (hit.object === bases) return hit.instanceId >> 1;
-    return clamp(Math.round(hit.instanceId / 3 - 1 / 3), 0, N - 1);
+    ray.params.Points.threshold = 0.22;
+    const hit = ray.intersectObject(dots, false)[0];
+    return hit ? hit.index >> 1 : -1;
   }
   S.onHover = (ray, xy) => {
     const i = ray ? pick(ray) : -1;
@@ -714,10 +717,10 @@ function initDNA() {
   function fit() {
     const tan = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)), asp = camera.aspect, L = N * RISE + 1.2;
     const vertical = asp < 0.85;
-    root.rotation.set(0, 0, vertical ? Math.PI / 2 - 0.1 : -0.1);
+    root.rotation.set(0, 0, vertical ? Math.PI / 2 : 0);
     fitDist = 0.97 * (vertical ? Math.max(L / 2 / tan, 3.6 / (tan * asp)) : Math.max(L / 2 / (tan * asp), 4.2 / tan));
   }
-  function resetCam() { fit(); camera.position.set(0, fitDist * 0.16, fitDist); controls.target.set(0, 0, 0); controls.update(); }
+  function resetCam() { fit(); camera.position.set(0, fitDist * 0.03, fitDist); controls.target.set(0, 0, 0); controls.update(); }
   S.onResize = () => { const first = !S.sized; S.sized = true; if (first || !S.interacted) resetCam(); else fit(); };
 
   const setPlay = (on) => { playing = on; setActBtn(el, "play", on, on ? "Pause" : "Play"); liveEl.classList.toggle("paused", !on); liveEl.textContent = on ? "Sequencing · GRI-A-0114" : "Paused · GRI-A-0114"; };
@@ -752,8 +755,10 @@ function initDNA() {
         posEl.textContent = idx >= 0 ? `Reading bp ${pad2(idx + 1)} · ${locusOf(idx).g}` : "40 bp · 4 loci";
       }
     }
-    scan.position.x = scan2.position.x = scanX;
-    scan.visible = scan2.visible = playing;
+    const dist = camera.position.distanceTo(controls.target), sc = S.h * S.renderer.getPixelRatio() * 0.5 / Math.tan(THREE.MathUtils.degToRad(camera.fov / 2));
+    for (const o of [dots, nodes]) { const u = o.material.uniforms; u.uScale.value = sc; u.uNear.value = dist - R * 1.1; u.uFar.value = dist + R * 1.1; }
+    placeReticle();
+    if (readIdx >= 0 || selected >= 0) retTag.textContent = `bp ${pad2((selected >= 0 ? selected : readIdx) + 1)} / ${locusOf(selected >= 0 ? selected : readIdx).g}`;
     if (Math.abs(unzipT - unzipTarget) > 0.0005) {
       unzipT = clamp(unzipT + (unzipTarget - unzipT) * Math.min(1, dt * 1.4) + Math.sign(unzipTarget - unzipT) * dt * 0.05, 0, 1);
       if (Math.abs(unzipT - unzipTarget) < 0.002) unzipT = unzipTarget;

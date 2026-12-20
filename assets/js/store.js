@@ -179,7 +179,7 @@
 
   /* ---------- configuration ---------- */
   function defaults(p) {
-    return { sex: p.sex === "Any" ? "F" : p.sex, age: p.age, h: p.h, build: p.build, skin: p.skin, eye: p.eye, hair: p.hair, enh: [] };
+    return { sex: p.sex === "Any" ? (TALENT_SEX[p.id] || "F") : p.sex, age: p.age, h: p.h, build: p.build, skin: p.skin, eye: p.eye, hair: p.hair, enh: [] };
   }
   const isDefault = (p, c) => JSON.stringify(c) === JSON.stringify(defaults(p));
   function serial(p, c) {
@@ -214,15 +214,18 @@
   const HAIR_IMG = (i) => `${CFG}hair-${HAIR[i].n.toLowerCase().replace(/\s+/g, "")}.jpg`;
   const ENH_IMG = (k) => `${CFG}enh-${k}.jpg`;
   // One photographed sleeve per sex x build; a product shows its own photo when the config matches it.
+  const TALENT_SEX = { c0160: "F", r0500: "M", b0000: "M" };
   const BODY = {
     "M-lean": "c0161", "M-standard": "m0217", "M-athletic": "a0301", "M-dense": "n0233",
     "F-lean": "l0412", "F-standard": "f0218", "F-athletic": "a0302", "F-dense": "n0234",
   };
+  // v03: every product is photographed at all four builds with the same talent.
   function bodyId(p, c) {
     const d = defaults(p);
-    if (c.sex === d.sex && c.build === p.build) return p.id;
+    if (c.sex === d.sex) return c.build === p.build ? p.id : `${p.id}-${c.build}`;
     return BODY[`${c.sex}-${c.build}`] || p.id;
   }
+  function sameTalent(p, c) { return c.sex === defaults(p).sex; }
   function bodyImg(p, c, sm) { return `${IMG}products/${bodyId(p, c)}${sm ? "-sm" : ""}.jpg`; }
   function bag(p, c) {
     return `<img class="body-ph" src="${bodyImg(p, c, true)}" alt="${esc(p.name)} as configured, sealed in GRI biostatic film" loading="lazy">`;
@@ -235,8 +238,9 @@
       ...[...new Set([...(p.incl || []), ...c.enh])].map((k) => { const e = ENH.find((x) => x.k === k); return [ENH_IMG(k), e.code, e.n]; }),
     ];
     const same = bodyId(p, c) === p.id;
-    return `<figure class="ps-body"><img src="${bodyImg(p, c)}" alt="${esc(p.name)} configured: ${c.sex === "F" ? "female" : "male"}, ${c.build} build">
-        <figcaption><span>${same ? "Reference unit" : "Nearest grown unit"} / GRI-H-${bodyId(p, c).slice(1)}</span><span>${c.sex === "F" ? "F" : "M"} · ${BUILDS.find((b) => b.k === c.build).n} · ${c.h} cm · ${c.age} y</span></figcaption></figure>
+    const capL = same ? "Reference unit" : sameTalent(p, c) ? "Same donor, regrown" : "Nearest grown unit";
+    return `<figure class="ps-body" data-k="${bodyId(p, c)}"><img src="${bodyImg(p, c)}" alt="${esc(p.name)} configured: ${c.sex === "F" ? "female" : "male"}, ${c.build} build">
+        <figcaption><span>${capL} / GRI-H-${p.id.slice(1)}${same ? "" : "-" + c.build.slice(0, 3).toUpperCase()}</span><span>${c.sex === "F" ? "F" : "M"} · ${BUILDS.find((b) => b.k === c.build).n} · ${c.h} cm · ${c.age} y</span></figcaption></figure>
       <div class="ps-detail" aria-label="Configured details">${tiles.map(([src, k, n]) => `<figure><img src="${src}" alt="${esc(k)}: ${esc(n)}" loading="lazy"><figcaption><b>${esc(k)}</b>${esc(n)}</figcaption></figure>`).join("")}</div>`;
   }
   function labelReplica(p, c) {
@@ -264,7 +268,8 @@
     $("#sort").addEventListener("change", (e) => { state.sort = e.target.value; renderGrid(); });
   }
   function media(p, c, sm = true) {
-    if (p.img) return `<img src="${IMG}${p.img}${sm ? "-sm" : ""}.jpg"${p.pos ? ` style="object-position:${p.pos}"` : ""} alt="${esc(p.name)}, packaged in GRI biostatic film" loading="lazy">`;
+    if (p.img && sm) return `<img class="pt" src="${IMG}${p.img}-pt-sm.jpg" alt="${esc(p.name)}, portrait through GRI biostatic film" loading="lazy"><img class="fb" src="${IMG}${p.img}-sm.jpg" alt="${esc(p.name)}, full unit in GRI biostatic film" loading="lazy">`;
+    if (p.img) return `<img src="${IMG}${p.img}.jpg" alt="${esc(p.name)}, packaged in GRI biostatic film" loading="lazy">`;
     return bag(p, c || defaults(p));
   }
   function renderGrid() {
@@ -339,7 +344,7 @@
           </div></div>
 
           <div class="pm-sec"><div class="label ink"><span>C / Optional enhancements · <span class="zh">增强</span></span><span>${p.noEnh ? "Locked" : "Per unit"}</span></div>
-            ${p.noEnh ? `<p class="muted" style="font-size:12.5px;margin:0 0 12px">Research grade ships unmodified by protocol. Enhancements would invalidate the study baseline.</p>` : ""}
+            ${p.noEnh ? `<p class="enh-lock">Research grade ships unmodified by protocol. Enhancements would invalidate the study baseline.</p>` : ""}
             <div class="enh" id="enh">${ENH.map((e) => {
               const inc = (p.incl || []).includes(e.k);
               return `<label class="${inc ? "on" : ""} ${inc || p.noEnh ? "dis" : ""}"><input type="checkbox" value="${e.k}" ${inc ? "checked disabled" : ""} ${p.noEnh ? "disabled" : ""}><span class="code"><img src="${ENH_IMG(e.k)}" alt="" loading="lazy">${e.code}</span><div>${e.n} <span class="zh muted">${e.zh}</span><small>${e.d}</small></div><span class="p">${inc ? "Included" : "+ " + yen(e.p)}</span></label>`;

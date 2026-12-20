@@ -316,3 +316,6 @@ section { padding: calc(var(--u) * 15) 0; }
 .arc-item img { width: 100%; height: auto; display: block; border-radius: var(--r); background: var(--surface-2); }
 .arc-item figcaption { display: flex; gap: 10px; font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: var(--steel); padding-top: 8px; }
 .arc-item figcaption span { color: var(--ink); }
+.figline .linkbtn { font: inherit; letter-spacing: inherit; text-transform: inherit; background: none; border: 0; border-bottom: 1px solid currentColor; cursor: pointer; color: var(--ink); padding: 0 0 1px; }
+/* v03 research stats: robust label/value stack */
+.rs-stats > div > .label { display: block; }

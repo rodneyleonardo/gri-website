@@ -74,7 +74,7 @@
   });
 
   // native-ratio guard: a photo frame takes the ratio of the photo inside it, so nothing is cropped at random.
-  const FRAMES = ".explore a, .pcard .media, .gallery button, .prog-list .thumb, .readout .photo, .lab-card-img, .lab-rooms .ph, .citem .thumb";
+  const FRAMES = ".explore a, .pcard .media, .gallery button, .readout .photo, .lab-card-img, .lab-rooms .ph, .citem .thumb";
   function fit(img) {
     const f = img.closest(FRAMES); if (!f || !img.naturalWidth) return;
     f.style.aspectRatio = `${img.naturalWidth} / ${img.naturalHeight}`;

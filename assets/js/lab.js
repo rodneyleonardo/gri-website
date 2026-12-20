@@ -1,10 +1,16 @@
 // GRI / 基因研究所 / Building B2 interactive walkthrough (lab.html).
-// Everything is procedural: no model files. three.js r160 via import map.
+// Procedural building + scanned equipment GLBs (assets/models). three.js r160 via import map.
 import * as THREE from "three";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
 import { RoundedBoxGeometry } from "three/addons/geometries/RoundedBoxGeometry.js";
 import { mergeGeometries } from "three/addons/utils/BufferGeometryUtils.js";
+import { EffectComposer } from "three/addons/postprocessing/EffectComposer.js";
+import { RenderPass } from "three/addons/postprocessing/RenderPass.js";
+import { GTAOPass } from "three/addons/postprocessing/GTAOPass.js";
+import { OutputPass } from "three/addons/postprocessing/OutputPass.js";
+import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
+import { MeshoptDecoder } from "three/addons/libs/meshopt_decoder.module.js";
 
 const PI = Math.PI;
 const $ = (id) => document.getElementById(id);
@@ -187,7 +193,7 @@ let dpr = Math.min(window.devicePixelRatio || 1, 2);
 renderer.setPixelRatio(dpr);
 renderer.outputColorSpace = THREE.SRGBColorSpace;
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
-renderer.toneMappingExposure = 1.0;
+renderer.toneMappingExposure = 0.92;
 renderer.shadowMap.enabled = true;
 renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 renderer.shadowMap.autoUpdate = false;
@@ -204,23 +210,42 @@ camera.rotation.order = "YXZ";
 const pmrem = new THREE.PMREMGenerator(renderer);
 scene.environment = pmrem.fromScene(new RoomEnvironment(renderer), 0.04).texture;
 
-const hemi = new THREE.HemisphereLight(0xffffff, 0xcfd2d6, 0.5);
+const hemi = new THREE.HemisphereLight(0xffffff, 0xcfd2d6, 0.32);
 scene.add(hemi);
 const sun = new THREE.DirectionalLight(0xffffff, 1.4);
 sun.position.set(4, 32, 9);
 sun.target.position.set(-3, 0, 0);
 sun.castShadow = true;
-sun.shadow.mapSize.set(2048, 2048);
+sun.shadow.mapSize.set(4096, 4096);
 Object.assign(sun.shadow.camera, { left: -38, right: 38, top: 22, bottom: -22, near: 5, far: 70 });
 sun.shadow.bias = -0.0004;
 sun.shadow.normalBias = 0.03;
 scene.add(sun, sun.target);
+
+/* v03 photoreal pass: ground-truth ambient occlusion (contact shadows in corners, under benches and kit) */
+const post = { on: true };
+const composer = new EffectComposer(renderer);
+composer.addPass(new RenderPass(scene, camera));
+post.ao = new GTAOPass(scene, camera, 800, 500);
+post.ao.output = (new URLSearchParams(location.search).has("aoview")) ? GTAOPass.OUTPUT.AO : GTAOPass.OUTPUT.Default;
+post.ao.updateGtaoMaterial({ radius: 1.1, distanceExponent: 1.4, thickness: 2.0, scale: 1.7, samples: 16 });
+post.ao.updatePdMaterial({ lumaPhi: 10, depthPhi: 2, normalPhi: 3, radius: 6, rings: 2, samples: 12 });
+composer.addPass(post.ao);
+// sprites (hotspots, room labels) stay out of the AO normal/depth pass, otherwise they print as black cards
+{ const aoRender = post.ao.render.bind(post.ao); post.ao.render = (...args) => {
+  const hid = []; scene.traverse((o) => { if (o.isSprite && o.visible) { o.visible = false; hid.push(o); } });
+  aoRender(...args); hid.forEach((o) => { o.visible = true; });
+}; }
+if (new URLSearchParams(location.search).has("noao")) post.ao.enabled = false;
+if (new URLSearchParams(location.search).has("nopost")) post.on = false;
+composer.addPass(new OutputPass());
 
 
 function resize() {
   const w = viewer.clientWidth, h = viewer.clientHeight;
   if (!w || !h) return;
   renderer.setSize(w, h, false);
+  composer.setPixelRatio(dpr); composer.setSize(w, h);
   camera.aspect = w / h;
   camera.updateProjectionMatrix();
 }
@@ -493,6 +518,24 @@ function drawOps(g, w, h, t) {
 const std = (color, roughness = 0.6, metalness = 0, extra = {}) => new THREE.MeshStandardMaterial({ color, roughness, metalness, ...extra });
 const glow = (color, k = 1) => new THREE.MeshBasicMaterial({ color: new THREE.Color(color).multiplyScalar(k) });
 let M = {};
+function noiseTex(size, k, streak) {
+  const c = document.createElement("canvas"); c.width = c.height = size;
+  const g = c.getContext("2d"), d = g.createImageData(size, size);
+  for (let y = 0; y < size; y++) for (let x = 0; x < size; x++) {
+    const i = (y * size + x) * 4;
+    let v = 0.5 + (Math.random() - 0.5) * k;
+    if (streak) v += Math.sin(y * 0.9 + Math.sin(x * 0.02) * 3) * 0.04 + (Math.random() - 0.5) * 0.08;
+    const lo = Math.sin(x * 0.045) * Math.cos(y * 0.037) * 0.06;
+    d.data[i] = d.data[i + 1] = d.data[i + 2] = Math.max(0, Math.min(255, (v + lo) * 255)); d.data[i + 3] = 255;
+  }
+  g.putImageData(d, 0, 0);
+  const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = 8;
+  return t;
+}
+function detail(m, tex, rep, bump) {
+  const t = tex.clone(); t.needsUpdate = true; t.repeat.set(rep, rep);
+  m.roughnessMap = t; m.bumpMap = t; m.bumpScale = bump; m.needsUpdate = true;
+}
 function buildMaterials() {
   M = {
     wall: std("#EFEFED", 0.85),
@@ -530,6 +573,11 @@ function buildMaterials() {
     floorG: std("#E9E9E7", 0.2),
     ground: std("#D9DADC", 0.9),
   };
+  // v03: micro surface detail so painted panels, epoxy floor and brushed steel read as real materials
+  const NZ = noiseTex(256, 0.35, false), BR = noiseTex(256, 0.2, true);
+  for (const k of ["wall", "paper", "ceiling"]) if (M[k]) detail(M[k], NZ, 3, 0.6);
+  for (const k of ["white", "gloss"]) if (M[k]) detail(M[k], NZ, 6, 0.25);
+  for (const k of ["steel", "steelDark"]) if (M[k]) detail(M[k], BR, 4, 0.35);
 }
 
 /* ------------------------------------------------------------------ static batching + colliders */
@@ -869,7 +917,7 @@ function buildLobby() {
   rbox(2.6, 0.44, 0.62, 0.08, M.white, -25.4, 0.22, 5.8, { col: true });
   rbox(0.62, 0.44, 2.2, 0.08, M.white, -31.4, 0.22, -2.6, { col: true });
   // floor inlay of the mark
-  const fm = new THREE.Mesh(new THREE.PlaneGeometry(3.2, 3.2), new THREE.MeshStandardMaterial({ map: T.floorMark, transparent: true, roughness: 0.3, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -4 }));
+  const fm = new THREE.Mesh(new THREE.PlaneGeometry(3.2, 3.2), new THREE.MeshStandardMaterial({ map: T.floorMark, color: "#5c5f63", transparent: true, roughness: 0.3, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -4 }));
   fm.rotation.x = -PI / 2; fm.position.set(-28, 0.008, 1.2); fm.receiveShadow = true; scene.add(fm);
   onWall({ axis: "z", at: 7.9, dir: -1 }, -28, 2.1, 6.0, 2.0, T.wordmark);
   onWall({ axis: "x", at: -22.1, dir: -1 }, 4.8, 1.55, 1.1, 1.55, T.directory);
@@ -1774,7 +1822,7 @@ function frame() {
     anim.marker.pulse.scale.setScalar(1 + f * 1.2); anim.marker.pulse.material.opacity = 0.5 * (1 - f);
   }
 
-  renderer.render(scene, camera);
+  if (post.on) composer.render(); else renderer.render(scene, camera);
 
   // adaptive quality: one check a few seconds after the visitor starts
   if (!probe.done && state.started) {
@@ -1782,6 +1830,8 @@ function frame() {
     if (probe.t > 3) {
       probe.done = true;
       if (probe.sum / probe.n > 1 / 38 && dpr > 1.25) { dpr = 1.25; renderer.setPixelRatio(dpr); resize(); }
+      if (probe.sum / probe.n > 1 / 30) { post.ao.enabled = false; }
+      if (probe.sum / probe.n > 1 / 22) { post.on = false; }
     }
   }
 }
@@ -1836,6 +1886,7 @@ async function boot() {
   setRoom(zoneAt(state.pos.x, state.pos.z));
   ui.go.disabled = false; ui.goTour.disabled = false;
   setTimeout(() => (ui.loading.style.display = "none"), 250);
+  loadProps();
   updateRunning();
   if (pendingStart) { const p = pendingStart; pendingStart = null; setTimeout(p, 300); }
   window.__griLab = { state, scene, renderer, cols }; // debug handle
@@ -1844,3 +1895,29 @@ boot().catch((err) => {
   console.error(err);
   ui.loading.innerHTML = "<span>3D view unavailable on this device / 无法加载三维视图</span>";
 });
+
+/* v03: photographed equipment (scanned GLB, same files as the equipment viewer) placed in the rooms */
+function loadProps() {
+  const loader = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder);
+  const PROPS = [
+    { url: "assets/models/incubator.glb", x: 0.2, z: -11.2, ry: 0, h: 1.3 },
+    { url: "assets/models/cryo.glb", x: 12.6, z: -7.3, ry: -0.25, h: 0.85 },
+  ];
+  const cache = {};
+  PROPS.forEach((p) => {
+    cache[p.url] = cache[p.url] || new Promise((res, rej) => loader.load(p.url, (g) => res(g.scene), undefined, rej));
+    cache[p.url].then((src) => {
+      const m = src.clone(true);
+      const b = new THREE.Box3().setFromObject(m), sz = b.getSize(new THREE.Vector3());
+      const k = p.h / sz.y; m.scale.setScalar(k);
+      const b2 = new THREE.Box3().setFromObject(m), c = b2.getCenter(new THREE.Vector3());
+      m.position.set(-c.x, -b2.min.y, -c.z);
+      const g = new THREE.Group(); g.add(m); g.position.set(p.x, 0, p.z); g.rotation.y = p.ry;
+      m.traverse((n) => { if (n.isMesh) { n.castShadow = true; n.receiveShadow = true; } });
+      scene.add(g);
+      const w = sz.x * k, d = sz.z * k;
+      colBox(p.x, p.z, Math.abs(p.ry) > 0.1 ? d : w, Math.abs(p.ry) > 0.1 ? w : d);
+      renderer.shadowMap.needsUpdate = true;
+    }).catch(() => { /* props are optional */ });
+  });
+}

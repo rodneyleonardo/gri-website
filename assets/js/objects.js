@@ -21,11 +21,17 @@ function init() {
   renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.0;
+  renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
   wrap.appendChild(renderer.domElement);
   const scene = new THREE.Scene();
   const pmrem = new THREE.PMREMGenerator(renderer);
   scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
-  const key = new THREE.DirectionalLight(0xffffff, 1.2); key.position.set(3, 5, 4); scene.add(key);
+  const key = new THREE.DirectionalLight(0xffffff, 1.5); key.position.set(3, 5, 4); scene.add(key);
+  key.castShadow = true; key.shadow.mapSize.set(2048, 2048); key.shadow.radius = 6; key.shadow.bias = -0.0005; key.shadow.normalBias = 0.02;
+  Object.assign(key.shadow.camera, { left: -2.5, right: 2.5, top: 2.5, bottom: -2.5, near: 0.5, far: 14 });
+  const fill = new THREE.DirectionalLight(0xffffff, 0.35); fill.position.set(-4, 2.5, -2); scene.add(fill);
+  const catcher = new THREE.Mesh(new THREE.PlaneGeometry(8, 8), new THREE.ShadowMaterial({ opacity: 0.16 }));
+  catcher.rotation.x = -Math.PI / 2; catcher.position.y = 0.001; catcher.receiveShadow = true; scene.add(catcher);
   scene.add(new THREE.HemisphereLight(0xffffff, 0xd8dadd, 0.4));
   const grid = new THREE.GridHelper(8, 32, 0xc4c6ca, 0xd6d8db); grid.position.y = 0; scene.add(grid);
   const shadow = new THREE.Mesh(new THREE.CircleGeometry(1.15, 48), new THREE.MeshBasicMaterial({ color: 0x11171e, transparent: true, opacity: 0.07, depthWrite: false }));
@@ -55,7 +61,7 @@ function init() {
       const b2 = new THREE.Box3().setFromObject(m); const c = b2.getCenter(new THREE.Vector3());
       m.position.set(-c.x, -b2.min.y, -c.z);
       const real = [], edges = [];
-      m.traverse((n) => { if (n.isMesh) real.push([n, n.material]); });
+      m.traverse((n) => { if (n.isMesh) { real.push([n, n.material]); n.castShadow = true; n.receiveShadow = true; } });
       for (const [n] of real) {
         const e = new THREE.Mesh(n.geometry, hullMat); e.raycast = () => {};
         e.visible = false; n.add(e); edges.push(e);

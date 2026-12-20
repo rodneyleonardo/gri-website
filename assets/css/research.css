@@ -174,3 +174,40 @@
   .prog-list .row { row-gap: 14px; }
   .readout { min-height: 0; }
 }
+
+/* v03 DNA HUD overlay — matches the locked DNA loop video */
+#dnaViewer { background: #EBEBEB; }
+.dna-hud { position: absolute; inset: 0; pointer-events: none; z-index: 2; color: var(--ink); font-size: 9px; letter-spacing: .1em; text-transform: uppercase; overflow: hidden; }
+.dna-hud .x { position: absolute; width: 9px; height: 9px; transform: translate(-50%, -50%); }
+.dna-hud .x::before, .dna-hud .x::after { content: ""; position: absolute; background: var(--ink); opacity: .55; }
+.dna-hud .x::before { left: 4px; top: 0; width: 1px; height: 9px; }
+.dna-hud .x::after { top: 4px; left: 0; height: 1px; width: 9px; }
+.dna-hud .guide { position: absolute; left: 0; right: 0; height: 0; border-top: 1px dotted rgba(17,23,30,.45); }
+.dna-hud .g1 { top: 30%; } .dna-hud .g2 { top: 70%; }
+.dna-hud .brk { position: absolute; width: 16px; height: 16px; border: 1px solid var(--ink); }
+.dna-hud .brk.tl { left: 44px; top: 64px; border-right: 0; border-bottom: 0; border-top-left-radius: 6px; }
+.dna-hud .brk.br { right: 44px; bottom: 92px; border-left: 0; border-top: 0; border-bottom-right-radius: 6px; }
+.dna-hud .read { position: absolute; display: grid; gap: 6px; }
+.dna-hud .read b { font-weight: 300; font-size: 24px; letter-spacing: -.02em; text-transform: none; }
+.dna-hud .read.gc { left: 44px; top: 88px; }
+.dna-hud .read.at { right: 64px; bottom: 112px; text-align: left; }
+.dna-hud .side { position: absolute; top: 50%; writing-mode: vertical-rl; transform: translateY(-50%) rotate(180deg); color: var(--steel); }
+.dna-hud .side.l { left: 12px; } .dna-hud .side.r { right: 12px; transform: translateY(-50%); }
+.dna-hud .ticker { position: absolute; left: 18px; right: 18px; bottom: 50px; white-space: nowrap; overflow: hidden; border-bottom: 1px solid var(--ink); padding-bottom: 6px; color: #3b4148; font-size: 8.5px; letter-spacing: .14em; }
+.dna-hud .ticker span { display: inline-block; animation: dnaTick 60s linear infinite; }
+@keyframes dnaTick { to { transform: translateX(-50%); } }
+.dna-hud .reticle { position: absolute; left: 0; top: 0; opacity: 0; transition: opacity .3s; will-change: transform; }
+.dna-hud .reticle.on { opacity: 1; }
+.dna-hud .reticle svg { width: 100%; height: 100%; display: block; overflow: visible; }
+.dna-hud .reticle .tag { position: absolute; font-size: 8.5px; white-space: nowrap; }
+.dna-hud .reticle .tag::before { content: "■ "; }
+.dna-hud .reticle .t1 { left: 58%; top: 20%; } .dna-hud .reticle .t2 { left: 56%; top: 76%; }
+@media (prefers-reduced-motion: reduce) { .dna-hud .ticker span { animation: none; } }
+@media (max-width: 700px) { .dna-hud .read, .dna-hud .side, .dna-hud .brk { display: none; } }
+
+/* v03: department thumbs share one fixed square frame, top-aligned with the name and spec rule */
+.prog-list .row { align-items: start; }
+.prog-list .thumb { position: relative; aspect-ratio: 1 / 1; height: auto; margin-top: 0; }
+.prog-list .thumb img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.prog-list .p-name { margin-top: -3px; }
+@media (max-width: 900px) { .prog-list .thumb { aspect-ratio: 16 / 9; } }
