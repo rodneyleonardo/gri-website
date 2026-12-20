@@ -302,3 +302,7 @@ section.tight { padding-top: 0; }
 .pcard .media { aspect-ratio: 16 / 9 !important; }
 .pcard .media img.pt { object-fit: cover; object-position: center; }
 .pcard .media img.fb { object-fit: contain; background: var(--surface); }
+
+/* v06: showroom hero shown at its native 7:3 ratio, never cropped (the 基 sign must stay whole) */
+.store-hero .frame, .hero.store-hero .frame { aspect-ratio: 3136 / 1344 !important; }
+.store-hero .frame img { object-fit: contain !important; object-position: 50% 50%; }
