@@ -339,3 +339,10 @@ h3 { letter-spacing: 0; font-weight: 500; }
 .footer-mark { font-size: clamp(40px, 8vw, 132px); font-weight: 400; letter-spacing: -.05em; }
 .sec-head { margin-bottom: clamp(20px, 2.6vw, 40px); }
 .modal .box { max-width: min(1600px, calc(100vw - 2 * var(--pad))); }
+
+/* v05: hero lede + actions below the DNA loop, on the row3 column lines (1-3 / 4-9 / 10-12) */
+.hero-cta { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--gut); align-items: start; margin-top: clamp(28px, 3.5vw, 56px); padding-top: 12px; border-top: 1px solid var(--ink); }
+.hero-cta p { grid-column: 4 / span 5; margin: 0; max-width: 46ch; }
+.hero-cta .acts { grid-column: 10 / -1; display: flex; gap: 8px; flex-wrap: wrap; justify-content: flex-end; }
+@media (max-width: 900px) { .hero-cta > * { grid-column: 1 / -1 !important; justify-content: flex-start !important; } }
+.hero-cta .label { grid-column: 1 / span 3; align-self: start; }

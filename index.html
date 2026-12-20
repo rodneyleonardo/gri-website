@@ -9,7 +9,7 @@
 <meta property="og:description" content="生命，按需定制。 Life, made to order.">
 <meta property="og:image" content="assets/img/campus-pylon.jpg">
 <link rel="icon" href="assets/brand/mark.svg">
-<link rel="stylesheet" href="assets/css/gri.css?v=v04">
+<link rel="stylesheet" href="assets/css/gri.css?v=v05">
 <style>
   .stats .card b { display: block; font-size: clamp(28px, 3vw, 46px); font-weight: 400; letter-spacing: -.04em; line-height: 1; margin: 18px 0 8px; }
   .dept { min-height: 250px; display: flex; flex-direction: column; justify-content: space-between; }
@@ -52,16 +52,17 @@
     <span class="label">31.2304° N / 121.4737° E</span>
   </div>
   <div class="g12" style="padding:clamp(16px,3vw,40px) 0 clamp(28px,4vw,56px);align-items:end">
-    <div class="c8"><h1>Life, made<br>to order.</h1><div class="zh" style="font-size:clamp(20px,2.2vw,32px);font-weight:300;margin:18px 0 0">生命，按需定制。</div></div>
-    <div class="c4">
-      <p class="muted" style="margin:0 0 18px">基因研究所 reads, edits, grows and delivers human life to order. Six departments, one record per life.</p>
-      <div style="display:flex;gap:8px;flex-wrap:wrap"><a class="btn solid" href="store.html">Order a sleeve</a><a class="btn" href="lab.html">Lab tour 3D</a></div>
-    </div>
+    <div class="c12"><h1>Life, made<br>to order.</h1><div class="zh" style="font-size:clamp(20px,2.2vw,32px);font-weight:300;margin:18px 0 0">生命，按需定制。</div></div>
   </div>
   <figure class="vframe spotlight reveal" style="margin:0" id="dnaFrame">
     <video id="dnaLoop" src="assets/video/dna-loop.mp4" poster="assets/video/dna-loop.jpg" autoplay muted loop playsinline preload="auto" aria-label="GRI sequence view: animated DNA helix with a scanning HUD"></video>
   </figure>
   <div class="figline"><span><b>Fig. 01</b> / Subject 0217 / Helix read</span><span>G-C 55% / A-T 45% / 20 s loop · <button type="button" class="linkbtn" id="dnaToggle" data-v="toggle">Pause</button></span></div>
+  <div class="hero-cta">
+    <span class="label">Mission / 使命</span>
+    <p class="muted">基因研究所 reads, edits, grows and delivers human life to order. Six departments, one record per life.</p>
+    <div class="acts"><a class="btn solid" href="store.html">Order a sleeve</a><a class="btn" href="lab.html">Lab tour 3D</a></div>
+  </div>
 </div></section>
 
 <div class="ticker" aria-hidden="true" style="margin-top:clamp(40px,5vw,72px)"><div>
@@ -203,8 +204,8 @@
 </div></section>
 
 <div id="foot"></div>
-<script src="assets/js/site.js?v=v04"></script>
-<script src="assets/js/icons.js?v=v04"></script>
+<script src="assets/js/site.js?v=v05"></script>
+<script src="assets/js/icons.js?v=v05"></script>
 <script>
   // departments
   document.getElementById("deptGrid").innerHTML = GRI.DEPTS.map(d => `
