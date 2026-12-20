@@ -6,8 +6,8 @@
   <title>Lab Tour 3D · GRI 基因研究所</title>
   <meta name="description" content="Walk through GRI Building B2: sequencing, cell culture, biobank, gene editing, BSL-3 containment, data centre and the sleeve gallery. An interactive 3D lab tour.">
   <link rel="icon" href="assets/brand/mark.svg">
-  <link rel="stylesheet" href="assets/css/gri.css?v=v03">
-  <link rel="stylesheet" href="assets/css/lab.css?v=v03">
+  <link rel="stylesheet" href="assets/css/gri.css?v=v04">
+  <link rel="stylesheet" href="assets/css/lab.css?v=v04">
   <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
 </head>
 <body data-page="lab">
@@ -38,22 +38,57 @@
             <tr><td>Zones</td><td>08 / L, A — G</td></tr>
             <tr><td>Hotspots</td><td id="labHsCount">—</td></tr>
             <tr><td>Containment</td><td><span class="chip hz">BSL-3 / E</span></td></tr>
-            <tr><td>Model</td><td>Procedural, live</td></tr>
+            <tr><td>Render</td><td>Path traced + real-time</td></tr>
           </table>
           <div class="lab-cta">
-            <a class="btn solid arrow" href="#tour" data-start="walk">Enter the lab</a>
-            <a class="link" href="#tour" data-start="tour">Auto tour</a>
+            <a class="btn solid arrow" href="#photoreal">Photoreal tour</a>
+            <a class="link" href="#tour" data-start="walk">Walk in real time</a>
           </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- 02 viewer -->
+  <!-- 02 photoreal tour (v04: path-traced panoramas) -->
+  <section id="photoreal" class="lab-stage">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="idx">02 / Photoreal tour</span>
+        <span class="label lab-sh">Path traced · 360° · Eight zones</span>
+      </div>
+      <div class="viewer pano-viewer" id="panoViewer" tabindex="0" aria-label="Photoreal 360 degree tour of GRI Building B2">
+        <div class="lab-room pano-room" aria-live="polite">
+          <div class="lab-room-letter">L</div>
+          <div class="lab-room-text"><span class="zh pano-zh">大厅</span><b class="pano-en">Lobby</b><span class="pano-code">GRI / B2-00 / Level 1</span></div>
+        </div>
+        <p class="pano-desc"></p>
+        <div class="pano-hs"></div>
+        <div class="pano-load">Loading panorama / 正在加载</div>
+        <aside class="lab-card" aria-hidden="true">
+          <div class="lab-card-top"><span class="pc-code"></span><button class="lab-card-x" type="button" aria-label="Close">Close ×</button></div>
+          <div class="lab-card-img"><img class="pc-img" alt=""></div>
+          <div class="lab-card-body"><h3></h3><div class="zh lab-card-zh"></div><p></p><table class="spec"></table><a class="link arrow lab-card-link" hidden></a></div>
+        </aside>
+        <div class="pano-nav">
+          <button type="button" data-pano="prev" aria-label="Previous zone">←</button>
+          <div class="pano-strip" role="group" aria-label="Zones"></div>
+          <button type="button" data-pano="next" aria-label="Next zone">→</button>
+          <button type="button" data-pano="full" class="pano-full">Fullscreen</button>
+        </div>
+        <div class="hint">Drag to look · Scroll to zoom · ← → zones · Dots open details</div>
+      </div>
+      <div class="figcap">
+        <span>Fig. 02 / Building B2, level 1. Path-traced in Blender Cycles: global illumination, area lights, physical materials</span>
+        <span>Fictional facility</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 03 viewer -->
   <section id="tour" class="lab-stage">
     <div class="wrap">
       <div class="sec-head">
-        <span class="idx">02 / Walkthrough</span>
+        <span class="idx">03 / Real-time walk</span>
         <span class="label lab-sh">First person · Auto tour · Dollhouse</span>
       </div>
       <div class="viewer lab-viewer" id="labViewer" tabindex="0" aria-label="Interactive 3D walkthrough of GRI Building B2">
@@ -132,17 +167,17 @@
         </div>
       </div>
       <div class="figcap">
-        <span>Fig. 02 / Building B2, level 1. Procedural model, scanned equipment, ambient occlusion</span>
+        <span>Fig. 03 / Real-time model, walkable. Scanned equipment, ambient occlusion</span>
         <span>Fictional facility</span>
       </div>
     </div>
   </section>
 
-  <!-- 03 rooms -->
+  <!-- 04 rooms -->
   <section id="rooms">
     <div class="wrap">
       <div class="sec-head">
-        <span class="idx">03 / Zones<br><span class="zh">楼层分区</span></span>
+        <span class="idx">04 / Zones<br><span class="zh">楼层分区</span></span>
         <h2>Eight zones,<br>one corridor</h2>
       </div>
       <div class="index-list lab-rooms" id="labRooms"></div>
@@ -153,7 +188,7 @@
   <section id="equipment">
     <div class="wrap">
       <div class="sec-head">
-        <span class="idx">04 / Equipment<br><span class="zh">设备</span></span>
+        <span class="idx">05 / Equipment<br><span class="zh">设备</span></span>
         <h2>Built from<br>the photograph</h2>
       </div>
       <div class="g12 eq-switch">
@@ -170,7 +205,7 @@
           <div class="eq-canvas" id="eqCanvas"></div>
           <div class="mode" role="group" aria-label="Render mode"><button type="button" data-m="photo" class="on" aria-pressed="true">Photoreal</button><button type="button" data-m="tech" aria-pressed="false">Tech vector</button></div>
           <div class="hint">Drag to orbit / scroll to zoom</div>
-          <figcaption class="figcap"><span id="eqMode">Photoreal textured model, built from the field photograph</span><span>Fig. 04</span></figcaption>
+          <figcaption class="figcap"><span id="eqMode">Photoreal textured model, built from the field photograph</span><span>Fig. 05</span></figcaption>
         </figure>
         <aside class="c4 eq-info">
           <span class="label ink" id="eqCode">GRI-B-031</span>
@@ -188,7 +223,7 @@
   <section class="lab-facts">
     <div class="wrap">
       <div class="sec-head">
-        <span class="idx">05 / Building data</span>
+        <span class="idx">06 / Building data</span>
         <h2>Production floor</h2>
       </div>
       <div class="g12">
@@ -218,8 +253,9 @@
 </main>
 
 <div id="foot"></div>
-<script src="assets/js/site.js?v=v03"></script>
-<script type="module" src="assets/js/lab.js?v=v03"></script>
-<script type="module" src="assets/js/objects.js?v=v03"></script>
+<script src="assets/js/site.js?v=v04"></script>
+<script type="module" src="assets/js/lab.js?v=v04"></script>
+<script type="module" src="assets/js/pano.js?v=v04"></script>
+<script type="module" src="assets/js/objects.js?v=v04"></script>
 </body>
 </html>
