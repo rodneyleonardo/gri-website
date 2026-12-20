@@ -283,3 +283,22 @@ section.tight { padding-top: 0; }
 .enh-lock { font-size: 12.5px; margin: 0 0 12px; padding: 10px 12px; border: 1px solid var(--hair); border-radius: 4px; color: var(--ink); }
 .ps-body img { transition: opacity .25s var(--ease); }
 .pcard .flags { top: auto; bottom: 12px; }
+
+/* v04 type scale */
+.store-hero .zh-big { font-size: clamp(15px, 1.3vw, 20px); }
+.stats b { font-size: clamp(20px, 2vw, 30px); }
+.pm-info h2, .co-in h2 { font-size: clamp(22px, 2vw, 30px); }
+.steps h3 { font-size: clamp(14px, 1.2vw, 18px); }
+
+/* v04 product page: full-body gallery (scroll) */
+.pm-gallery { padding: 28px 34px 34px; border-top: 1px solid var(--ink); }
+.pm-gallery > .label { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding-bottom: 14px; }
+.pm-gal { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--gut); }
+.pm-gal figure { margin: 0; }
+.pm-gal img { width: 100%; aspect-ratio: 2 / 3; object-fit: cover; border-radius: 10px; background: var(--surface); }
+.pm-gal figcaption { display: flex; justify-content: space-between; gap: 8px; padding-top: 8px; }
+@media (max-width: 900px) { .pm-gal { grid-template-columns: repeat(2, minmax(0, 1fr)); } .pm-gallery { padding: 22px 18px; } }
+/* v04 store cards: 16:9 live portrait, label never cropped; full-body on hover */
+.pcard .media { aspect-ratio: 16 / 9 !important; }
+.pcard .media img.pt { object-fit: cover; object-position: center; }
+.pcard .media img.fb { object-fit: contain; background: var(--surface); }

@@ -319,3 +319,23 @@ section { padding: calc(var(--u) * 15) 0; }
 .figline .linkbtn { font: inherit; letter-spacing: inherit; text-transform: inherit; background: none; border: 0; border-bottom: 1px solid currentColor; cursor: pointer; color: var(--ink); padding: 0 0 1px; }
 /* v03 research stats: robust label/value stack */
 .rs-stats > div > .label { display: block; }
+
+/* ---------- v04: full-bleed 12-col grid, equal edge gutters, quieter type ---------- */
+:root {
+  --max: none;
+  --pad: clamp(20px, 3vw, 56px);
+  --gut: clamp(12px, 1.25vw, 24px);
+  --fs-display: clamp(40px, 7.2vw, 128px);
+  --fs-h1: clamp(26px, 3vw, 48px);
+  --fs-h2: clamp(20px, 1.9vw, 30px);
+  --fs-h3: 14px;
+  --fs-lede: clamp(15px, 1.15vw, 18px);
+}
+.wrap { max-width: none; width: 100%; }
+h1 { letter-spacing: -.025em; line-height: 1.04; font-weight: 400; }
+h2 { letter-spacing: -.02em; line-height: 1.08; font-weight: 400; }
+h3 { letter-spacing: 0; font-weight: 500; }
+.display { font-weight: 400; letter-spacing: -.05em; }
+.footer-mark { font-size: clamp(40px, 8vw, 132px); font-weight: 400; letter-spacing: -.05em; }
+.sec-head { margin-bottom: clamp(20px, 2.6vw, 40px); }
+.modal .box { max-width: min(1600px, calc(100vw - 2 * var(--pad))); }

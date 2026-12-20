@@ -356,7 +356,14 @@
             <button type="button" class="btn solid" id="addBtn">Add to cart</button>
           </div>
         </div>
-      </div>`;
+      </div>
+      ${p.img ? `<section class="pm-gallery" aria-label="Unit gallery">
+        <div class="label ink"><span>D / Unit gallery · <span class="zh">全身影像</span></span><span>Same donor, four builds, sealed in BP-180 film</span></div>
+        <div class="pm-gal">${BUILDS.map((b) => {
+          const f = b.k === p.build ? p.img : `${p.img}-${b.k}`;
+          return `<figure><img src="${IMG}${f}.jpg" alt="${esc(p.name)}, ${b.n} build, full body in frosted biostatic film" loading="lazy"><figcaption class="label"><span>${b.n}${b.k === p.build ? " · reference" : ""}</span><span>GRI-H-${p.code}-${b.k.slice(0, 3).toUpperCase()}</span></figcaption></figure>`;
+        }).join("")}</div>
+      </section>` : ""}`;
     syncConfigUI();
     openModal($("#pmodal"));
     box.scrollTop = 0;
@@ -398,17 +405,22 @@
         return syncConfigUI();
       }
       if (e.target.closest("#addBtn")) return addToCart();
+      // v04: enhancement rows toggle on any click inside the row, independent of native label/checkbox behaviour
+      const row = e.target.closest("#enh label");
+      if (row) {
+        const i = row.querySelector("input");
+        if (e.target !== i) e.preventDefault(); // clicks on the box itself keep their native toggle
+        if (!i || i.disabled) return;
+        const k = i.value;
+        const on = e.target === i ? i.checked : !cur.c.enh.includes(k);
+        cur.c.enh = on ? [...new Set([...cur.c.enh, k])].sort() : cur.c.enh.filter((x) => x !== k);
+        return syncConfigUI();
+      }
     });
     m.addEventListener("input", (e) => {
       if (e.target.id === "hIn") { cur.c.h = Number(e.target.value); syncConfigUI(); }
     });
-    m.addEventListener("change", (e) => {
-      if (e.target.matches("#enh input")) {
-        const k = e.target.value;
-        cur.c.enh = e.target.checked ? [...cur.c.enh, k].sort() : cur.c.enh.filter((x) => x !== k);
-        syncConfigUI();
-      }
-    });
+
   }
 
   /* ---------- cart ---------- */

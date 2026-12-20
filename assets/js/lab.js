@@ -120,6 +120,7 @@ const HOTSPOTS = [
     s: [["Chain", "4°C, monitored"], ["Fleet", "Truck, bike, motorbike"], ["Range", "Campus + city"]] },
 ];
 
+window.GRI_LAB_DATA = { ROOMS, HOTSPOTS }; // shared with the photoreal panorama tour (pano.js)
 // guided tour path; points with `stop` dwell and caption
 const TOUR = [
   { x: -29.5, z: 6.2, stop: "L", look: [-28, -8] },
@@ -1889,7 +1890,7 @@ async function boot() {
   loadProps();
   updateRunning();
   if (pendingStart) { const p = pendingStart; pendingStart = null; setTimeout(p, 300); }
-  window.__griLab = { state, scene, renderer, cols }; // debug handle
+  window.__griLab = { state, scene, renderer, cols, M, camera }; // debug handle
 }
 boot().catch((err) => {
   console.error(err);
