@@ -39,14 +39,14 @@ const ROOMS = [
     desc: "Biosafety level 3. Negative pressure cascade, double airlock, yellow suits and the two-person rule. Escorted access only." },
   { id: "F", letter: "F", zh: "数据中心", en: "Data Centre", code: "GRI / F01 / LEVEL 1", rect: [4, 16, 1.6, 12], spawn: [10, 2.8, PI], img: "biobank-building-night-sm.jpg",
     desc: "Forty racks model every edit before it is made. 18 petabytes of genomes, mirrored nightly to the campus vault." },
-  { id: "G", letter: "G", zh: "义体展厅", en: "Sleeve Gallery", code: "GRI / G01 / LEVEL 1", rect: [16, 28, -8, 8], spawn: [17.6, 0, -PI / 2], img: "sleeve-store-sm.jpg",
+  { id: "G", letter: "G", zh: "义体展厅", en: "Sleeve Gallery", code: "GRI / G01 / LEVEL 1", rect: [16, 28, -8, 8], spawn: [17.6, 0, -PI / 2], img: "showroom-v07-sm.jpg",
     desc: "Five base subjects in frosted bags, lit from behind. Finished sleeves rest here before dispatch. 生命，按需定制。" },
 ];
 const CORRIDOR = { id: "COR", letter: "—", zh: "走廊", en: "Corridor", code: "GRI / B2-COR / LEVEL 1", rect: [-22, 16, -1.6, 1.6] };
 const roomById = Object.fromEntries(ROOMS.map((r) => [r.id, r]));
 
 const HOTSPOTS = [
-  { room: "L", p: [-28, 2.15, -7.45], t: "Stack Lightwall", zh: "基 标识灯墙", img: "sleeve-store-sm.jpg",
+  { room: "L", p: [-28, 2.15, -7.45], t: "Stack Lightwall", zh: "基 标识灯墙", img: "showroom-v07-sm.jpg",
     x: "Seven metres of diffused LED behind frosted acrylic, with the 基 Stack mark in solid ink. 基 means base, foundation, gene. Every GRI building opens on it.",
     s: [["Size", "7.0 × 2.8 m"], ["Colour temp.", "4,800 K"], ["Mark", "基 Stack, ink #11171E"]] },
   { room: "L", p: [-28, 1.4, -4.5], t: "Reception", zh: "接待处", img: "ad-life-made-to-order-sm.jpg",
