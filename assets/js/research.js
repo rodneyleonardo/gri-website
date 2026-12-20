@@ -1021,6 +1021,101 @@ function initCell() {
   });
   daughters.forEach((d) => { R_("nucleus").roots.push(d); d.children.forEach((m) => { m.userData.key = "nucleus"; R_("nucleus").pick.push(m); }); });
 
+  /* v05: HUD look, matched to the Fig. 02 helix — soft ink dots with depth of field, hairline paths, square nodes.
+     The original meshes stay in the scene for picking, mitosis and isolate, but no longer draw. */
+  const C_INK = new THREE.Color(0x2b3036), C_FAR = new THREE.Color(0xc4c7cb), C_HZ = new THREE.Color(0xf2c230);
+  const cVS = `attribute float aSize; attribute float aTone; uniform float uScale, uNear, uFar, uMul; uniform vec4 uCut;
+    varying float vD; varying float vTone; varying float vCut;
+    void main(){ vec4 wp = modelMatrix * vec4(position, 1.0); vCut = dot(uCut.xyz, wp.xyz) + uCut.w;
+      vec4 mv = viewMatrix * wp; vD = clamp((-mv.z - uNear) / (uFar - uNear), 0.0, 1.0); vTone = aTone;
+      gl_PointSize = aSize * uMul * clamp(length(modelMatrix[0].xyz), 0.0, 1.6) * uScale / -mv.z * (1.0 + vD * 0.8); gl_Position = projectionMatrix * mv; }`;
+  const cFS = `uniform vec3 uInk, uFarC, uHz; uniform float uSquare, uHi, uAlpha; varying float vD; varying float vTone; varying float vCut;
+    void main(){ if (vCut < 0.0) discard; vec2 p = gl_PointCoord - 0.5; float d = uSquare > 0.5 ? max(abs(p.x), abs(p.y)) * 2.0 : length(p) * 2.0;
+      float soft = uSquare > 0.5 ? 0.12 : mix(0.2, 0.95, vD); float a = 1.0 - smoothstep(1.0 - soft, 1.0, d); if (a < 0.01) discard;
+      vec3 c = mix(mix(uInk, uFarC, vTone), uFarC, vD * (1.0 - vTone * 0.3));
+      c = mix(c, uHz, step(1.5, uHi)); c = mix(c, uInk, step(0.5, uHi) * (1.0 - step(1.5, uHi)) * 0.6);
+      gl_FragColor = vec4(c, a * uAlpha * mix(1.0, 0.5, vD)); }`;
+  const cutU = { value: new THREE.Vector4(0, 0, -1, 10) };
+  const dotMats = {}, lineMats = {};
+  const dotMat = (key, square = false, alpha = 1) => {
+    const id = key + (square ? "#s" : "") + alpha;
+    return (dotMats[id] ||= Object.assign(new THREE.ShaderMaterial({ vertexShader: cVS, fragmentShader: cFS, transparent: true, depthWrite: false,
+      uniforms: { uScale: { value: 600 }, uNear: { value: 10 }, uFar: { value: 14 }, uMul: { value: 1 }, uCut: cutU, uInk: { value: C_INK }, uFarC: { value: C_FAR },
+        uHz: { value: C_HZ }, uSquare: { value: square ? 1 : 0 }, uHi: { value: 0 }, uAlpha: { value: alpha } } }), { userData: { key } }));
+  };
+  const lineMat = (key, op = 0.5) => (lineMats[key + op] ||= Object.assign(new THREE.LineBasicMaterial({ color: 0x6b7078, transparent: true, opacity: op, depthWrite: false, clippingPlanes: [cutPlane] }), { userData: { key, op } }));
+  const ptsGeo = (arr, size, tone) => {
+    const n = arr.length / 3, g = new THREE.BufferGeometry();
+    g.setAttribute("position", new THREE.BufferAttribute(arr instanceof Float32Array ? arr : new Float32Array(arr), 3));
+    g.setAttribute("aSize", new THREE.BufferAttribute(new Float32Array(n).fill(size), 1));
+    g.setAttribute("aTone", new THREE.BufferAttribute(Float32Array.from({ length: n }, () => (typeof tone === "function" ? tone() : tone)), 1));
+    return g;
+  };
+  const mkP = (g, m) => { const p = new THREE.Points(g, m); p.frustumCulled = false; p.raycast = () => {}; return p; };
+  function sphereUnit(geo) { const a = geo.attributes.position.array, n = a.length / 3, out = new Float32Array(n); let m = 0;
+    for (let i = 0; i < n; i++) m = Math.max(m, Math.abs(a[i * 3 + 1])); for (let i = 0; i < n; i++) out[i] = a[i * 3 + 1] / m; return out; }
+  const sphereVerts = (geo, k) => { const a = geo.attributes.position.array, un = sphereUnit(geo), out = [];
+    for (let i = 0; i < un.length; i++) if (rnd() < k * Math.sqrt(Math.max(0, 1 - un[i] * un[i]))) out.push(a[i * 3], a[i * 3 + 1], a[i * 3 + 2]); return out; };
+  const vertsOf = (geo, max) => {
+    const a = geo.attributes.position.array, n = a.length / 3, step = Math.max(1, Math.ceil(n / max)), out = [];
+    for (let i = 0; i < n; i += step) out.push(a[i * 3], a[i * 3 + 1], a[i * 3 + 2]);
+    return out;
+  };
+  // membrane shares the deforming geometry, so the dotted shell breathes and pinches with the cell
+  // UV spheres crowd their poles: keep each vertex with a chance proportional to its ring's circumference
+  const keepEven = (y, k) => rnd() < k * Math.sqrt(Math.max(0, 1 - y * y));
+  { const n = memGeo.attributes.position.count, sz = new Float32Array(n), un = sphereUnit(memGeo);
+    for (let i = 0; i < n; i++) sz[i] = keepEven(un[i], 0.3) ? 0.036 : 0;
+    memGeo.setAttribute("aSize", new THREE.BufferAttribute(sz, 1));
+    memGeo.setAttribute("aTone", new THREE.BufferAttribute(Float32Array.from({ length: n }, () => 0.45 + rnd() * 0.4), 1)); }
+  membrane.add(mkP(memGeo, dotMat("membrane", false, 0.75)));
+  // nucleus: dotted envelope + square pore nodes
+  nucleus.add(mkP(ptsGeo(sphereVerts(nucleus.geometry, 0.28), 0.055, () => 0.1 + rnd() * 0.4), dotMat("nucleus")));
+  { const m = new THREE.Matrix4(), v = new THREE.Vector3(), arr = [];
+    for (let i = 0; i < pores.count; i++) { pores.getMatrixAt(i, m); v.setFromMatrixPosition(m); arr.push(v.x, v.y, v.z); }
+    pores.add(mkP(ptsGeo(arr, 0.05, 0), dotMat("nucleus", true))); }
+  nucleolus.add(mkP(ptsGeo(sphereVerts(nucleolus.geometry, 0.16), 0.12, 0), dotMat("nucleolus")));
+  // tubes (chromatin, smooth ER): beads along the path + hairline
+  const beadTube = (mesh, key, size, every, tone) => {
+    const curve = mesh.geometry.parameters.path, len = curve.getLength(), pts = curve.getSpacedPoints(Math.max(4, Math.round(len / every)));
+    mesh.add(mkP(ptsGeo(pts.flatMap((p) => [p.x, p.y, p.z]), size, tone), dotMat(key)));
+    mesh.add(Object.assign(new THREE.Line(new THREE.BufferGeometry().setFromPoints(curve.getPoints(120)), lineMat(key, 0.45)), { raycast() {} }));
+  };
+  chromG.children.forEach((m) => beadTube(m, "chromatin", 0.075, 0.16, () => rnd() * 0.3));
+  serG.children.forEach((m) => beadTube(m, "ser", 0.06, 0.2, () => 0.3 + rnd() * 0.3));
+  // ribbons (rough ER, Golgi): dotted sheet + centre arc
+  const ribbon = (mesh, key, size, max, tone) => {
+    const { radius, arc } = mesh.geometry.parameters;
+    mesh.add(mkP(ptsGeo(vertsOf(mesh.geometry, max), size, tone), dotMat(key, false, 0.85)));
+    const pts = Array.from({ length: 64 }, (_, i) => { const a = (i / 63) * arc; return new THREE.Vector3(Math.cos(a) * radius, Math.sin(a) * radius, 0); });
+    mesh.add(Object.assign(new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts), lineMat(key, 0.5)), { raycast() {} }));
+  };
+  rerG.children.forEach((m) => ribbon(m, "rer", 0.035, 260, () => 0.35 + rnd() * 0.3));
+  golG.children.forEach((m, k) => ribbon(m, "golgi", 0.045, 220, 0.1 + k * 0.06));
+  // mitochondria: dotted capsule + cristae as hairline zig-zag
+  mitoG.children.forEach((m) => {
+    m.add(mkP(ptsGeo(vertsOf(m.geometry, 160), 0.05, () => 0.2 + rnd() * 0.4), dotMat("mito")));
+    const z = []; for (let i = 0; i <= 14; i++) { const y = -0.42 + (i / 14) * 0.84; z.push(new THREE.Vector3((i % 2 ? 1 : -1) * 0.12, y, 0)); }
+    m.add(Object.assign(new THREE.Line(new THREE.BufferGeometry().setFromPoints(z), lineMat("mito", 0.55)), { raycast() {} }));
+  });
+  lysoG.children.forEach((m) => m.add(mkP(ptsGeo([0, 0, 0], m.geometry.parameters.radius * 1.7, 0), dotMat("lyso"))));
+  [cen1, cen2].forEach((c) => c.traverse((o) => { if (o.isMesh) o.add(mkP(ptsGeo([0, 0.17, 0, 0, -0.17, 0], 0.035, 0), dotMat("centro", true))); }));
+  chromatids.forEach((m) => m.add(mkP(ptsGeo([0, 0.25, 0, 0, 0.12, 0, 0, 0, 0, 0, -0.12, 0, 0, -0.25, 0], 0.11, 0), dotMat("chromo"))));
+  daughters.forEach((d) => { d.children[0].add(mkP(ptsGeo(sphereVerts(d.children[0].geometry, 0.35), 0.055, () => 0.15 + rnd() * 0.35), dotMat("nucleus"))); d.children[1].add(mkP(ptsGeo(vertsOf(d.children[1].geometry, 90), 0.1, 0), dotMat("nucleolus"))); });
+  // instanced clouds that move every frame (ribosomes, vesicles) get their own point sets, synced in update
+  const riboPts = mkP(ptsGeo(new Float32Array(ribo.count * 3), 0.05, () => rnd() * 0.5), dotMat("ribo")); ribo.add(riboPts);
+  const vesPts = mkP(ptsGeo(new Float32Array(VN * 3), 0.2, 0.55), dotMat("vesicle")); ves.add(vesPts);
+  const syncInst = (im, pts, scaled) => {
+    const pa = pts.geometry.attributes.position, sa = pts.geometry.attributes.aSize, m = new THREE.Matrix4(), v = new THREE.Vector3(), q = new THREE.Quaternion(), s = new THREE.Vector3();
+    for (let i = 0; i < im.count; i++) { im.getMatrixAt(i, m); m.decompose(v, q, s); pa.setXYZ(i, v.x, v.y, v.z); if (scaled) sa.setX(i, 0.2 * s.x); }
+    pa.needsUpdate = true; if (scaled) sa.needsUpdate = true;
+  };
+  syncInst(ribo, riboPts);
+  // hide every original surface (raycasting still works with material.visible = false)
+  cell.traverse((o) => { if ((o.isMesh || o.isInstancedMesh) && !o.isPoints) o.material.visible = false; });
+  rim.material.visible = false;
+  cell.children.forEach((o) => { if (o.isLineSegments) o.material.color.set(0x11171e); });
+
   // lights (no background glow: flat field)
   const inner = new THREE.PointLight(0xfff1dc, 14, 0, 2); inner.position.set(0.6, 0.4, 1.2); cell.add(inner);
   const key = new THREE.DirectionalLight(0xffffff, 1.4); key.position.set(-5, 7, 6); scene.add(key);
@@ -1042,13 +1137,15 @@ function initCell() {
       else { m.emissive.copy(m.userData.baseEm); m.emissiveIntensity = m.userData.baseEi; }
     }));
     rimMat.uniforms.uColor.value.set(selected === "membrane" ? 0xf2c230 : 0xfff6e1);
+    Object.values(dotMats).forEach((m) => { const k = m.userData.key; m.uniforms.uHi.value = k === selected ? 2 : k === hovered ? 1 : 0; });
+    Object.values(lineMats).forEach((m) => { const k = m.userData.key; m.color.set(k === selected ? 0xf2c230 : k === hovered ? 0x11171e : 0x6b7078); m.opacity = k === selected || k === hovered ? 0.9 : m.userData.op; });
     $$("#orgList button").forEach((b) => { const on = b.dataset.k === selected; b.classList.toggle("on", on); b.setAttribute("aria-pressed", on); });
   }
   const panel = $("#cellPanel");
   function renderPanel() {
     const o = ORGANELLES[selected];
     if (!o) {
-      panel.innerHTML = `<div class="label">Organelle</div><p class="empty">Hover any structure through the frosted membrane, or open the cell with Cutaway. Select one, then Isolate to study it alone.</p>`;
+      panel.innerHTML = `<div class="label">Organelle</div><p class="empty">Hover any structure through the membrane, or open the cell with Cutaway. Select one, then Isolate to study it alone.</p>`;
       return;
     }
     const idx = ORG_ORDER.indexOf(selected);
@@ -1168,7 +1265,37 @@ function initCell() {
     return { SX, pinch };
   }
 
-  function fit() { const tan = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)); fitDist = Math.max(3.6 / tan, 3.9 / (tan * camera.aspect)); }
+  // HUD overlay (DOM), same grammar as Fig. 02: crosshairs, dotted guides, brackets, readouts, ticker, reticle on the selection
+  const chud = document.createElement("div"); chud.className = "dna-hud cell-hud"; chud.setAttribute("aria-hidden", "true");
+  const ccross = Array.from({ length: 11 }, () => `<i class="x" style="left:${(8 + rnd() * 84).toFixed(1)}%;top:${(14 + rnd() * 72).toFixed(1)}%"></i>`).join("");
+  const cread = ORG_ORDER.map((k, i) => `${pad2(i + 1)} ${ORGANELLES[k].en.toUpperCase()} · ${ORGANELLES[k].size}`).join("   /   ");
+  chud.innerHTML = `${ccross}<i class="guide g1"></i><i class="guide g2"></i><i class="brk tl"></i><i class="brk br"></i>
+    <div class="read gc"><span>Viability</span><b>98.6%</b></div><div class="read at"><span>Doubling time</span><b>22 h</b></div>
+    <div class="side l">Cell line / GRI-B-0031</div><div class="side r">Subject / 0217</div>
+    <div class="ticker"><span>${cread}   /   ${cread}</span></div>
+    <div class="reticle"><svg viewBox="-110 -110 220 220"><defs><pattern id="cellTri" width="16" height="27.7" patternUnits="userSpaceOnUse"><path d="M0 0 L16 0 M0 0 L8 13.85 L16 0 M8 13.85 L0 27.7 M8 13.85 L16 27.7 M0 13.85 L16 13.85" stroke="#11171E" stroke-width=".35" fill="none" opacity=".35"/></pattern><clipPath id="cellClip"><circle r="78"/></clipPath></defs>
+      <circle r="78" fill="url(#cellTri)" clip-path="url(#cellClip)"/><circle r="78" fill="none" stroke="#11171E" stroke-width=".7"/>
+      <circle r="84" fill="none" stroke="#11171E" stroke-width=".6" stroke-dasharray="1 3"/><path d="M-96 0 A96 96 0 0 1 60 -75" fill="none" stroke="#11171E" stroke-width="1" stroke-dasharray="1.2 2.4"/>
+      <path d="M96 0 A96 96 0 0 1 -60 75" fill="none" stroke="#11171E" stroke-width="1" stroke-dasharray="1.2 2.4"/><line x1="0" y1="-78" x2="0" y2="78" stroke="#11171E" stroke-width=".6"/>
+      <path d="M0 -102 l-4 -7 h8 z M0 102 l-4 7 h8 z" fill="#11171E"/></svg><span class="tag t1" id="cellRetA">ORG</span><span class="tag t2" id="cellRetB">--</span></div>`;
+  el.appendChild(chud);
+  const cret = $(".reticle", chud), cretA = $("#cellRetA", chud), cretB = $("#cellRetB", chud);
+  const rBox = new THREE.Box3(), rC = new THREE.Vector3(), rS = new THREE.Sphere();
+  function placeCellReticle() {
+    const k = selected || hovered;
+    if (!k || k === "membrane" || !reg[k]) { cret.classList.remove("on"); return; }
+    rBox.makeEmpty(); reg[k].roots.forEach((o) => { if (visibleDeep(o)) rBox.expandByObject(o); });
+    if (rBox.isEmpty()) { cret.classList.remove("on"); return; }
+    rBox.getBoundingSphere(rS); const r = clamp(rS.radius, 0.25, 1.6);
+    rC.copy(rS.center).project(camera); const px = (rC.x * 0.5 + 0.5) * S.w, py = (-rC.y * 0.5 + 0.5) * S.h;
+    const pxR = (r / (camera.position.distanceTo(rS.center) * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)))) * S.h * 0.5;
+    cret.style.transform = `translate(${px.toFixed(1)}px, ${py.toFixed(1)}px) translate(-50%, -50%)`;
+    cret.style.width = cret.style.height = clamp(pxR * 2.4, 90, S.h * 0.8).toFixed(0) + "px";
+    const i = ORG_ORDER.indexOf(k); cretA.textContent = `${i >= 0 ? pad2(i + 1) : "M"} / ${ORGANELLES[k].zh}`; cretB.textContent = ORGANELLES[k].en;
+    cret.classList.add("on");
+  }
+
+  function fit() { const tan = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)); fitDist = 1.18 * Math.max(3.6 / tan, 3.9 / (tan * camera.aspect)); }
   function resetCam() { fit(); camera.position.set(fitDist * 0.32, fitDist * 0.22, fitDist * 0.92); controls.target.set(0, 0, 0); controls.update(); }
   S.onResize = () => { const first = !S.sized; S.sized = true; if (first || !S.interacted) resetCam(); else fit(); };
 
@@ -1244,6 +1371,11 @@ function initCell() {
         if (Math.abs(d - fitDist) < 0.03) camReturn = false;
       }
     }
+    syncInst(ribo, riboPts); syncInst(ves, vesPts, true);
+    cutU.value.set(cutPlane.normal.x, cutPlane.normal.y, cutPlane.normal.z, cutPlane.constant);
+    { const dist = camera.position.distanceTo(controls.target), sc = S.h * S.renderer.getPixelRatio() * 0.5 / Math.tan(THREE.MathUtils.degToRad(camera.fov / 2));
+      Object.values(dotMats).forEach((m) => { const u = m.uniforms; u.uScale.value = sc; u.uNear.value = dist - 2.6; u.uFar.value = dist + 2.6; }); }
+    placeCellReticle();
     const lt = mitState === "idle" ? "Live culture · 37 °C" : "Division · GRI-B-0031";
     if (liveEl.textContent !== lt) liveEl.textContent = lt;
   };

@@ -217,3 +217,7 @@
 .rs-stats b { font-size: clamp(20px, 2vw, 30px); }
 .readout h3 { font-size: clamp(16px, 1.4vw, 22px); }
 .rs-hero .title h1 { max-width: 18ch; }
+
+/* v05: cell viewer in the Fig. 02 HUD look */
+#cellViewer { background: #EBEBEB; }
+.cell-hud .reticle .t1 { left: 60%; top: 16%; } .cell-hud .reticle .t2 { left: 58%; top: 80%; }
