@@ -268,18 +268,7 @@
     $("#sort").addEventListener("change", (e) => { state.sort = e.target.value; renderGrid(); });
   }
   function media(p, c, sm = true) {
-    if (p.img && sm) {
-      // v12: swipeable thumbnail, like a normal product page. Default slide = clean portrait outside the film.
-      const slides = [
-        [`${p.img}-clean-sm.jpg`, `${p.name}, clean portrait outside the film`, "cover"],
-        [`${p.img}-pt-sm.jpg`, `${p.name}, portrait through GRI biostatic film`, "cover"],
-        [`${p.img}-sm.jpg`, `${p.name}, full unit in GRI biostatic film, ${p.build} build`, "contain"],
-        ...BUILDS.filter((b) => b.k !== p.build).map((b) => [`${p.img}-${b.k}-sm.jpg`, `${p.name}, ${b.n} build in GRI biostatic film`, "contain"]),
-      ];
-      return `<div class="car"><div class="car-track">${slides.map(([f, a, fit], i) => `<img class="${fit}" src="${IMG}${f}" alt="${esc(a)}" ${i ? 'loading="lazy"' : ""} draggable="false">`).join("")}</div>
-        <span class="car-nav prev" data-car="-1" aria-hidden="true"></span><span class="car-nav next" data-car="1" aria-hidden="true"></span>
-        <span class="car-dots" aria-hidden="true">${slides.map((_, i) => `<i class="${i ? "" : "on"}"></i>`).join("")}</span></div>`;
-    }
+    if (p.img && sm) return `<img class="pt" src="${IMG}${p.img}-pt-sm.jpg" alt="${esc(p.name)}, portrait through GRI biostatic film" loading="lazy"><img class="fb" src="${IMG}${p.img}-sm.jpg" alt="${esc(p.name)}, full unit in GRI biostatic film" loading="lazy">`;
     if (p.img) return `<img src="${IMG}${p.img}.jpg" alt="${esc(p.name)}, packaged in GRI biostatic film" loading="lazy">`;
     return bag(p, c || defaults(p));
   }
@@ -369,8 +358,8 @@
         </div>
       </div>
       ${p.img ? `<section class="pm-gallery" aria-label="Unit gallery">
-        <div class="label ink"><span>D / Unit gallery · <span class="zh">全身影像</span></span><span>Same donor: decanted, then four builds sealed in BP-180 film</span></div>
-        <div class="pm-gal"><figure><img src="${IMG}${p.img}-clean.jpg" alt="${esc(p.name)}, clean portrait outside the film" loading="lazy"><figcaption class="label"><span>Clean</span><span>GRI-H-${p.code}-CLN</span></figcaption></figure>${BUILDS.map((b) => {
+        <div class="label ink"><span>D / Unit gallery · <span class="zh">全身影像</span></span><span>Same donor, four builds, sealed in BP-180 film</span></div>
+        <div class="pm-gal">${BUILDS.map((b) => {
           const f = b.k === p.build ? p.img : `${p.img}-${b.k}`;
           return `<figure><img src="${IMG}${f}.jpg" alt="${esc(p.name)}, ${b.n} build, full body in frosted biostatic film" loading="lazy"><figcaption class="label"><span>${b.n}${b.k === p.build ? " · reference" : ""}</span><span>GRI-H-${p.code}-${b.k.slice(0, 3).toUpperCase()}</span></figcaption></figure>`;
         }).join("")}</div>
@@ -637,18 +626,7 @@
     bindCheckout();
     renderCart();
 
-    $("#grid").addEventListener("click", (e) => {
-      const nav = e.target.closest("[data-car]");
-      if (nav) { e.preventDefault(); e.stopPropagation(); const t = nav.closest(".car").querySelector(".car-track"); t.scrollBy({ left: t.clientWidth * +nav.dataset.car, behavior: "smooth" }); return; }
-      const c = e.target.closest(".pcard"); if (c) openProduct(c.dataset.id);
-    });
-    // carousel dots follow the scroll position (scroll does not bubble, so listen in the capture phase)
-    $("#grid").addEventListener("scroll", (e) => {
-      const t = e.target; if (!t.classList || !t.classList.contains("car-track")) return;
-      const i = Math.round(t.scrollLeft / t.clientWidth), car = t.parentElement;
-      car.querySelectorAll(".car-dots i").forEach((d, k) => d.classList.toggle("on", k === i));
-      car.classList.toggle("first", i === 0); car.classList.toggle("last", i >= t.children.length - 1);
-    }, true);
+    $("#grid").addEventListener("click", (e) => { const c = e.target.closest(".pcard"); if (c) openProduct(c.dataset.id); });
     document.addEventListener("click", (e) => {
       if (e.target.closest("[data-gocart]")) { $$(".modal.open").forEach(closeModal); }
     });
