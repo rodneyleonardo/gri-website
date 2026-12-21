@@ -602,6 +602,7 @@
 
   /* ---------- FAQ ---------- */
   const FAQ = [
+    ["What exactly is a sleeve?", "什么是基体？", "A sleeve is a human body grown without a mind. In the world of Altered Carbon, a person's consciousness lives on a stack in the neck and can be moved from body to body. GRI grows the bodies, blank, and leaves the mind to you. All of it is fiction."],
     ["Is the sleeve conscious when it arrives?", "送达时基体有意识吗？", "Base subjects are decanted with full autonomic function and no autobiographical memory. Whether that constitutes consciousness is outside the scope of this store."],
     ["Can I open the bag at home?", "可以在家打开包装吗？", "No. Opening the film outside a GRI decant suite ends biostatic stasis within eleven minutes. The bag says DO NOT OPEN in two languages for this reason."],
     ["What happens after 240 days in storage?", "保存 240 天之后会怎样？", "Stasis degrades after 保存 240 天. Unclaimed units return to Building B2 and are enrolled in the research programme. There is no refund, because nothing was charged."],
@@ -610,7 +611,7 @@
     ["Can I return a sleeve?", "可以退货吗？", "A sealed, unscanned unit may be returned to the fleet within 48 hours. Once the barcode has been scanned at your door, the unit is considered received."],
     ["How is cold-chain delivery monitored?", "冷链配送如何监控？", "Each pod logs temperature, tilt and seal pressure every 30 seconds against your client code. Couriers are not authorised to discuss the contents."],
     ["Do I have to give my name or address?", "需要提供姓名或地址吗？", "No. Orders are identified by an auto-generated client code. Nothing you do here is stored beyond your own browser's cart."],
-    ["Is any of this real?", "这是真的吗？", "No. GRI is a fictional brand and design case study. No sleeve, payment or delivery exists, and none ever will."],
+    ["Is any of this real?", "这是真的吗？", "No. GRI is a fictional brand and design case study based on the TV series Altered Carbon. No sleeve, stack, payment or delivery exists, and none ever will. Not affiliated with Netflix or any rights holder."],
   ];
   function renderFaq() {
     $("#faqList").innerHTML = FAQ.map(([q, zh, a], i) => `<details ${i === 0 ? "open" : ""}><summary><span class="num">${String(i + 1).padStart(2, "0")}</span><span>${q}<span class="zh">${zh}</span></span></summary><p>${esc(a)}</p></details>`).join("");
