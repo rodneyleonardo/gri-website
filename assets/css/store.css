@@ -306,3 +306,24 @@ section.tight { padding-top: 0; }
 /* v06: showroom hero shown at its native 7:3 ratio, never cropped (the 基 sign must stay whole) */
 .store-hero .frame, .hero.store-hero .frame { aspect-ratio: 3136 / 1344 !important; }
 .store-hero .frame img { object-fit: contain !important; object-position: 50% 50%; }
+
+/* v12: swipeable card thumbnails (clean portrait first), product-page style */
+.pcard .media .car { position: absolute; inset: 0; }
+.pcard .media .car-track { display: flex; width: 100%; height: 100%; overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain; }
+.pcard .media .car-track::-webkit-scrollbar { display: none; }
+.pcard .media .car-track > img { flex: 0 0 100%; width: 100%; height: 100%; scroll-snap-align: start; position: static; opacity: 1; display: block; background: var(--surface); }
+.pcard .media .car-track > img.cover { object-fit: cover; object-position: 50% 30%; }
+.pcard .media .car-track > img.contain { object-fit: contain; }
+.pcard .media .car-nav { position: absolute; top: 50%; width: 30px; height: 30px; margin-top: -15px; border-radius: 50%; background: rgba(250,250,250,.92); border: 1px solid rgba(17,23,30,.12); display: grid; place-items: center; opacity: 0; transition: opacity .2s var(--ease); cursor: pointer; z-index: 3; }
+.pcard .media .car-nav::before { content: ""; width: 7px; height: 7px; border-top: 1.5px solid var(--ink); border-right: 1.5px solid var(--ink); }
+.pcard .media .car-nav.prev { left: 10px; } .pcard .media .car-nav.prev::before { transform: translateX(1px) rotate(-135deg); }
+.pcard .media .car-nav.next { right: 10px; } .pcard .media .car-nav.next::before { transform: translateX(-1px) rotate(45deg); }
+.pcard:hover .media .car-nav, .pcard:focus-visible .media .car-nav { opacity: 1; }
+.pcard .media .car:not(.first):not(.last) .car-nav { }
+.pcard .media .car-dots { position: absolute; left: 50%; bottom: 10px; transform: translateX(-50%); display: flex; gap: 5px; z-index: 3; pointer-events: none; }
+.pcard .media .car-dots i { width: 5px; height: 5px; border-radius: 50%; background: rgba(17,23,30,.25); transition: background .2s, width .2s; }
+.pcard .media .car-dots i.on { background: var(--ink); width: 14px; border-radius: 3px; }
+@media (hover: none) { .pcard .media .car-nav { display: none; } }
+.pm-gal { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.pm-gal figure:first-child img { object-position: 50% 25%; }
+@media (max-width: 900px) { .pm-gal { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
