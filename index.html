@@ -226,13 +226,32 @@
     if (matchMedia("(prefers-reduced-motion: reduce)").matches) { v.pause(); b.textContent = "Play"; }
     b.addEventListener("click", () => { if (v.paused) { v.play(); b.textContent = "Pause"; } else { v.pause(); b.textContent = "Play"; } });
   })();
-  // films
+  // films: autoplay muted in view, roll to the next film, sound on when a film is picked
   (function () {
     const pl = document.getElementById("filmPlayer"), t = document.getElementById("filmTitle");
-    document.querySelectorAll("#filmPicks .pick").forEach((btn) => btn.addEventListener("click", () => {
-      document.querySelectorAll("#filmPicks .pick").forEach((x) => x.classList.toggle("on", x === btn));
-      pl.src = btn.dataset.src; pl.poster = btn.dataset.poster; t.innerHTML = btn.dataset.t; pl.muted = false; pl.play().catch(() => {});
-    }));
+    const picks = [...document.querySelectorAll("#filmPicks .pick")];
+    const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let inView = false, autoPaused = false, userPaused = still;
+    const play = () => pl.play().catch((e) => {
+      if (e.name === "NotAllowedError" && !pl.muted) { pl.muted = true; pl.play().catch(() => {}); }
+    });
+    const load = (btn) => {
+      picks.forEach((x) => x.classList.toggle("on", x === btn));
+      pl.src = btn.dataset.src; pl.poster = btn.dataset.poster; t.innerHTML = btn.dataset.t;
+    };
+    picks.forEach((btn) => btn.addEventListener("click", () => { load(btn); pl.muted = false; userPaused = false; play(); }));
+    pl.addEventListener("play", () => { userPaused = false; });
+    pl.addEventListener("pause", () => { if (autoPaused) autoPaused = false; else if (!pl.ended) userPaused = true; });
+    pl.addEventListener("ended", () => {
+      if (still) return;
+      load(picks[(picks.findIndex((x) => x.classList.contains("on")) + 1) % picks.length]);
+      if (inView) play();
+    });
+    new IntersectionObserver(([e]) => {
+      inView = e.isIntersecting;
+      if (inView) { if (!userPaused) play(); }
+      else if (!pl.paused) { autoPaused = true; pl.pause(); }
+    }, { threshold: 0.35 }).observe(pl);
   })();
   // count up
   document.querySelectorAll("[data-count]").forEach(el => {
